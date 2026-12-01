@@ -1,0 +1,952 @@
+12-01 03:48:36.190  3245  3245 D nativeloader: Configuring product-clns-6 for unbundled product apk /product/app/GoogleTTS/GoogleTTS.apk. target_sdk_version=33, uses_libraries=, library_path=/product/app/GoogleTTS/lib/x86_64:/product/app/GoogleTTS/GoogleTTS.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.tts:/product/lib64:/system/product/lib64
+12-01 03:48:36.202  3245  3245 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.tts: false
+12-01 03:48:36.202  3245  3245 V GraphicsEnvironment: com.google.android.tts is not listed in per-application setting
+12-01 03:48:36.277   829   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@6da2201 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity } baseActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} topActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} origActivity=null realActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} numActivities=1 lastActiveTime=32456 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@f02f8a6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{26aa2e7 com.wsqm1990.ironjourney.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 03:48:36.297   519   928 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-01 03:48:36.348   519   549 I ActivityManager: Start proc 3305:com.wsqm1990.ironjourney/u0a192 for next-top-activity {com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity}
+12-01 03:48:36.369   519  1977 D CoreBackPreview: Window{fa0d11 u0 Splash Screen com.wsqm1990.ironjourney}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3f0e9b2, mPriority=0, mIsAnimationCallback=false}
+12-01 03:48:36.373   519   538 V WindowManager: Sent Transition #6 createdAt=12-01 03:48:36.250 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity } baseActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} topActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} origActivity=null realActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} numActivities=1 lastActiveTime=32456 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{7e21ab9 Task{f5885fa #8 type=standard A=10192:com.wsqm1990.ironjourney}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{37feefe com.wsqm1990.ironjourney.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 03:48:36.374   519   538 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7e21ab9 Task{f5885fa #8 type=standard A=10192:com.wsqm1990.ironjourney}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x673ed03 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ebe565f Task{382a1ba #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1e14cad sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-01 03:48:36.425  3305  3305 I 990.ironjourney: Late-enabling -Xcheck:jni
+12-01 03:48:36.451  3305  3305 I 990.ironjourney: Using CollectorTypeCC GC.
+12-01 03:48:36.451  3305  3305 W 990.ironjourney: Unexpected CPU variant for x86: x86_64.
+12-01 03:48:36.451  3305  3305 W 990.ironjourney: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 03:48:36.657   834   834 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.wsqm1990.ironjourney, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-01 03:48:36.734  3245  3245 I GoogleTTSApplication: Beginning load of tts_android...
+12-01 03:48:36.738   519   799 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.wsqm1990.ironjourney, mAppProcessToken='null'}
+12-01 03:48:36.770  3245  3355 W gle.android.tts: Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+12-01 03:48:36.776  3245  3355 W gle.android.tts: Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-01 03:48:36.780  3245  3355 W gle.android.tts: Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-01 03:48:36.811  3245  3245 I GoogleTTSApplication: tts_android (null) was loaded normally!
+12-01 03:48:36.844  3305  3305 W ziparchive: Unable to open '/data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/base.dm': No such file or directory
+12-01 03:48:36.844  3305  3305 W ziparchive: Unable to open '/data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/base.dm': No such file or directory
+12-01 03:48:36.940  1035  1035 D CarrierSvcBindHelper: onPackageAdded: com.wsqm1990.ironjourney
+12-01 03:48:36.944  1035  1359 D ImsResolver: maybeAddedImsService, packageName: com.wsqm1990.ironjourney
+12-01 03:48:36.953  3245  3245 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.tts#com.google.android.tts, using defaults.
+12-01 03:48:36.993  3305  3305 D nativeloader: Configuring clns-6 for other apk /data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.wsqm1990.ironjourney
+12-01 03:48:37.017  3305  3305 V GraphicsEnvironment: ANGLE GameManagerService for com.wsqm1990.ironjourney: false
+12-01 03:48:37.017  3305  3305 V GraphicsEnvironment: com.wsqm1990.ironjourney is not listed in per-application setting
+12-01 03:48:37.021  3245  3245 I GoogleTtsServicePeer: Creating Google TTS service, version googletts.google-speech-apk_20230123.02_p3.506463867
+12-01 03:48:37.076   519   519 D TextToSpeechManagerPerUserService: Connected successfully to TTS engine: com.google.android.tts
+12-01 03:48:37.076  1563  1627 I TextToSpeech: Connected to TTS engine
+12-01 03:48:37.098  3245  3430 I SP      : Registering ttsvoices.1842, url: null, constraints: *:*:*:*, flags: *, requested: 1842, current: -1
+12-01 03:48:37.145  1035  1035 D CarrierSvcBindHelper: onPackageModified: com.wsqm1990.ironjourney
+12-01 03:48:37.171  1035  1359 D ImsResolver: maybeAddedImsService, packageName: com.wsqm1990.ironjourney
+12-01 03:48:37.246  1563  3432 I TextToSpeech: Setting up the connection to TTS engine...
+12-01 03:48:37.279  1421  3346 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.search.audio.device#com.google.android.tts) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-01 03:48:37.284  1421  3346 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.search.device#com.google.android.tts) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-01 03:48:37.284  1421  3346 W bwft    : Succeeded but not registered: com.google.android.apps.search.transcription.device#com.google.android.tts [CONTEXT service_id=51 ]
+12-01 03:48:37.286  1421  3346 W bwft    : Succeeded but not registered: com.google.android.apps.search.transcription.uidevice#com.google.android.tts [CONTEXT service_id=51 ]
+12-01 03:48:37.287  1421  3346 W bwft    : Succeeded but not registered: com.google.android.apps.search.transcription.device#com.google.android.tts [CONTEXT service_id=51 ]
+12-01 03:48:37.287  1421  3346 W bwft    : Succeeded but not registered: com.google.android.apps.search.transcription.uidevice#com.google.android.tts [CONTEXT service_id=51 ]
+12-01 03:48:37.288  1421  3346 W bwft    : Succeeded but not registered: com.google.android.tts#com.google.android.tts [CONTEXT service_id=51 ]
+12-01 03:48:37.358  3305  3305 W 990.ironjourney: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-01 03:48:37.384  3245  3355 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.libraries.consentverifier#com.google.android.tts, using defaults.
+12-01 03:48:37.388  3305  3305 E 990.ironjourney: Failed to open APK '/data/resource-cache/com.android.systemui-neutral-x7eS.frro': Invalid file
+12-01 03:48:37.388  3305  3305 E 990.ironjourney: Failed to open APK '/data/resource-cache/com.android.systemui-accent-QjVc.frro': Invalid file
+12-01 03:48:37.388  3305  3305 E 990.ironjourney: Failed to open APK '/data/resource-cache/com.android.systemui-dynamic-mOFc.frro': Invalid file
+12-01 03:48:37.394  3305  3305 W 990.ironjourney: Entry not found
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{c2bb0f7 com.android.cts.priv.ctsshim/10182} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{48fcb64 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{48a41cd com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{78aa82 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{9e06593 com.google.android.onetimeinitializer/10127} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{63039d0 com.google.android.ext.shared/10100} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{b062dc9 com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{60aecce com.android.virtualmachine.res/10187} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{c21c7ef com.google.android.federatedcompute/10170} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{72722fc com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{33add85 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{96d07da com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{86cf40b com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{44172e8 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{850cd01 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{8a3c7a6 com.android.htmlviewer/10115} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{4f4c5e7 com.google.android.health.connect.backuprestore/10190} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{82ed594 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{57c383d com.google.android.apps.messaging/10129} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{b34b832 com.google.android.soundpicker/10136} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{e3dd983 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{6edb700 com.google.android.configupdater/10130} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{af91b39 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{972257e com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{a7a8adf com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{3f7432c com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{6c731f5 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{c871b8a com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{6a6f5fb com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{f2b6618 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{d25f871 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{3436656 com.google.android.hotspot2.osulogin/10180} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{964f6d7 com.android.simappdialog/10112} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{47ccbc4 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{cd0aaad com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{7a791e2 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{7982973 com.android.camera2/10145} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{a5ce030 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{afa44a9 com.google.android.deskclock/10152} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{130ea2e com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-01 03:48:37.411   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{6c1e9cf com.google.android.as/10124} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{ae7cf5c com.google.android.gm/10142} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{3098265 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{fe57b3a com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{91d53eb com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{3d08548 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{614dfe1 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{c201106 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{f7b43c7 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{90cadf4 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{61e991d com.android.printspooler/10102} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{71c3792 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{cde5563 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{640b560 com.android.dreams.basic/10104} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{910aa19 com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{8423ade com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{7d6e4bf com.google.android.as.oss/10122} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{aebc78c com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{f78ced5 com.google.android.devicelockcontroller/10186} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{33326ea com.google.android.dialer/10128} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{59f0ddb com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{d53d078 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{b048351 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{294c7b6 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{af6acb7 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{317c24 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{bd038d com.google.android.captiveportallogin/10113} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{39da942 com.android.musicfx/10088} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{ebf5d53 com.google.android.apps.docs/10153} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{a0b2d0c com.google.android.apps.maps/10155} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{71c3690 com.google.android.modulemetadata/10147} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{3034b89 com.google.android.markup/10135} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{e61178e com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{a587baf com.google.android.rkpdapp/10191} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{5b62bbc com.google.android.contacts/10154} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{f4c1745 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{6db1e9a com.google.android.overlay.googleconfig/10055} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{3bb23cb com.android.chrome/10149} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{59847a8 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{b9be2c1 com.google.android.apps.customization.pixel/10146} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{2bc8a66 com.google.android.tag/10082} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{d5631a7 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{efe3654 com.google.android.partnersetup/10125} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{fc2e9fd com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{ff6e6f2 com.google.android.apps.nexuslauncher/10168} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{7aa4143 com.google.android.nearby.halfsheet/10173} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{3263c0 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{65928f9 com.google.android.safetycenter.resources/10184} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{808803e com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{a5ae9f com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{fb9fbec com.google.android.connectivity.resources/10172} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{17a5bb5 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{c08624a com.google.android.feedback/10162} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{cc095bb com.google.android.printservice.recommendation/10109} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{540ead8 com.google.android.apps.photos/10140} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{eecc2e0 com.google.android.calendar/10143} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{f41fe31 com.google.android.documentsui/10099} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{5725916 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{5d8d297 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{545dc84 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{a074c6d com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{7b2f0a2 com.google.mainline.telemetry/10151} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{bce0133 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{b863cf0 com.android.providers.partnerbookmarks/10101} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{594269 com.android.wallpaper.livepicker/10090} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{e7374ee com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{2dd7d8f com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{2a381c com.google.mainline.adservices/10137} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{ba9c25 com.android.imsserviceentitlement/10117} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{4a5f1fa com.google.android.healthconnect.controller/10189} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{bbe63ab com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{3b0ba08 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{51dd5a1 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{5133c6 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{17d8f87 com.android.bookmarkprovider/10114} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{d9b6eb4 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{a212add com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{f1cc652 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{9199d23 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{9dac220 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{e0a97d9 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{f9cf59e com.google.android.settings.intelligence/10118} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{ddfd4c3 com.google.android.projection.gearhead/10123} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{edee87f com.google.android.uwb.resources/10181} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{cf33140 com.android.cts.ctsshim/10183} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{f9e04c com.google.android.wifi.resources/10178} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{383d895 com.google.android.wifi.dialog/10179} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{35ecdaa com.google.android.apps.wallpaper/10161} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{d838d9b com.google.android.odad/10121} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{70ab538 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{4166911 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{5b41a76 com.android.bluetoothmidiservice/10107} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{b036877 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{d51ece4 com.google.android.cellbroadcastreceiver/10188} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{e67854d com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{33f6802 android.auto_generated_rro_product__/10069} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{73c1513 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{2b2f350 com.google.android.inputmethod.latin/10144} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{c342949 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-01 03:48:37.412   519  1804 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{e40024e com.google.android.apps.restore/10120} BLOCKED
+12-01 03:48:37.426  3245  3430 I SP      : Successfully got manifest for ttsvoices-manifest: manifests:ttsvoices-1842
+12-01 03:48:37.431  3305  3305 W 990.ironjourney: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-01 03:48:37.431  3305  3305 W 990.ironjourney: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-01 03:48:37.431  3305  3305 W 990.ironjourney: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-01 03:48:37.431  3305  3305 W 990.ironjourney: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-01 03:48:37.431  3305  3305 W 990.ironjourney: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-01 03:48:37.563  1421  1721 W bwft    : Succeeded but not registered: com.google.android.apps.search.transcription.uidevice#com.google.android.tts [CONTEXT service_id=51 ]
+12-01 03:48:37.663  3305  3544 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.wsqm1990.ironjourney/app_webview/variations_seed_new"
+12-01 03:48:37.663  3305  3544 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.wsqm1990.ironjourney/app_webview/variations_seed"
+12-01 03:48:37.750  1421  1721 W bwft    : Succeeded but not registered: com.google.android.apps.search.transcription.device#com.google.android.tts [CONTEXT service_id=51 ]
+12-01 03:48:37.765  1421  1721 W bwft    : Succeeded but not registered: com.google.android.libraries.consentverifier#com.google.android.tts [CONTEXT service_id=51 ]
+12-01 03:48:37.837  1421  1721 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(6, com.google.android.libraries.consentverifier#com.google.android.tts) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-01 03:48:38.154   519   549 I ActivityManager: Start proc 3601:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.wsqm1990.ironjourney/org.chromium.content.app.SandboxedProcessService0:0}
+12-01 03:48:38.251  3305  3619 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-01 03:48:38.721  3305  3305 D Capacitor: Starting BridgeActivity
+12-01 03:48:38.737  3601  3601 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-01 03:48:38.745   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{78aa82 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-01 03:48:38.745   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{4ce206e com.android.camera2/10145} BLOCKED
+12-01 03:48:38.745   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{6c1e9cf com.google.android.as/10124} BLOCKED
+12-01 03:48:38.745   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{ae7cf5c com.google.android.gm/10142} BLOCKED
+12-01 03:48:38.746   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{f78ced5 com.google.android.devicelockcontroller/10186} BLOCKED
+12-01 03:48:38.746   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{33326ea com.google.android.dialer/10128} BLOCKED
+12-01 03:48:38.746   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{5b62bbc com.google.android.contacts/10154} BLOCKED
+12-01 03:48:38.746   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{efe3654 com.google.android.partnersetup/10125} BLOCKED
+12-01 03:48:38.746   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{d51ece4 com.google.android.cellbroadcastreceiver/10188} BLOCKED
+12-01 03:48:38.746   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{2b2f350 com.google.android.inputmethod.latin/10144} BLOCKED
+12-01 03:48:38.801   519   549 I ActivityManager: Start proc 3709:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-01 03:48:38.830  3305  3305 D Capacitor: Registering plugin instance: CapacitorCookies
+12-01 03:48:38.838  3305  3305 D Capacitor: Registering plugin instance: WebView
+12-01 03:48:38.843  3305  3305 D Capacitor: Registering plugin instance: CapacitorHttp
+12-01 03:48:38.847  3305  3305 D Capacitor: Registering plugin instance: SystemBars
+12-01 03:48:38.861  3305  3305 D Capacitor: Registering plugin instance: IronTimer
+12-01 03:48:38.869  3305  3305 D Capacitor: Registering plugin instance: App
+12-01 03:48:38.951  3305  3305 W Capacitor: Unable to read file at path public/plugins
+12-01 03:48:38.957  3305  3305 D Capacitor: Loading app at https://localhost
+12-01 03:48:38.968  3245  3420 I VoiceDataManager: fetchBundledVoice en-us success path: /data/user_de/0/com.google.android.tts/files/superpacks/en-us/en-us-x-multi-r53
+12-01 03:48:39.193  1563  1563 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.wsqm1990.ironjourney], userId:[0], reason:[package is added.].
+12-01 03:48:39.620  3305  3305 D Capacitor: App started
+12-01 03:48:39.626  3305  3305 D Capacitor/AppPlugin: Firing change: true
+12-01 03:48:39.627  3305  3305 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-01 03:48:39.627  3305  3305 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-01 03:48:39.627  3305  3305 D Capacitor: App resumed
+12-01 03:48:39.646  1035  1035 D CarrierSvcBindHelper: onPackageModified: com.google.android.tts
+12-01 03:48:39.683  1035  1359 D ImsResolver: maybeAddedImsService, packageName: com.google.android.tts
+12-01 03:48:39.764  3305  3635 D Capacitor: Handling local request: https://localhost/
+12-01 03:48:39.907   519  3807 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.texttospeech.TextToSpeechManagerService
+12-01 03:48:39.907   519  3807 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.texttospeech.TextToSpeechManagerService took to complete: 0ms
+12-01 03:48:39.979  3305  3635 D Capacitor: Handling local request: https://localhost/fonts/fonts.css
+12-01 03:48:39.980  3305  3627 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-01 03:48:40.124  1563  1563 I AiAiEcho: AppFetcherImpl onPackageChanged com.wsqm1990.ironjourney.
+12-01 03:48:40.136   519  3038 D CoreBackPreview: Window{c8bf7c9 u0 com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eb4d63, mPriority=0, mIsAnimationCallback=false}
+12-01 03:48:40.158  1563  2891 I AiAiEcho: AppIndexer Package:[com.wsqm1990.ironjourney] UserProfile:[0] Enabled:[true].
+12-01 03:48:40.158  1563  2891 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.wsqm1990.ironjourney], userId:[0], reason:[package is updated.].
+12-01 03:48:40.385   519  2212 D TextToSpeechManagerPerUserService: Unbinding TTS engine: com.google.android.tts. Reason: client disconnection request
+12-01 03:48:40.413   519   538 W ziparchive: Unable to open '/data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/base.dm': No such file or directory
+12-01 03:48:40.433   519   928 W InputManager-JNI: Input channel object 'fa0d11 Splash Screen com.wsqm1990.ironjourney (client)' was disposed without first being removed with the input manager!
+12-01 03:48:40.434   519  2709 D CoreBackPreview: Window{fa0d11 u0 Splash Screen com.wsqm1990.ironjourney EXITING}: Setting back callback null
+12-01 03:48:40.441   519   519 W TextToSpeechManagerPerUserService: Disconnected from TTS engine
+12-01 03:48:40.445  1563  3353 I TextToSpeech: Disconnected from TTS engine
+12-01 03:48:40.459   519   538 I ActivityTaskManager: Displayed com.wsqm1990.ironjourney/.MainActivity for user 0: +4s153ms
+12-01 03:48:40.486   519   928 I ImeTracker: com.wsqm1990.ironjourney:418c6f4b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 03:48:40.486   519   928 I ImeTracker: com.wsqm1990.ironjourney:418c6f4b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 03:48:40.510  1483  1483 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.wsqm1990.ironjourney fieldId=0 fieldName=null extras=null}, false)
+12-01 03:48:40.638  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/corpo/m/walk.png
+12-01 03:48:40.639  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/cab/velho/walk.png
+12-01 03:48:40.643  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/barba/lenhador/walk.png
+12-01 03:48:40.644  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/camisa/m/walk.png
+12-01 03:48:40.645  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/calca/m/walk.png
+12-01 03:48:40.646  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/sapato/m/walk.png
+12-01 03:48:40.646  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/manto/m/walk.png
+12-01 03:48:40.651  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/chapeu-mago/walk.png
+12-01 03:48:40.652  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/arma/cajado/walk.png
+12-01 03:48:40.655  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/arma/cajado-tras/walk.png
+12-01 03:48:40.675  3305  3619 D Capacitor: Handling local request: https://localhost/fonts/f12.woff2
+12-01 03:48:40.675  3305  3635 D Capacitor: Handling local request: https://localhost/fonts/f8.woff2
+12-01 03:48:40.675  3305  3621 D Capacitor: Handling local request: https://localhost/fonts/f2.woff2
+12-01 03:48:40.676  3305  3627 D Capacitor: Handling local request: https://localhost/fonts/f6.woff2
+12-01 03:48:40.683  3305  3305 W Capacitor/Console: File: https://localhost/capacitor.js - Line 2 - Msg: Capacitor plugin "SystemBars" already registered. Cannot register plugins twice.
+12-01 03:48:40.684  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:40.685  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564644, pluginId: SystemBars, methodName: setStyle
+12-01 03:48:40.685  3305  3305 V Capacitor: callback: 124564644, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DEFAULT"}
+12-01 03:48:40.685  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:40.685  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564645, pluginId: IronTimer, methodName: addListener
+12-01 03:48:40.685  3305  3305 V Capacitor: callback: 124564645, pluginId: IronTimer, methodName: addListener, methodData: {"eventName":"timer"}
+12-01 03:48:40.686  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:40.686  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564646, pluginId: App, methodName: addListener
+12-01 03:48:40.686  3305  3305 V Capacitor: callback: 124564646, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-01 03:48:40.686  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:40.686  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564647, pluginId: App, methodName: addListener
+12-01 03:48:40.686  3305  3305 V Capacitor: callback: 124564647, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-01 03:48:40.686  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:40.687  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564648, pluginId: IronTimer, methodName: info
+12-01 03:48:40.687  3305  3305 V Capacitor: callback: 124564648, pluginId: IronTimer, methodName: info, methodData: {}
+12-01 03:48:40.730  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"versionName":"1.0.44","versionCode":44,"installer":"","shell":5,"sdk":34,"maker":"Google","model":"sdk_gphone64_x86_64"}
+12-01 03:48:40.733  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:40.733  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564649, pluginId: IronTimer, methodName: vozInfo
+12-01 03:48:40.733  3305  3305 V Capacitor: callback: 124564649, pluginId: IronTimer, methodName: vozInfo, methodData: {"lang":"en-US"}
+12-01 03:48:40.780  3305  3708 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-01 03:48:40.780   519  1823 D TextToSpeechManagerPerUserService: Trying to start connection to TTS engine: com.google.android.tts
+12-01 03:48:40.796  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:48:40.853  3245  3245 I GoogleTtsServicePeer: Creating Google TTS service, version googletts.google-speech-apk_20230123.02_p3.506463867
+12-01 03:48:40.859  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ready":false,"failed":false,"rate":0.8500000238418579}
+12-01 03:48:40.864  3305  3619 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-01 03:48:40.875  3709  3849 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-01 03:48:40.888   519   519 D TextToSpeechManagerPerUserService: Connected successfully to TTS engine: com.google.android.tts
+12-01 03:48:40.889  3305  3363 I TextToSpeech: Connected to TTS engine
+12-01 03:48:41.062  3305  3918 I TextToSpeech: Setting up the connection to TTS engine...
+12-01 03:48:41.451   519   586 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{f3056cb com.google.android.gm/10142} BLOCKED
+12-01 03:48:41.961  3305  3305 I IronTimer: tts init status=0 engine=com.google.android.tts
+12-01 03:48:42.565  3305  3305 I IronTimer: tts language en-US result=1 engine=com.google.android.tts
+12-01 03:48:43.057  3305  3619 D Capacitor: Handling local request: https://localhost/fonts/f16.woff2
+12-01 03:48:43.126  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:43.127  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564650, pluginId: IronTimer, methodName: vozInfo
+12-01 03:48:43.127  3305  3305 V Capacitor: callback: 124564650, pluginId: IronTimer, methodName: vozInfo, methodData: {"lang":"en-US"}
+12-01 03:48:43.268   519  1823 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{64b2213 com.google.android.settings.intelligence/10118} BLOCKED
+12-01 03:48:43.289   519  1823 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{c659847 com.google.android.settings.intelligence/10118} BLOCKED
+12-01 03:48:43.542  3245  3356 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.libraries.performance.primes#com.google.android.tts, using defaults.
+12-01 03:48:43.898  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ready":true,"failed":false,"rate":0.8500000238418579,"lang":"en-US","avail":1,"engine":"com.google.android.tts","google":true,"engines":["com.google.android.tts"]}
+12-01 03:48:44.722  1563  1563 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.tts.
+12-01 03:48:44.756  1563  2891 I AiAiEcho: AppIndexer Package:[com.google.android.tts] UserProfile:[0] Enabled:[true].
+12-01 03:48:44.756  1563  2891 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.tts], userId:[0], reason:[package is updated.].
+12-01 03:48:45.451  1036  1415 V OnDeviceRecognitionPreferenceController: Recognition service not in the same package as the default on-device recognizer: com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.
+12-01 03:48:45.794  3305  4370 D ProfileInstaller: Installing profile for com.wsqm1990.ironjourney
+12-01 03:48:45.897  1492  2443 I BlockstoreStorage: Clearing Blockstore Data for package com.wsqm1990.ironjourney [CONTEXT service_id=258 ]
+12-01 03:48:45.969  1421  4111 I FontLog : Package com.wsqm1990.ironjourney has no metadata [CONTEXT service_id=132 ]
+12-01 03:48:47.156  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:47.178  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564651, pluginId: IronTimer, methodName: fetchText
+12-01 03:48:47.178  3305  3305 V Capacitor: callback: 124564651, pluginId: IronTimer, methodName: fetchText, methodData: {"url":"https:\/\/github.com\/wsqm1990-collab\/iron-journey\/releases\/latest\/download\/version.json"}
+12-01 03:48:47.242  3305  4539 I CapacitorCookies: Getting cookies at: 'https://github.com/wsqm1990-collab/iron-journey/releases/latest/download/version.json'
+12-01 03:48:47.307  3305  3320 I 990.ironjourney: Background concurrent copying GC freed 151267(7823KB) AllocSpace objects, 30(1312KB) LOS objects, 49% free, 4036KB/8073KB, paused 89us,13us total 130.049ms
+12-01 03:48:47.622  3305  4539 I CapacitorCookies: Setting cookie '_gh_sess=jAwF8j8ouFMkrC%2Bdymj1T0hKfOUWLrQKVkwVuJOG2Z8yTRIqGoPLkiROf8Pk2%2B8ENpJjrjDSBOMPiozCgUCXQug%2B2K%2FYJWM1r0MUmqTCirjRYK2Eu3xHqv6GHbqus43%2Fyr%2F5e9anL2OAbzkUTrbltLL35BC%2F8tQ2nHeE76%2BWi6vXk67VTTdJIz9GZmAILOYTKgFDy9rUlh%2B0nzr02IUCB9cs%2BhqRNwPmBu6eOXzWoc2lpruOYUuioXMtbiZRoc1eNMuc7yDQgMMqVB5oGo7tHw%3D%3D--ptsLovjUS1VkxU2Z--Bg3QjjFEoBBz2xrCYPH9ow%3D%3D; path=/; HttpOnly; secure; SameSite=Lax' at: 'https://github.com/wsqm1990-collab/iron-journey/releases/latest/download/version.json'
+12-01 03:48:47.627  3305  4539 I CapacitorCookies: Setting cookie '_gh_sess=jAwF8j8ouFMkrC%2Bdymj1T0hKfOUWLrQKVkwVuJOG2Z8yTRIqGoPLkiROf8Pk2%2B8ENpJjrjDSBOMPiozCgUCXQug%2B2K%2FYJWM1r0MUmqTCirjRYK2Eu3xHqv6GHbqus43%2Fyr%2F5e9anL2OAbzkUTrbltLL35BC%2F8tQ2nHeE76%2BWi6vXk67VTTdJIz9GZmAILOYTKgFDy9rUlh%2B0nzr02IUCB9cs%2BhqRNwPmBu6eOXzWoc2lpruOYUuioXMtbiZRoc1eNMuc7yDQgMMqVB5oGo7tHw%3D%3D--ptsLovjUS1VkxU2Z--Bg3QjjFEoBBz2xrCYPH9ow%3D%3D; path=/; HttpOnly; secure; SameSite=Lax' at: 'https://localhost'
+12-01 03:48:47.634  3305  4539 I CapacitorCookies: Setting cookie '_octo=GH1.1.505085837.1796096927; expires=Wed, 01 Dec 2027 03:48:47 GMT; domain=.github.com; path=/; secure; SameSite=Lax' at: 'https://github.com/wsqm1990-collab/iron-journey/releases/latest/download/version.json'
+12-01 03:48:47.638  3305  4539 I CapacitorCookies: Setting cookie '_octo=GH1.1.505085837.1796096927; expires=Wed, 01 Dec 2027 03:48:47 GMT; domain=.github.com; path=/; secure; SameSite=Lax' at: 'https://.github.com'
+12-01 03:48:47.640  3305  4539 I CapacitorCookies: Setting cookie 'logged_in=no; expires=Wed, 01 Dec 2027 03:48:47 GMT; domain=.github.com; path=/; HttpOnly; secure; SameSite=Lax' at: 'https://github.com/wsqm1990-collab/iron-journey/releases/latest/download/version.json'
+12-01 03:48:47.642  3305  4539 I CapacitorCookies: Setting cookie 'logged_in=no; expires=Wed, 01 Dec 2027 03:48:47 GMT; domain=.github.com; path=/; HttpOnly; secure; SameSite=Lax' at: 'https://.github.com'
+12-01 03:48:47.645  3305  4539 I CapacitorCookies: Getting cookies at: 'https://github.com/wsqm1990-collab/iron-journey/releases/download/v1.0.43/version.json'
+12-01 03:48:47.829  3305  4539 I CapacitorCookies: Getting cookies at: 'https://release-assets.githubusercontent.com/github-production-release-asset/1454748316/c583bdd7-6307-461c-a304-38825d429de8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-01T04%3A31%3A16Z&rscd=attachment%3B+filename%3Dversion.json&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-01T03%3A31%3A00Z&ske=2026-12-01T04%3A31%3A16Z&sks=b&skv=2018-11-09&sig=AreH1wQNfkd8Jjq8VbhTPb6icdyt1JuU%2FGiwiTCzIkI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjA5NzIyNywibmJmIjoxNzk2MDk2OTI3LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.7vhjo8r4mzMqJdgW8gmGV4M7yRpdnH8Ln3STgvLTjWg&response-content-disposition=attachment%3B%20filename%3Dversion.json&response-content-type=application%2Foctet-stream'
+12-01 03:48:48.035  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"text":"{\"build\":43,\"zip\":\"https://github.com/wsqm1990-collab/IRON-JOURNEY/releases/download/v1.0.43/web.zip\",\"sha256\":\"d5348d36fdbfa802510eee7d7f81ed13a20ec7088cdf39da2bbc25d0f5784c24\",\"minShell\":1,\"apk\":\"https://github.com/wsqm1990-collab/IRON-JOURNEY/releases/download/v1.0.43/Swordbell.apk\"}\n"}
+12-01 03:48:48.807   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{7342e9a com.google.android.googlequicksearchbox/10132} BLOCKED
+12-01 03:48:48.807   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{c86f3cb com.google.android.apps.messaging/10129} BLOCKED
+12-01 03:48:48.807   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{dbfd7a8 com.google.android.gm/10142} BLOCKED
+12-01 03:48:48.807   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{25432c1 com.google.android.devicelockcontroller/10186} BLOCKED
+12-01 03:48:48.807   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{14f1d79 com.google.android.apps.maps/10155} BLOCKED
+12-01 03:48:48.807   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{7969a66 com.google.android.rkpdapp/10191} BLOCKED
+12-01 03:48:48.807   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{8671d55 com.google.android.projection.gearhead/10123} BLOCKED
+12-01 03:48:55.317  3305  3619 D Capacitor: Handling local request: https://localhost/fonts/f4.woff2
+12-01 03:48:56.515  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/cab/m/walk.png
+12-01 03:48:56.518  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/cabelo/plain/walk.png
+12-01 03:48:56.520  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/arma/maca/walk.png
+12-01 03:48:56.523  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/arma/maca-tras/walk.png
+12-01 03:48:56.524  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/escudo/redondo/walk.png
+12-01 03:48:56.794  3601  3716 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-01 03:48:56.806  3305  3634 D 990.ironjourney: PlayerBase::PlayerBase()
+12-01 03:48:56.853  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:56.857  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564652, pluginId: IronTimer, methodName: keepAwake
+12-01 03:48:56.857  3305  3305 V Capacitor: callback: 124564652, pluginId: IronTimer, methodName: keepAwake, methodData: {"on":true}
+12-01 03:48:56.934  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:48:57.671  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:57.672  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564653, pluginId: IronTimer, methodName: start
+12-01 03:48:57.672  3305  3305 V Capacitor: callback: 124564653, pluginId: IronTimer, methodName: start, methodData: {"kind":"rest","id":"r1796096937671","title":"Rest · Chest-supported dumbbell row: set 2 · 10 × 60 kg","mode":"voz","lang":"en-US","rate":0.85,"duck":true,"fresh":false,"ini":1796096937671,"pausa":0,"pausadoEm":0,"done":"Rest is over. Chest-supported dumbbell row. Set 2 of 4. Dumbbells, 60 kilos each. 10 reps.","segs":[{"s":150,"label":"Rest","say":"","strong":false}],"labels":{"next":"Next: {s} · {t}","last":"Chest-supported dumbbell row: set 2 · 10 × 60 kg","paused":"Paused","pause":"Pause","resume":"Resume","skip":"Skip","stop":"Skip","channel":"Workout timer"}}
+12-01 03:48:57.674   519  1977 I ActivityManager: Background started FGS: Allowed [callingPackage: com.wsqm1990.ironjourney; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.wsqm1990.ironjourney.START cmp=com.wsqm1990.ironjourney/.IronTimerService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-01 03:48:57.676  3305  3305 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.wsqm1990.ironjourney
+12-01 03:48:57.691  3305  3305 I IronTimer: start kind=rest id=r1796096937671 segs=1 fresh=false mode=voz
+12-01 03:48:57.693  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:48:57.889   519   519 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.wsqm1990.ironjourney
+12-01 03:48:57.890   519   519 D nativeloader: Configuring clns-18 for other apk . target_sdk_version=36, uses_libraries=, library_path=/data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-01 03:48:57.895   829   829 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.wsqm1990.ironjourney
+12-01 03:48:59.160   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{1b8888b com.google.android.googlequicksearchbox/10132} BLOCKED
+12-01 03:48:59.160   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{baead68 com.google.android.as/10124} BLOCKED
+12-01 03:48:59.178  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:48:59.178  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564654, pluginId: IronTimer, methodName: getState
+12-01 03:48:59.178  3305  3305 V Capacitor: callback: 124564654, pluginId: IronTimer, methodName: getState, methodData: {}
+12-01 03:48:59.180  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"state","kind":"rest","id":"r1796096937671","ini":1796096937671,"pausa":0,"pausadoEm":0,"running":true,"ended":false}
+12-01 03:49:01.580   519  1819 I ImeTracker: com.wsqm1990.ironjourney:bbdf9960: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-01 03:49:01.597   519  1819 I ImeTracker: com.wsqm1990.ironjourney:bbdf9960: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 03:49:01.610  1483  1483 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.wsqm1990.ironjourney fieldId=0 fieldName=null extras=null}, false)
+12-01 03:49:02.071  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:02.074  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564655, pluginId: IronTimer, methodName: stop
+12-01 03:49:02.075  3305  3305 V Capacitor: callback: 124564655, pluginId: IronTimer, methodName: stop, methodData: {"kind":"rest"}
+12-01 03:49:02.076  3305  3305 V Capacitor/IronTimerPlugin: Notifying listeners for event timer
+12-01 03:49:02.078  3305  3305 I IronTimer: finish complete=false kind=rest by=app
+12-01 03:49:02.093  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:49:02.095  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"stopped","kind":"rest","id":"r1796096937671","ini":1796096937671,"pausa":0,"pausadoEm":0,"running":false,"by":"app","endedAt":1796096942076}
+12-01 03:49:02.881  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:02.882  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564656, pluginId: IronTimer, methodName: getState
+12-01 03:49:02.882  3305  3305 V Capacitor: callback: 124564656, pluginId: IronTimer, methodName: getState, methodData: {}
+12-01 03:49:02.884  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"state","kind":"rest","id":"r1796096937671","ini":1796096937671,"pausa":0,"pausadoEm":0,"running":false,"ended":true,"complete":false,"endedAt":1796096942076}
+12-01 03:49:03.440  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:03.443  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564657, pluginId: IronTimer, methodName: keepAwake
+12-01 03:49:03.444  3305  3305 V Capacitor: callback: 124564657, pluginId: IronTimer, methodName: keepAwake, methodData: {"on":false}
+12-01 03:49:03.525  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:49:03.539  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/corpo/m/slash.png
+12-01 03:49:03.543  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/cab/m/slash.png
+12-01 03:49:03.546  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/cabelo/plain/slash.png
+12-01 03:49:03.551  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/camisa/m/slash.png
+12-01 03:49:03.555  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/calca/m/slash.png
+12-01 03:49:03.561  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/sapato/m/slash.png
+12-01 03:49:03.567  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/arma/maca/slash.png
+12-01 03:49:03.572  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/arma/maca-tras/slash.png
+12-01 03:49:03.573  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/escudo/redondo/slash.png
+12-01 03:49:03.575  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/rosto/m/walk.png
+12-01 03:49:03.579  3305  3627 D Capacitor: Handling local request: https://localhost/art/lpc/corpo/m/hurt.png
+12-01 03:49:03.581  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/cab/lobo/walk.png
+12-01 03:49:03.584  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/cab/lobo/hurt.png
+12-01 03:49:03.588  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/calca/m/hurt.png
+12-01 03:49:05.125  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:05.126  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564658, pluginId: IronTimer, methodName: keepAwake
+12-01 03:49:05.126  3305  3305 V Capacitor: callback: 124564658, pluginId: IronTimer, methodName: keepAwake, methodData: {"on":true}
+12-01 03:49:05.126  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:05.131  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564659, pluginId: IronTimer, methodName: askNotif
+12-01 03:49:05.131  3305  3305 V Capacitor: callback: 124564659, pluginId: IronTimer, methodName: askNotif, methodData: {}
+12-01 03:49:05.132  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:05.137  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564660, pluginId: IronTimer, methodName: start
+12-01 03:49:05.138  3305  3305 V Capacitor: callback: 124564660, pluginId: IronTimer, methodName: start, methodData: {"kind":"hiit","id":"c1796096945122","title":"E2E HIIT","mode":"voz","lang":"en-US","rate":0.85,"duck":true,"fresh":true,"ini":1796096945122,"pausa":0,"pausadoEm":0,"intro":"Let's go. Warm-up, 8 seconds. Level 4, cadence 70 to 80.","half":"Halfway.","done":"Workout complete. Great job!","segs":[{"s":8,"label":"Warm-up · Level 4","say":"","strong":false,"round":""},{"s":8,"label":"Hard · Level 12","say":"Round 1 of 2. Hard, 8 seconds. Level 12, cadence 95 to 105.","strong":true,"round":"Round 1 of 2"},{"s":8,"label":"Recover · Level 3","say":"Recover, 8 seconds. Level 3, cadence 60 to 70.","strong":false,"round":"Round 1 of 2"},{"s":8,"label":"Hard · Level 12","say":"Last round! Hard, 8 seconds. Level 12, cadence 95 to 105.","strong":true,"round":"Round 2 of 2"},{"s":8,"label":"Cool-down · Level 3","say":"Cool-down, 8 seconds. Level 3, cadence 60 to 70.","strong":false,"round":""}],"labels":{"next":"Next: {s} · {t}","last":"Last part","paused":"Paused","pause":"Pause","resume":"Resume","skip":"Skip","stop":"Finish","channel":"Workout timer","doneTitle":"Done! Great work.","doneText":"Tap to log your cardio and collect your XP."}}
+12-01 03:49:05.140  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:49:05.156   519  1684 I ActivityManager: Background started FGS: Allowed [callingPackage: com.wsqm1990.ironjourney; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=com.wsqm1990.ironjourney.START cmp=com.wsqm1990.ironjourney/.IronTimerService (has extras) }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:1; bindFromPackage:null: isBindService:false]
+12-01 03:49:05.172  3305  3305 I IronTimer: start kind=hiit id=c1796096945122 segs=5 fresh=true mode=voz
+12-01 03:49:05.175  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"granted":true}
+12-01 03:49:05.176  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:49:05.492   519   585 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/3305 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46 callingPack=com.wsqm1990.ironjourney req=3 flags=0x0 sdk=36
+12-01 03:49:05.497  3305  3305 I IronTimer: speak result=0 rate=0.85 text=Let's go. Warm-up, 8 seconds. Level 4, cadence 70 to 80.
+12-01 03:49:05.925  4404  5106 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@9d7608a
+12-01 03:49:06.046   519  1389 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{280a1df com.google.android.settings.intelligence/10118} BLOCKED
+12-01 03:49:06.197  1036  1061 V OnDeviceRecognitionPreferenceController: Recognition service not in the same package as the default on-device recognizer: com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.
+12-01 03:49:07.114  1036  1069 V OnDeviceRecognitionPreferenceController: Recognition service not in the same package as the default on-device recognizer: com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.
+12-01 03:49:07.429  3245  3245 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.audio.device#com.google.android.tts which doesn't use ProcessStable flags.
+12-01 03:49:07.487  3245  3245 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.device#com.google.android.tts which doesn't use ProcessStable flags.
+12-01 03:49:07.642  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:07.643  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564661, pluginId: IronTimer, methodName: getState
+12-01 03:49:07.643  3305  3305 V Capacitor: callback: 124564661, pluginId: IronTimer, methodName: getState, methodData: {}
+12-01 03:49:07.644  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"state","kind":"hiit","id":"c1796096945122","ini":1796096945122,"pausa":0,"pausadoEm":0,"running":true,"ended":false}
+12-01 03:49:07.676  3245  3472 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+12-01 03:49:07.824  3245  3468 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.gms.clearcut_client#com.google.android.tts
+12-01 03:49:07.826  3245  3470 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.tts#com.google.android.tts
+12-01 03:49:07.832  3245  3468 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.performance.primes#com.google.android.tts
+12-01 03:49:07.850  3245  3245 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.tts which doesn't use ProcessStable flags.
+12-01 03:49:07.853  3245  3245 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.transcription.device#com.google.android.tts which doesn't use ProcessStable flags.
+12-01 03:49:07.953  3305  3305 V Capacitor/AppPlugin: Notifying listeners for event pause
+12-01 03:49:07.953  3305  3305 D Capacitor/AppPlugin: No listeners found for event pause
+12-01 03:49:07.954  3305  3305 D Capacitor: App paused
+12-01 03:49:08.345  3245  3468 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+12-01 03:49:08.651  3245  3468 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.gms.clearcut_client#com.google.android.tts
+12-01 03:49:08.659  3245  3472 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.tts#com.google.android.tts
+12-01 03:49:09.121   519   538 V WindowManager:     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ebe565f Task{382a1ba #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x1e14cad sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{7e21ab9 Task{f5885fa #8 type=standard A=10192:com.wsqm1990.ironjourney}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x673ed03 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{c87476 token=android.os.Binder@bbbeb11})/@0xde968b8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-01 03:49:09.350   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{7ce2df4 com.google.android.apps.messaging/10129} BLOCKED
+12-01 03:49:09.350   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{382191d com.google.android.as/10124} BLOCKED
+12-01 03:49:09.350   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{b79b792 com.google.android.contacts/10154} BLOCKED
+12-01 03:49:09.370  3305  3305 D Capacitor/AppPlugin: Firing change: false
+12-01 03:49:09.374  3305  3305 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-01 03:49:09.374  3305  3305 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-01 03:49:09.376  3305  3305 D Capacitor: App stopped
+12-01 03:49:09.377  3305  3305 D Capacitor: Saving instance state!
+12-01 03:49:10.930  3245  3245 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.tts which doesn't use ProcessStable flags.
+12-01 03:49:11.031  3245  3472 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.gms.clearcut_client#com.google.android.tts
+12-01 03:49:11.033  3245  3470 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.tts#com.google.android.tts
+12-01 03:49:11.038  3245  3245 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.tts which doesn't use ProcessStable flags.
+12-01 03:49:11.056  3245  3470 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+12-01 03:49:12.108   519  1817 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3305 clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46
+12-01 03:49:13.302  3305  3305 I IronTimer: cue seg=1 strong=true mode=voz say=Round 1 of 2. Hard, 8 seconds. Level 12, cadence 95 to 105.
+12-01 03:49:13.349  3305  5336 I IronTimer: tone notes=2
+12-01 03:49:13.679  3245  3468 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.gms.clearcut_client#com.google.android.tts
+12-01 03:49:13.683  3245  3472 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.tts#com.google.android.tts
+12-01 03:49:13.684  3245  3245 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.tts which doesn't use ProcessStable flags.
+12-01 03:49:13.755   519   535 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/3305 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46 callingPack=com.wsqm1990.ironjourney req=3 flags=0x0 sdk=36
+12-01 03:49:13.837  3305  3305 I IronTimer: speak result=0 rate=0.85 text=Round 1 of 2. Hard, 8 seconds. Level 12, cadence 95 to 105.
+12-01 03:49:14.108  1036  4232 V OnDeviceRecognitionPreferenceController: Recognition service not in the same package as the default on-device recognizer: com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.
+12-01 03:49:14.797  1036  1060 V OnDeviceRecognitionPreferenceController: Recognition service not in the same package as the default on-device recognizer: com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.
+12-01 03:49:15.327  3245  3472 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.tts#com.google.android.tts
+12-01 03:49:21.144  3305  3305 I IronTimer: cue seg=2 strong=false mode=voz say=Recover, 8 seconds. Level 3, cadence 60 to 70.
+12-01 03:49:21.195  3305  5643 I IronTimer: tone notes=1
+12-01 03:49:21.311   519  1819 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3305 clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46
+12-01 03:49:21.384   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{d4ed332 com.google.android.gm/10142} BLOCKED
+12-01 03:49:21.384   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{9955883 com.google.android.contacts/10154} BLOCKED
+12-01 03:49:21.594   519   585 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/3305 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46 callingPack=com.wsqm1990.ironjourney req=3 flags=0x0 sdk=36
+12-01 03:49:21.612  3305  3305 I IronTimer: speak result=0 rate=0.85 text=Recover, 8 seconds. Level 3, cadence 60 to 70.
+12-01 03:49:23.416  3245  3472 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.consentverifier#com.google.android.tts
+12-01 03:49:23.420  3245  3468 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.tts#com.google.android.tts
+12-01 03:49:23.424  3245  3245 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.tts which doesn't use ProcessStable flags.
+12-01 03:49:24.329  1036  1415 V OnDeviceRecognitionPreferenceController: Recognition service not in the same package as the default on-device recognizer: com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.
+12-01 03:49:25.245  1036  1061 V OnDeviceRecognitionPreferenceController: Recognition service not in the same package as the default on-device recognizer: com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.
+12-01 03:49:26.794   519  1820 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3305 clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46
+12-01 03:49:27.959   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{d73a843 com.google.android.contacts/10154} BLOCKED
+12-01 03:49:29.200  3305  3305 I IronTimer: cue seg=3 strong=true mode=voz say=Last round! Hard, 8 seconds. Level 12, cadence 95 to 105.
+12-01 03:49:29.213  3305  6161 I IronTimer: tone notes=2
+12-01 03:49:29.650   519  1977 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/3305 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46 callingPack=com.wsqm1990.ironjourney req=3 flags=0x0 sdk=36
+12-01 03:49:29.661  3305  3305 I IronTimer: speak result=0 rate=0.85 text=Last round! Hard, 8 seconds. Level 12, cadence 95 to 105.
+12-01 03:49:36.790   519   586 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3305 clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46
+12-01 03:49:37.219  3305  3305 I IronTimer: cue seg=4 strong=false mode=voz say=Cool-down, 8 seconds. Level 3, cadence 60 to 70.
+12-01 03:49:37.223  3305  6224 I IronTimer: tone notes=1
+12-01 03:49:37.670   519  1817 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/3305 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46 callingPack=com.wsqm1990.ironjourney req=3 flags=0x0 sdk=36
+12-01 03:49:37.672  3305  3305 I IronTimer: speak result=0 rate=0.85 text=Cool-down, 8 seconds. Level 3, cadence 60 to 70.
+12-01 03:49:39.888  3245  3470 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.gms.clearcut_client#com.google.android.tts
+12-01 03:49:39.891  3245  3472 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.tts#com.google.android.tts
+12-01 03:49:39.893  3245  3245 I PhenotypeBackgroundRecv: Skipping com.google.android.gms.icing.mdd#com.google.android.tts which doesn't use ProcessStable flags.
+12-01 03:49:40.189  1036  1061 V OnDeviceRecognitionPreferenceController: Recognition service not in the same package as the default on-device recognizer: com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.
+12-01 03:49:40.627  1036  1069 V OnDeviceRecognitionPreferenceController: Recognition service not in the same package as the default on-device recognizer: com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.
+12-01 03:49:41.743   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{3521dd1 com.google.android.contacts/10154} BLOCKED
+12-01 03:49:43.158   519   890 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3305 clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46
+12-01 03:49:45.129  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:45.130  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564662, pluginId: IronTimer, methodName: keepAwake
+12-01 03:49:45.130  3305  3305 V Capacitor: callback: 124564662, pluginId: IronTimer, methodName: keepAwake, methodData: {"on":false}
+12-01 03:49:45.132  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:49:45.238  3305  3305 V Capacitor/IronTimerPlugin: Notifying listeners for event timer
+12-01 03:49:45.241  3305  3305 I IronTimer: finish complete=true kind=hiit by=app
+12-01 03:49:45.244  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"type":"done","kind":"hiit","id":"c1796096945122","ini":1796096945122,"pausa":0,"pausadoEm":0,"running":false,"by":"app","endedAt":1796096985236}
+12-01 03:49:45.247  3305  6390 I IronTimer: tone notes=3
+12-01 03:49:45.939   519  1817 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/3305 AA=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46 callingPack=com.wsqm1990.ironjourney req=3 flags=0x0 sdk=36
+12-01 03:49:45.940  3305  3305 I IronTimer: speak result=0 rate=0.85 text=Workout complete. Great job!
+12-01 03:49:48.649   519  3038 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3305 clientId=android.media.AudioManager@38cfb21com.wsqm1990.ironjourney.Speaker$1@4112b46
+12-01 03:49:49.131  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:49.131  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564663, pluginId: IronTimer, methodName: ack
+12-01 03:49:49.131  3305  3305 V Capacitor: callback: 124564663, pluginId: IronTimer, methodName: ack, methodData: {}
+12-01 03:49:49.133  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:49:50.864   519  1804 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+12-01 03:49:50.866   829   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@e6646ba TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity } baseActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} topActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} origActivity=null realActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} numActivities=1 lastActiveTime=64117 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8f4f96b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{80efcc8 com.wsqm1990.ironjourney.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 03:49:50.869  3305  3305 D Capacitor: App restarted
+12-01 03:49:50.870  3305  3305 D Capacitor: App started
+12-01 03:49:50.871  3305  3305 D Capacitor/AppPlugin: Firing change: true
+12-01 03:49:50.871  3305  3305 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-01 03:49:50.871  3305  3305 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-01 03:49:50.871  3305  3305 V Capacitor/AppPlugin: Notifying listeners for event resume
+12-01 03:49:50.874  3305  3305 D Capacitor: App resumed
+12-01 03:49:50.876  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:49:50.877   829   863 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity}
+12-01 03:49:50.883   519   538 V WindowManager: Sent Transition #8 createdAt=12-01 03:49:50.862 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity } baseActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} topActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} origActivity=null realActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} numActivities=1 lastActiveTime=64117 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{7e21ab9 Task{f5885fa #8 type=standard A=10192:com.wsqm1990.ironjourney}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{37feefe com.wsqm1990.ironjourney.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 03:49:50.884   519   538 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7e21ab9 Task{f5885fa #8 type=standard A=10192:com.wsqm1990.ironjourney}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=8)/@0x673ed03 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ebe565f Task{382a1ba #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1e14cad sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-01 03:49:50.920   519   538 W ziparchive: Unable to open '/data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/base.dm': No such file or directory
+12-01 03:49:50.939   519  1804 I ImeTracker: com.wsqm1990.ironjourney:c0c34f2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 03:49:50.939   519  1804 I ImeTracker: com.wsqm1990.ironjourney:c0c34f2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 03:49:50.944  1483  1483 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.wsqm1990.ironjourney fieldId=0 fieldName=null extras=null}, false)
+12-01 03:49:52.007   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{8a9ef1e com.google.android.googlequicksearchbox/10132} BLOCKED
+12-01 03:49:53.402   519   571 I AppsFilter: interaction: PackageSetting{9a634f6 com.wsqm1990.ironjourney/10192} -> PackageSetting{95c679 com.google.android.contacts/10154} BLOCKED
+12-01 03:49:55.002  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:55.002  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564664, pluginId: IronTimer, methodName: vozInfo
+12-01 03:49:55.002  3305  3305 V Capacitor: callback: 124564664, pluginId: IronTimer, methodName: vozInfo, methodData: {"lang":"en-US"}
+12-01 03:49:55.003  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:55.005  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564665, pluginId: IronTimer, methodName: notifStatus
+12-01 03:49:55.005  3305  3305 V Capacitor: callback: 124564665, pluginId: IronTimer, methodName: notifStatus, methodData: {}
+12-01 03:49:55.005  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:55.006  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564666, pluginId: IronTimer, methodName: batteryStatus
+12-01 03:49:55.006  3305  3305 V Capacitor: callback: 124564666, pluginId: IronTimer, methodName: batteryStatus, methodData: {}
+12-01 03:49:55.009  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ready":true,"failed":false,"rate":0.8500000238418579,"lang":"en-US","avail":1,"engine":"com.google.android.tts","google":true,"engines":["com.google.android.tts"]}
+12-01 03:49:55.059  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"granted":true}
+12-01 03:49:55.060  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ignoring":false,"maker":"Google"}
+12-01 03:49:55.984  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:55.985  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564667, pluginId: SystemBars, methodName: setStyle
+12-01 03:49:55.985  3305  3305 V Capacitor: callback: 124564667, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DARK"}
+12-01 03:49:55.986  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:55.987  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564668, pluginId: IronTimer, methodName: vozInfo
+12-01 03:49:55.987  3305  3305 V Capacitor: callback: 124564668, pluginId: IronTimer, methodName: vozInfo, methodData: {"lang":"en-US"}
+12-01 03:49:55.987  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:55.988  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564669, pluginId: IronTimer, methodName: notifStatus
+12-01 03:49:55.988  3305  3305 V Capacitor: callback: 124564669, pluginId: IronTimer, methodName: notifStatus, methodData: {}
+12-01 03:49:55.988  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:55.988  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564670, pluginId: IronTimer, methodName: batteryStatus
+12-01 03:49:55.988  3305  3305 V Capacitor: callback: 124564670, pluginId: IronTimer, methodName: batteryStatus, methodData: {}
+12-01 03:49:55.991  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:49:55.993  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ready":true,"failed":false,"rate":0.8500000238418579,"lang":"en-US","avail":1,"engine":"com.google.android.tts","google":true,"engines":["com.google.android.tts"]}
+12-01 03:49:55.994  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"granted":true}
+12-01 03:49:55.994  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ignoring":false,"maker":"Google"}
+12-01 03:49:56.574  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:56.575  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564671, pluginId: SystemBars, methodName: setStyle
+12-01 03:49:56.576  3305  3305 V Capacitor: callback: 124564671, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DEFAULT"}
+12-01 03:49:56.577  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:56.578  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564672, pluginId: IronTimer, methodName: vozInfo
+12-01 03:49:56.578  3305  3305 V Capacitor: callback: 124564672, pluginId: IronTimer, methodName: vozInfo, methodData: {"lang":"en-US"}
+12-01 03:49:56.579  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:56.580  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564673, pluginId: IronTimer, methodName: notifStatus
+12-01 03:49:56.580  3305  3305 V Capacitor: callback: 124564673, pluginId: IronTimer, methodName: notifStatus, methodData: {}
+12-01 03:49:56.580  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:49:56.580  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564674, pluginId: IronTimer, methodName: batteryStatus
+12-01 03:49:56.580  3305  3305 V Capacitor: callback: 124564674, pluginId: IronTimer, methodName: batteryStatus, methodData: {}
+12-01 03:49:56.580  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:49:56.590  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ready":true,"failed":false,"rate":0.8500000238418579,"lang":"en-US","avail":1,"engine":"com.google.android.tts","google":true,"engines":["com.google.android.tts"]}
+12-01 03:49:56.590  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"granted":true}
+12-01 03:49:56.591  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ignoring":false,"maker":"Google"}
+12-01 03:49:57.734  3305  3619 D Capacitor: Handling local request: https://localhost/fonts/f14.woff2
+12-01 03:49:59.092  3305  3305 V Capacitor/AppPlugin: Notifying listeners for event backButton
+12-01 03:49:59.093  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"canGoBack":false}
+12-01 03:50:00.635  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:00.635  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564675, pluginId: IronTimer, methodName: vozInfo
+12-01 03:50:00.635  3305  3305 V Capacitor: callback: 124564675, pluginId: IronTimer, methodName: vozInfo, methodData: {"lang":"en-US"}
+12-01 03:50:00.636  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:00.636  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564676, pluginId: IronTimer, methodName: notifStatus
+12-01 03:50:00.636  3305  3305 V Capacitor: callback: 124564676, pluginId: IronTimer, methodName: notifStatus, methodData: {}
+12-01 03:50:00.637  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:00.637  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564677, pluginId: IronTimer, methodName: batteryStatus
+12-01 03:50:00.637  3305  3305 V Capacitor: callback: 124564677, pluginId: IronTimer, methodName: batteryStatus, methodData: {}
+12-01 03:50:00.641  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ready":true,"failed":false,"rate":0.8500000238418579,"lang":"en-US","avail":1,"engine":"com.google.android.tts","google":true,"engines":["com.google.android.tts"]}
+12-01 03:50:00.642  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"granted":true}
+12-01 03:50:00.642  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ignoring":false,"maker":"Google"}
+12-01 03:50:01.899  6490  6490 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 03:50:01.910  6490  6490 I AndroidRuntime: Using default boot image
+12-01 03:50:01.910  6490  6490 I AndroidRuntime: Leaving lock profiling enabled
+12-01 03:50:01.983  6490  6490 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-01 03:50:02.025  6490  6490 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 03:50:03.073  6490  6490 D AndroidRuntime: Shutting down VM
+12-01 03:50:03.247  3305  5612 D 990.ironjourney: PlayerBase::~PlayerBase()
+12-01 03:50:03.919  3305  3305 W 990.ironjourney: Accessing hidden method Landroid/view/MotionEvent;->getEventTimeNano()J (unsupported, reflection, allowed)
+12-01 03:50:05.831  3305  3305 V Capacitor/AppPlugin: Notifying listeners for event backButton
+12-01 03:50:05.832  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"canGoBack":false}
+12-01 03:50:06.375  3305  3305 W Capacitor/Console: File: https://localhost/capacitor.js - Line 2 - Msg: Capacitor plugin "WebView" already registered. Cannot register plugins twice.
+12-01 03:50:06.376  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:06.377  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 124564678, pluginId: WebView, methodName: setServerBasePath
+12-01 03:50:06.377  3305  3305 V Capacitor: callback: 124564678, pluginId: WebView, methodName: setServerBasePath, methodData: {"path":"\/data\/user\/0\/com.wsqm1990.ironjourney\/files\/bundles\/100044"}
+12-01 03:50:06.380  3305  3619 D Capacitor: Handling local request: https://localhost/
+12-01 03:50:06.380  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:50:06.396  3305  3619 D Capacitor: Handling local request: https://localhost/fonts/fonts.css
+12-01 03:50:06.397  3305  3635 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-01 03:50:06.421  3305  3619 D Capacitor: Handling local request: https://localhost/fonts/f6.woff2
+12-01 03:50:06.442  3305  3305 W Capacitor/Console: File: https://localhost/capacitor.js - Line 2 - Msg: Capacitor plugin "SystemBars" already registered. Cannot register plugins twice.
+12-01 03:50:06.443  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:06.444  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127093614, pluginId: SystemBars, methodName: setStyle
+12-01 03:50:06.444  3305  3305 V Capacitor: callback: 127093614, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DEFAULT"}
+12-01 03:50:06.445  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:06.445  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127093615, pluginId: IronTimer, methodName: addListener
+12-01 03:50:06.445  3305  3305 V Capacitor: callback: 127093615, pluginId: IronTimer, methodName: addListener, methodData: {"eventName":"timer"}
+12-01 03:50:06.446  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:06.447  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127093616, pluginId: App, methodName: addListener
+12-01 03:50:06.447  3305  3305 V Capacitor: callback: 127093616, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-01 03:50:06.447  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:06.448  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127093617, pluginId: App, methodName: addListener
+12-01 03:50:06.448  3305  3305 V Capacitor: callback: 127093617, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-01 03:50:06.451  3305  3621 D Capacitor: Handling local request: https://localhost/fonts/f8.woff2
+12-01 03:50:06.451  3305  3619 D Capacitor: Handling local request: https://localhost/fonts/f12.woff2
+12-01 03:50:06.454  3305  3627 D Capacitor: Handling local request: https://localhost/art/lpc/corpo/m/walk.png
+12-01 03:50:06.455  3305  3627 D Capacitor: Handling local request: https://localhost/art/lpc/cab/velho/walk.png
+12-01 03:50:06.457  3305  3635 D Capacitor: Handling local request: https://localhost/art/lpc/barba/lenhador/walk.png
+12-01 03:50:06.458  3305  3635 D Capacitor: Handling local request: https://localhost/art/lpc/camisa/m/walk.png
+12-01 03:50:06.459  3305  3635 D Capacitor: Handling local request: https://localhost/art/lpc/calca/m/walk.png
+12-01 03:50:06.460  3305  3635 D Capacitor: Handling local request: https://localhost/art/lpc/sapato/m/walk.png
+12-01 03:50:06.460  3305  3839 D Capacitor: Handling local request: https://localhost/art/lpc/manto/m/walk.png
+12-01 03:50:06.461  3305  3636 D Capacitor: Handling local request: https://localhost/art/lpc/chapeu-mago/walk.png
+12-01 03:50:06.462  3305  3621 D Capacitor: Handling local request: https://localhost/art/lpc/arma/cajado/walk.png
+12-01 03:50:06.463  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/arma/cajado-tras/walk.png
+12-01 03:50:06.467  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:06.468  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127093618, pluginId: IronTimer, methodName: info
+12-01 03:50:06.468  3305  3305 V Capacitor: callback: 127093618, pluginId: IronTimer, methodName: info, methodData: {}
+12-01 03:50:06.473  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:50:06.479  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"versionName":"1.0.44","versionCode":44,"installer":"","shell":5,"sdk":34,"maker":"Google","model":"sdk_gphone64_x86_64"}
+12-01 03:50:06.480  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:06.481  3305  3839 D Capacitor: Handling local request: https://localhost/art/lpc/cab/m/walk.png
+12-01 03:50:06.481  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/cabelo/plain/walk.png
+12-01 03:50:06.482  3305  3619 D Capacitor: Handling local request: https://localhost/art/lpc/arma/maca/walk.png
+12-01 03:50:06.482  3305  3627 D Capacitor: Handling local request: https://localhost/art/lpc/arma/maca-tras/walk.png
+12-01 03:50:06.483  3305  3627 D Capacitor: Handling local request: https://localhost/art/lpc/escudo/redondo/walk.png
+12-01 03:50:06.483  3305  3627 D Capacitor: Handling local request: https://localhost/fonts/f16.woff2
+12-01 03:50:06.483  3305  3627 D Capacitor: Handling local request: https://localhost/fonts/f2.woff2
+12-01 03:50:06.485  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127093619, pluginId: IronTimer, methodName: vozInfo
+12-01 03:50:06.485  3305  3305 V Capacitor: callback: 127093619, pluginId: IronTimer, methodName: vozInfo, methodData: {"lang":"en-US"}
+12-01 03:50:06.502  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"ready":true,"failed":false,"rate":0.8500000238418579,"lang":"en-US","avail":1,"engine":"com.google.android.tts","google":true,"engines":["com.google.android.tts"]}
+12-01 03:50:08.957  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:08.958  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127093620, pluginId: IronTimer, methodName: keepBundle
+12-01 03:50:08.959  3305  3305 V Capacitor: callback: 127093620, pluginId: IronTimer, methodName: keepBundle, methodData: {"path":"\/data\/user\/0\/com.wsqm1990.ironjourney\/files\/bundles\/100044"}
+12-01 03:50:08.959  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:08.959  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127093621, pluginId: IronTimer, methodName: cleanBundles
+12-01 03:50:08.960  3305  3305 V Capacitor: callback: 127093621, pluginId: IronTimer, methodName: cleanBundles, methodData: {"keep":["100044","100044"]}
+12-01 03:50:08.961  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:50:08.961  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:50:12.958  3305  3305 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:12.959  3305  3305 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 127093622, pluginId: IronTimer, methodName: fetchText
+12-01 03:50:12.959  3305  3305 V Capacitor: callback: 127093622, pluginId: IronTimer, methodName: fetchText, methodData: {"url":"https:\/\/github.com\/wsqm1990-collab\/iron-journey\/releases\/latest\/download\/version.json"}
+12-01 03:50:12.961  3305  6546 I CapacitorCookies: Getting cookies at: 'https://github.com/wsqm1990-collab/iron-journey/releases/latest/download/version.json'
+12-01 03:50:12.964  3305  6546 I CapacitorCookies: Getting cookies at: 'https://github.com/wsqm1990-collab/iron-journey/releases/latest/download/version.json'
+12-01 03:50:13.657  3305  6546 I CapacitorCookies: Getting cookies at: 'https://github.com/wsqm1990-collab/iron-journey/releases/download/v1.0.43/version.json'
+12-01 03:50:13.824  3305  6546 I CapacitorCookies: Getting cookies at: 'https://release-assets.githubusercontent.com/github-production-release-asset/1454748316/c583bdd7-6307-461c-a304-38825d429de8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-01T04%3A40%3A42Z&rscd=attachment%3B+filename%3Dversion.json&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-01T03%3A40%3A26Z&ske=2026-12-01T04%3A40%3A42Z&sks=b&skv=2018-11-09&sig=8ucZ%2FWZFYNfahG3xnvFUSpPMoIy%2Fm4PcokkYnyb8DNE%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjA5NzMxMywibmJmIjoxNzk2MDk3MDEzLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.BpEWZLdeRilK8syNRpyLFS4srn0ohrWa16DI_jtCKW8&response-content-disposition=attachment%3B%20filename%3Dversion.json&response-content-type=application%2Foctet-stream'
+12-01 03:50:13.839  3305  3305 I Capacitor/Console: File:  - Line 333 - Msg: {"text":"{\"build\":43,\"zip\":\"https://github.com/wsqm1990-collab/IRON-JOURNEY/releases/download/v1.0.43/web.zip\",\"sha256\":\"d5348d36fdbfa802510eee7d7f81ed13a20ec7088cdf39da2bbc25d0f5784c24\",\"minShell\":1,\"apk\":\"https://github.com/wsqm1990-collab/IRON-JOURNEY/releases/download/v1.0.43/Swordbell.apk\"}\n"}
+12-01 03:50:17.473   519  2709 I ActivityManager: Force stopping com.wsqm1990.ironjourney appid=10192 user=0: from pid 6552
+12-01 03:50:17.474   519  2709 I ActivityManager: Killing 3305:com.wsqm1990.ironjourney/u0a192 (adj 0): stop com.wsqm1990.ironjourney due to from pid 6552
+12-01 03:50:17.476   519  2709 I ActivityManager: Killing 3601:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-01 03:50:17.476   519  2709 W ActivityTaskManager: Force removing ActivityRecord{b0b0025 u0 com.wsqm1990.ironjourney/.MainActivity t8 f}}: app died, no saved state
+12-01 03:50:17.478   829   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@442b746 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} numActivities=0 lastActiveTime=107048 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@a638d07} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 03:50:17.510  1035  1035 D CarrierSvcBindHelper: onHandleForceStop: [com.wsqm1990.ironjourney]
+12-01 03:50:17.524   519  2709 V ActivityManager: Got obituary of 3305:com.wsqm1990.ironjourney
+12-01 03:50:17.525   519   817 I ImeTracker: com.wsqm1990.ironjourney:e1f664eb: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-01 03:50:17.526   519  3078 I WindowManager: WIN DEATH: Window{c8bf7c9 u0 com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity}
+12-01 03:50:17.526   519  3078 W InputManager-JNI: Input channel object 'c8bf7c9 com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity (client)' was disposed without first being removed with the input manager!
+12-01 03:50:17.529   519   585 D TextToSpeechManagerPerUserService: Unbinding TTS engine: com.google.android.tts. Reason: client process death is reported
+12-01 03:50:17.545   519   817 I ImeTracker: com.wsqm1990.ironjourney:e1f664eb: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 03:50:17.546   519   519 W TextToSpeechManagerPerUserService: Disconnected from TTS engine
+12-01 03:50:17.547   519   519 I TextToSpeechManagerPerUserService: Failed running callback method: android.os.DeadObjectException
+12-01 03:50:17.564   519   538 V WindowManager: Sent Transition #9 createdAt=12-01 03:50:17.476 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} numActivities=0 lastActiveTime=107048 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{7e21ab9 Task{f5885fa #8 type=standard A=10192:com.wsqm1990.ironjourney}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 03:50:17.564   519   538 V WindowManager:     info={id=9 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{7e21ab9 Task{f5885fa #8 type=standard A=10192:com.wsqm1990.ironjourney}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0x673ed03 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ebe565f Task{382a1ba #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1e14cad sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{c87476 token=android.os.Binder@bbbeb11})/@0xde968b8 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-01 03:50:17.579   519   542 W WindowManager: Failed to deliver inset control state change to w=Window{c8bf7c9 u0 com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity EXITING}
+12-01 03:50:17.589   519   928 W WindowManager: Exception thrown during dispatchAppVisibility Window{c8bf7c9 u0 com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity EXITING}
+12-01 03:50:18.528   519   928 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-01 03:50:18.530   829   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@3fb33fc TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity } baseActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} topActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} origActivity=null realActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} numActivities=1 lastActiveTime=134707 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@cb41a85} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a200da com.wsqm1990.ironjourney.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 03:50:18.541   519   549 I ActivityManager: Start proc 6571:com.wsqm1990.ironjourney/u0a192 for next-top-activity {com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity}
+12-01 03:50:18.542   519   586 D CoreBackPreview: Window{fb3dc31 u0 Splash Screen com.wsqm1990.ironjourney}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@18e097, mPriority=0, mIsAnimationCallback=false}
+12-01 03:50:18.547   519   538 V WindowManager: Sent Transition #10 createdAt=12-01 03:50:18.525 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.wsqm1990.ironjourney/.MainActivity } baseActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} topActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} origActivity=null realActivity=ComponentInfo{com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity} numActivities=1 lastActiveTime=134707 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{500ef33 Task{7ea59b5 #9 type=standard A=10192:com.wsqm1990.ironjourney}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{568e069 com.wsqm1990.ironjourney.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 03:50:18.549   519   538 V WindowManager:     info={id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{500ef33 Task{7ea59b5 #9 type=standard A=10192:com.wsqm1990.ironjourney}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x2b90a6d sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{ebe565f Task{382a1ba #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1e14cad sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-01 03:50:18.562  6571  6571 I 990.ironjourney: Late-enabling -Xcheck:jni
+12-01 03:50:18.577  6571  6571 I 990.ironjourney: Using CollectorTypeCC GC.
+12-01 03:50:18.578  6571  6571 W 990.ironjourney: Unexpected CPU variant for x86: x86_64.
+12-01 03:50:18.578  6571  6571 W 990.ironjourney: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 03:50:18.612  6571  6571 W ziparchive: Unable to open '/data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/base.dm': No such file or directory
+12-01 03:50:18.612  6571  6571 W ziparchive: Unable to open '/data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/base.dm': No such file or directory
+12-01 03:50:18.659  6571  6571 D nativeloader: Configuring clns-6 for other apk /data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.wsqm1990.ironjourney
+12-01 03:50:18.665  6571  6571 V GraphicsEnvironment: ANGLE GameManagerService for com.wsqm1990.ironjourney: false
+12-01 03:50:18.665  6571  6571 V GraphicsEnvironment: com.wsqm1990.ironjourney is not listed in per-application setting
+12-01 03:50:18.700  6571  6571 W 990.ironjourney: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-01 03:50:18.705  6571  6571 W 990.ironjourney: Entry not found
+12-01 03:50:18.707   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{c2bb0f7 com.android.cts.priv.ctsshim/10182} BLOCKED
+12-01 03:50:18.707   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{48fcb64 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-01 03:50:18.707   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{48a41cd com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-01 03:50:18.707   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{8a9ef1e com.google.android.googlequicksearchbox/10132} BLOCKED
+12-01 03:50:18.707   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{9e06593 com.google.android.onetimeinitializer/10127} BLOCKED
+12-01 03:50:18.707   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{63039d0 com.google.android.ext.shared/10100} BLOCKED
+12-01 03:50:18.707   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{b062dc9 com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{60aecce com.android.virtualmachine.res/10187} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{c21c7ef com.google.android.federatedcompute/10170} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{72722fc com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{33add85 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{96d07da com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{86cf40b com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{44172e8 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{850cd01 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{8a3c7a6 com.android.htmlviewer/10115} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{4f4c5e7 com.google.android.health.connect.backuprestore/10190} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{82ed594 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{7ce2df4 com.google.android.apps.messaging/10129} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{b34b832 com.google.android.soundpicker/10136} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{e3dd983 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{6edb700 com.google.android.configupdater/10130} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{af91b39 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{972257e com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{a7a8adf com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{3f7432c com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{6c731f5 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{c871b8a com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{6a6f5fb com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{f2b6618 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{d25f871 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{3436656 com.google.android.hotspot2.osulogin/10180} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{964f6d7 com.android.simappdialog/10112} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{47ccbc4 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{cd0aaad com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{7a791e2 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{4ce206e com.android.camera2/10145} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{a5ce030 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{afa44a9 com.google.android.deskclock/10152} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{130ea2e com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{382191d com.google.android.as/10124} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{d4ed332 com.google.android.gm/10142} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{3098265 com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{fe57b3a com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{91d53eb com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{3d08548 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{614dfe1 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{c201106 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{f7b43c7 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{90cadf4 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{61e991d com.android.printspooler/10102} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{71c3792 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{cde5563 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{640b560 com.android.dreams.basic/10104} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{910aa19 com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{8423ade com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{7d6e4bf com.google.android.as.oss/10122} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{aebc78c com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{25432c1 com.google.android.devicelockcontroller/10186} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{33326ea com.google.android.dialer/10128} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{59f0ddb com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{d53d078 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{b048351 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{294c7b6 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{af6acb7 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{317c24 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{bd038d com.google.android.captiveportallogin/10113} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{39da942 com.android.musicfx/10088} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{ebf5d53 com.google.android.apps.docs/10153} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{14f1d79 com.google.android.apps.maps/10155} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{71c3690 com.google.android.modulemetadata/10147} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{3034b89 com.google.android.markup/10135} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{e61178e com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{7969a66 com.google.android.rkpdapp/10191} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{95c679 com.google.android.contacts/10154} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{f4c1745 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{6db1e9a com.google.android.overlay.googleconfig/10055} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{3bb23cb com.android.chrome/10149} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{59847a8 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{b9be2c1 com.google.android.apps.customization.pixel/10146} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{2bc8a66 com.google.android.tag/10082} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{d5631a7 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{efe3654 com.google.android.partnersetup/10125} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{fc2e9fd com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{ff6e6f2 com.google.android.apps.nexuslauncher/10168} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{7aa4143 com.google.android.nearby.halfsheet/10173} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{3263c0 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{65928f9 com.google.android.safetycenter.resources/10184} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{808803e com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{a5ae9f com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{fb9fbec com.google.android.connectivity.resources/10172} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{17a5bb5 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{c08624a com.google.android.feedback/10162} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{cc095bb com.google.android.printservice.recommendation/10109} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{540ead8 com.google.android.apps.photos/10140} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{eecc2e0 com.google.android.calendar/10143} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{f41fe31 com.google.android.documentsui/10099} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{5725916 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{5d8d297 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{545dc84 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{a074c6d com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{7b2f0a2 com.google.mainline.telemetry/10151} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{bce0133 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{b863cf0 com.android.providers.partnerbookmarks/10101} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{594269 com.android.wallpaper.livepicker/10090} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{e7374ee com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{2dd7d8f com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{2a381c com.google.mainline.adservices/10137} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{ba9c25 com.android.imsserviceentitlement/10117} BLOCKED
+12-01 03:50:18.708   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{4a5f1fa com.google.android.healthconnect.controller/10189} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{bbe63ab com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{3b0ba08 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{51dd5a1 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{5133c6 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{17d8f87 com.android.bookmarkprovider/10114} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{d9b6eb4 com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{a212add com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{f1cc652 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{9199d23 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{9dac220 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{e0a97d9 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{280a1df com.google.android.settings.intelligence/10118} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{8671d55 com.google.android.projection.gearhead/10123} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{edee87f com.google.android.uwb.resources/10181} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{cf33140 com.android.cts.ctsshim/10183} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{f9e04c com.google.android.wifi.resources/10178} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{383d895 com.google.android.wifi.dialog/10179} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{35ecdaa com.google.android.apps.wallpaper/10161} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{d838d9b com.google.android.odad/10121} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{70ab538 com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{4166911 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{5b41a76 com.android.bluetoothmidiservice/10107} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{b036877 com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{d51ece4 com.google.android.cellbroadcastreceiver/10188} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{e67854d com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{33f6802 android.auto_generated_rro_product__/10069} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{73c1513 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{2b2f350 com.google.android.inputmethod.latin/10144} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{c342949 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-01 03:50:18.709   519   586 I AppsFilter: interaction: PackageSetting{add1d87 com.wsqm1990.ironjourney/10192} -> PackageSetting{e40024e com.google.android.apps.restore/10120} BLOCKED
+12-01 03:50:18.726  6571  6571 W 990.ironjourney: Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-01 03:50:18.726  6571  6571 W 990.ironjourney: Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-01 03:50:18.726  6571  6571 W 990.ironjourney: Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-01 03:50:18.726  6571  6571 W 990.ironjourney: Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-01 03:50:18.726  6571  6571 W 990.ironjourney: Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-01 03:50:18.772   519   549 I ActivityManager: Start proc 6599:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.wsqm1990.ironjourney/org.chromium.content.app.SandboxedProcessService0:0}
+12-01 03:50:18.775  6571  6612 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-01 03:50:18.790  6599  6599 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-01 03:50:18.805  6571  6613 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-01 03:50:18.807  6571  6611 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.wsqm1990.ironjourney/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-01 03:50:18.807  6571  6611 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-01 03:50:18.853  6571  6571 D Capacitor: Starting BridgeActivity
+12-01 03:50:18.861  6571  6571 D Capacitor: Registering plugin instance: CapacitorCookies
+12-01 03:50:18.863  6571  6571 D Capacitor: Registering plugin instance: WebView
+12-01 03:50:18.864  6571  6571 D Capacitor: Registering plugin instance: CapacitorHttp
+12-01 03:50:18.865  6571  6571 D Capacitor: Registering plugin instance: SystemBars
+12-01 03:50:18.866  6571  6571 D Capacitor: Registering plugin instance: IronTimer
+12-01 03:50:18.868  6571  6571 D Capacitor: Registering plugin instance: App
+12-01 03:50:18.884  6571  6571 W Capacitor: Unable to read file at path public/plugins
+12-01 03:50:18.886  6571  6571 D Capacitor: Loading app at https://localhost
+12-01 03:50:18.894  6571  6571 I IronTimer: using kept bundle /data/user/0/com.wsqm1990.ironjourney/files/bundles/100044
+12-01 03:50:18.905  6571  6571 D Capacitor: App started
+12-01 03:50:18.909  6571  6571 D Capacitor/AppPlugin: Firing change: true
+12-01 03:50:18.909  6571  6571 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-01 03:50:18.909  6571  6571 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-01 03:50:18.911  6571  6571 D Capacitor: App resumed
+12-01 03:50:18.935  6571  6613 D Capacitor: Handling local request: https://localhost/
+12-01 03:50:18.955   519   817 D CoreBackPreview: Window{7d3eff8 u0 com.wsqm1990.ironjourney/com.wsqm1990.ironjourney.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aa3f12f, mPriority=0, mIsAnimationCallback=false}
+12-01 03:50:19.064   519   538 W ziparchive: Unable to open '/data/app/~~C693IdZzLgoXZImWzjh3gQ==/com.wsqm1990.ironjourney-LH9Hs9ye-JwkIVNAqqdL3g==/base.dm': No such file or directory
+12-01 03:50:19.065   519   538 I ActivityTaskManager: Displayed com.wsqm1990.ironjourney/.MainActivity for user 0: +540ms
+12-01 03:50:19.079  6571  6614 D Capacitor: Handling local request: https://localhost/
+12-01 03:50:19.088   519   817 D CoreBackPreview: Window{fb3dc31 u0 Splash Screen com.wsqm1990.ironjourney EXITING}: Setting back callback null
+12-01 03:50:19.088   519   817 W InputManager-JNI: Input channel object 'fb3dc31 Splash Screen com.wsqm1990.ironjourney (client)' was disposed without first being removed with the input manager!
+12-01 03:50:19.104   519   586 I ImeTracker: com.wsqm1990.ironjourney:6d2441a0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 03:50:19.104   519   586 I ImeTracker: com.wsqm1990.ironjourney:6d2441a0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 03:50:19.105  6571  6623 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-01 03:50:19.107  1483  1483 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.wsqm1990.ironjourney fieldId=0 fieldName=null extras=null}, false)
+12-01 03:50:19.107  6571  6616 D Capacitor: Handling local request: https://localhost/fonts/fonts.css
+12-01 03:50:19.153  6571  6611 D Capacitor: Handling local request: https://localhost/fonts/fonts.css
+12-01 03:50:19.154  6571  6612 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-01 03:50:19.206  6571  6571 W Capacitor/Console: File: https://localhost/capacitor.js - Line 2 - Msg: Capacitor plugin "SystemBars" already registered. Cannot register plugins twice.
+12-01 03:50:19.207  6571  6571 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:19.208  6571  6571 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25357872, pluginId: SystemBars, methodName: setStyle
+12-01 03:50:19.208  6571  6571 V Capacitor: callback: 25357872, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"DEFAULT"}
+12-01 03:50:19.209  6571  6571 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:19.209  6571  6571 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25357873, pluginId: IronTimer, methodName: addListener
+12-01 03:50:19.209  6571  6571 V Capacitor: callback: 25357873, pluginId: IronTimer, methodName: addListener, methodData: {"eventName":"timer"}
+12-01 03:50:19.209  6571  6571 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:19.209  6571  6571 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25357874, pluginId: App, methodName: addListener
+12-01 03:50:19.210  6571  6571 V Capacitor: callback: 25357874, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-01 03:50:19.210  6571  6571 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:19.210  6571  6571 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25357875, pluginId: App, methodName: addListener
+12-01 03:50:19.210  6571  6571 V Capacitor: callback: 25357875, pluginId: App, methodName: addListener, methodData: {"eventName":"resume"}
+12-01 03:50:19.213  6571  6611 D Capacitor: Handling local request: https://localhost/fonts/f6.woff2
+12-01 03:50:19.213  6571  6612 D Capacitor: Handling local request: https://localhost/fonts/f8.woff2
+12-01 03:50:19.214  6571  6611 D Capacitor: Handling local request: https://localhost/fonts/f12.woff2
+12-01 03:50:19.227  6571  6611 D Capacitor: Handling local request: https://localhost/fonts/f16.woff2
+12-01 03:50:19.228  6571  6612 D Capacitor: Handling local request: https://localhost/fonts/f2.woff2
+12-01 03:50:19.233  6571  6612 D Capacitor: Handling local request: https://localhost/art/lpc/corpo/m/walk.png
+12-01 03:50:19.234  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/cab/velho/walk.png
+12-01 03:50:19.236  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/barba/lenhador/walk.png
+12-01 03:50:19.237  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/camisa/m/walk.png
+12-01 03:50:19.239  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/calca/m/walk.png
+12-01 03:50:19.240  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/sapato/m/walk.png
+12-01 03:50:19.241  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/manto/m/walk.png
+12-01 03:50:19.243  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/chapeu-mago/walk.png
+12-01 03:50:19.244  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/arma/cajado/walk.png
+12-01 03:50:19.246  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/arma/cajado-tras/walk.png
+12-01 03:50:19.247  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/cab/m/walk.png
+12-01 03:50:19.249  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/cabelo/plain/walk.png
+12-01 03:50:19.250  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/arma/maca/walk.png
+12-01 03:50:19.251  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/arma/maca-tras/walk.png
+12-01 03:50:19.253  6571  6611 D Capacitor: Handling local request: https://localhost/art/lpc/escudo/redondo/walk.png
+12-01 03:50:19.254  6571  6571 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:19.255  6571  6571 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25357876, pluginId: IronTimer, methodName: info
+12-01 03:50:19.255  6571  6571 V Capacitor: callback: 25357876, pluginId: IronTimer, methodName: info, methodData: {}
+12-01 03:50:19.258  6571  6571 I Capacitor/Console: File:  - Line 333 - Msg: undefined
+12-01 03:50:19.271  6571  6571 I Capacitor/Console: File:  - Line 333 - Msg: {"versionName":"1.0.44","versionCode":44,"installer":"","shell":5,"sdk":34,"maker":"Google","model":"sdk_gphone64_x86_64"}
+12-01 03:50:19.272  6571  6571 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:19.272  6571  6571 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25357877, pluginId: IronTimer, methodName: vozInfo
+12-01 03:50:19.273  6571  6571 V Capacitor: callback: 25357877, pluginId: IronTimer, methodName: vozInfo, methodData: {"lang":"en-US"}
+12-01 03:50:19.276   519   817 D TextToSpeechManagerPerUserService: Trying to start connection to TTS engine: com.google.android.tts
+12-01 03:50:19.278  3245  3245 I GoogleTtsServicePeer: Creating Google TTS service, version googletts.google-speech-apk_20230123.02_p3.506463867
+12-01 03:50:19.279  6571  6636 I TextToSpeech: Sucessfully bound to com.google.android.tts
+12-01 03:50:19.280   519   519 D TextToSpeechManagerPerUserService: Connected successfully to TTS engine: com.google.android.tts
+12-01 03:50:19.280  6571  6585 I TextToSpeech: Connected to TTS engine
+12-01 03:50:19.293  6571  6663 I TextToSpeech: Setting up the connection to TTS engine...
+12-01 03:50:19.826  6571  6611 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-01 03:50:19.828  6571  6571 I IronTimer: tts init status=0 engine=com.google.android.tts
+12-01 03:50:20.213  6571  6571 I IronTimer: tts language en-US result=1 engine=com.google.android.tts
+12-01 03:50:20.214  6571  6571 I Capacitor/Console: File:  - Line 333 - Msg: {"ready":false,"failed":false,"rate":0.8500000238418579}
+12-01 03:50:21.333  6571  6571 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:21.333  6571  6571 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25357878, pluginId: IronTimer, methodName: vozInfo
+12-01 03:50:21.334  6571  6571 V Capacitor: callback: 25357878, pluginId: IronTimer, methodName: vozInfo, methodData: {"lang":"en-US"}
+12-01 03:50:21.338  6571  6571 I Capacitor/Console: File:  - Line 333 - Msg: {"ready":true,"failed":false,"rate":0.8500000238418579,"lang":"en-US","avail":1,"engine":"com.google.android.tts","google":true,"engines":["com.google.android.tts"]}
+12-01 03:50:24.586  6571  6668 D ProfileInstaller: Installing profile for com.wsqm1990.ironjourney
+12-01 03:50:25.240  6571  6571 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:25.241  6571  6571 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25357879, pluginId: IronTimer, methodName: fetchText
+12-01 03:50:25.241  6571  6571 V Capacitor: callback: 25357879, pluginId: IronTimer, methodName: fetchText, methodData: {"url":"https:\/\/github.com\/wsqm1990-collab\/iron-journey\/releases\/latest\/download\/version.json"}
+12-01 03:50:25.246  6571  6675 I CapacitorCookies: Getting cookies at: 'https://github.com/wsqm1990-collab/iron-journey/releases/latest/download/version.json'
+12-01 03:50:25.723  6571  6571 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:25.724  6571  6571 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25357880, pluginId: IronTimer, methodName: fetchText
+12-01 03:50:25.724  6571  6571 V Capacitor: callback: 25357880, pluginId: IronTimer, methodName: fetchText, methodData: {"url":"https:\/\/github.com\/wsqm1990-collab\/iron-journey\/releases\/latest\/download\/version.json"}
+12-01 03:50:25.725  6571  6685 I CapacitorCookies: Getting cookies at: 'https://github.com/wsqm1990-collab/iron-journey/releases/latest/download/version.json'
+12-01 03:50:25.807  6571  6675 I CapacitorCookies: Setting cookie '_gh_sess=ckcptw%2Fl0SmW5lBdNqdfkSNHajrgbEFcuVakwHXTGMiE4g2s97XluLcXOIqVubmgELq9ju3cDp722gOVpPuj9bJRYTWf7eV9Pr0GofkCVtd828BTy9aGXbghRM3q%2BfHx4Z9o9ilNd3mSDzdcL7pheomUsZ4iemazcAacjtAZtVsT4DyzGs9i1v%2FkTxI4EmQqPG%2BN6tc%2FLLRnVhaRovYlGlg9w8gJgDzwSMmXCEUfF5vS3%2B8L1U7IvXIBYCNDOWJVXjWuY1zJfuyk%2BbQfFUnUyQ%3D%3D--criO6J1XK2zqS6ZO--%2FsGP%2FrNHcVj3%2FLMdDfgkOQ%3D%3D; path=/; HttpOnly; secure; SameSite=Lax' at: 'https://github.com/wsqm1990-collab/iron-journey/releases/latest/download/version.json'
+12-01 03:50:25.809  6571  6675 I CapacitorCookies: Setting cookie '_gh_sess=ckcptw%2Fl0SmW5lBdNqdfkSNHajrgbEFcuVakwHXTGMiE4g2s97XluLcXOIqVubmgELq9ju3cDp722gOVpPuj9bJRYTWf7eV9Pr0GofkCVtd828BTy9aGXbghRM3q%2BfHx4Z9o9ilNd3mSDzdcL7pheomUsZ4iemazcAacjtAZtVsT4DyzGs9i1v%2FkTxI4EmQqPG%2BN6tc%2FLLRnVhaRovYlGlg9w8gJgDzwSMmXCEUfF5vS3%2B8L1U7IvXIBYCNDOWJVXjWuY1zJfuyk%2BbQfFUnUyQ%3D%3D--criO6J1XK2zqS6ZO--%2FsGP%2FrNHcVj3%2FLMdDfgkOQ%3D%3D; path=/; HttpOnly; secure; SameSite=Lax' at: 'https://localhost'
+12-01 03:50:25.812  6571  6675 I CapacitorCookies: Getting cookies at: 'https://github.com/wsqm1990-collab/iron-journey/releases/download/v1.0.43/version.json'
+12-01 03:50:25.872  6571  6675 I CapacitorCookies: Getting cookies at: 'https://release-assets.githubusercontent.com/github-production-release-asset/1454748316/c583bdd7-6307-461c-a304-38825d429de8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-01T04%3A40%3A42Z&rscd=attachment%3B+filename%3Dversion.json&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-01T03%3A40%3A26Z&ske=2026-12-01T04%3A40%3A42Z&sks=b&skv=2018-11-09&sig=8ucZ%2FWZFYNfahG3xnvFUSpPMoIy%2Fm4PcokkYnyb8DNE%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjA5NzMxMywibmJmIjoxNzk2MDk3MDEzLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.BpEWZLdeRilK8syNRpyLFS4srn0ohrWa16DI_jtCKW8&response-content-disposition=attachment%3B%20filename%3Dversion.json&response-content-type=application%2Foctet-stream'
+12-01 03:50:25.900  6571  6685 I CapacitorCookies: Setting cookie '_gh_sess=I5YXWm5T00rxOXR497NVadmVYHEDaupdGKznmla7z6ktC1nn8DMuU2hcBvWe84Ivv1O%2BRxX6T%2FOpoq4UgRu9No7i2ck3Jm9hgOnx%2Bdc02RYxu2Q6P%2FXB3FULo5xo76582l0hV8pt4JnT8I5kOqU5RLqBzGtd4zXH2TGvTx%2Bv97vhm%2FyCt9%2B635TCNmn2Viq0GHded%2BpUPDH7lbKuaVj0hb2qEb7iOxLH%2Fb8RccCnqk0mVCTRLcKvhdCtocd7TOUuuY5PethjfChgeU%2BMeHCe8g%3D%3D--OR9su77Z5iToMUTd--Iww8FeBLIXlnwrT%2FGgx6UA%3D%3D; path=/; HttpOnly; secure; SameSite=Lax' at: 'https://github.com/wsqm1990-collab/iron-journey/releases/latest/download/version.json'
+12-01 03:50:25.907  6571  6685 I CapacitorCookies: Setting cookie '_gh_sess=I5YXWm5T00rxOXR497NVadmVYHEDaupdGKznmla7z6ktC1nn8DMuU2hcBvWe84Ivv1O%2BRxX6T%2FOpoq4UgRu9No7i2ck3Jm9hgOnx%2Bdc02RYxu2Q6P%2FXB3FULo5xo76582l0hV8pt4JnT8I5kOqU5RLqBzGtd4zXH2TGvTx%2Bv97vhm%2FyCt9%2B635TCNmn2Viq0GHded%2BpUPDH7lbKuaVj0hb2qEb7iOxLH%2Fb8RccCnqk0mVCTRLcKvhdCtocd7TOUuuY5PethjfChgeU%2BMeHCe8g%3D%3D--OR9su77Z5iToMUTd--Iww8FeBLIXlnwrT%2FGgx6UA%3D%3D; path=/; HttpOnly; secure; SameSite=Lax' at: 'https://localhost'
+12-01 03:50:25.910  6571  6685 I CapacitorCookies: Getting cookies at: 'https://github.com/wsqm1990-collab/iron-journey/releases/download/v1.0.43/version.json'
+12-01 03:50:25.938  6571  6571 I Capacitor/Console: File:  - Line 333 - Msg: {"text":"{\"build\":43,\"zip\":\"https://github.com/wsqm1990-collab/IRON-JOURNEY/releases/download/v1.0.43/web.zip\",\"sha256\":\"d5348d36fdbfa802510eee7d7f81ed13a20ec7088cdf39da2bbc25d0f5784c24\",\"minShell\":1,\"apk\":\"https://github.com/wsqm1990-collab/IRON-JOURNEY/releases/download/v1.0.43/Swordbell.apk\"}\n"}
+12-01 03:50:25.940  6571  6571 I Capacitor/Console: File:  - Line 349 - Msg: [object Object]
+12-01 03:50:25.941  6571  6571 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 25357881, pluginId: IronTimer, methodName: fetchBundle
+12-01 03:50:25.941  6571  6571 V Capacitor: callback: 25357881, pluginId: IronTimer, methodName: fetchBundle, methodData: {"url":"https:\/\/github.com\/wsqm1990-collab\/IRON-JOURNEY\/releases\/download\/v1.0.43\/web.zip","build":"net-test","sha256":"d5348d36fdbfa802510eee7d7f81ed13a20ec7088cdf39da2bbc25d0f5784c24"}
+12-01 03:50:25.943  6571  6690 I CapacitorCookies: Getting cookies at: 'https://github.com/wsqm1990-collab/IRON-JOURNEY/releases/download/v1.0.43/web.zip'
+12-01 03:50:25.970  6571  6685 I CapacitorCookies: Getting cookies at: 'https://release-assets.githubusercontent.com/github-production-release-asset/1454748316/c583bdd7-6307-461c-a304-38825d429de8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-01T04%3A40%3A42Z&rscd=attachment%3B+filename%3Dversion.json&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-01T03%3A40%3A26Z&ske=2026-12-01T04%3A40%3A42Z&sks=b&skv=2018-11-09&sig=8ucZ%2FWZFYNfahG3xnvFUSpPMoIy%2Fm4PcokkYnyb8DNE%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjA5NzMxMywibmJmIjoxNzk2MDk3MDEzLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.BpEWZLdeRilK8syNRpyLFS4srn0ohrWa16DI_jtCKW8&response-content-disposition=attachment%3B%20filename%3Dversion.json&response-content-type=application%2Foctet-stream'
+12-01 03:50:25.983  6571  6571 I Capacitor/Console: File:  - Line 333 - Msg: {"text":"{\"build\":43,\"zip\":\"https://github.com/wsqm1990-collab/IRON-JOURNEY/releases/download/v1.0.43/web.zip\",\"sha256\":\"d5348d36fdbfa802510eee7d7f81ed13a20ec7088cdf39da2bbc25d0f5784c24\",\"minShell\":1,\"apk\":\"https://github.com/wsqm1990-collab/IRON-JOURNEY/releases/download/v1.0.43/Swordbell.apk\"}\n"}
+12-01 03:50:26.127  6571  6690 I CapacitorCookies: Getting cookies at: 'https://release-assets.githubusercontent.com/github-production-release-asset/1454748316/3e9b6b99-b3d3-477d-bbef-7ade6e982308?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-01T04%3A47%3A36Z&rscd=attachment%3B+filename%3Dweb.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-01T03%3A47%3A13Z&ske=2026-12-01T04%3A47%3A36Z&sks=b&skv=2018-11-09&sig=szDIM3g0%2FJQyIMdCP7tsObxxKlLGd94sbCSjybVKR%2BM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjA5NzMyNiwibmJmIjoxNzk2MDk3MDI2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Nzqo2gpxrVvsz9AE8A0Ig0D31lLTIipimfVnkd-AHZ0&response-content-disposition=attachment%3B%20filename%3Dweb.zip&response-content-type=application%2Foctet-stream'
+12-01 03:50:26.453  6571  6690 I IronTimer: bundle ready net-test
+12-01 03:50:26.454  6571  6571 I Capacitor/Console: File:  - Line 333 - Msg: {"path":"/data/user/0/com.wsqm1990.ironjourney/files/bundles/net-test"}
