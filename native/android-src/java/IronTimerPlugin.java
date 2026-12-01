@@ -13,6 +13,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.speech.tts.TextToSpeech;
 import android.util.Log;
 import android.view.WindowManager;
 
@@ -122,8 +123,58 @@ public class IronTimerPlugin extends Plugin {
 
     @PluginMethod
     public void speak(PluginCall call) {
-        Speaker.get(getContext()).say(call.getString("text", ""), call.getString("lang", "en-US"), Boolean.TRUE.equals(call.getBoolean("duck", true)));
+        Speaker sp = Speaker.get(getContext());
+        Float rate = call.getFloat("rate");
+        if (rate != null) sp.setRate(rate);
+        sp.say(call.getString("text", ""), call.getString("lang", "en-US"), Boolean.TRUE.equals(call.getBoolean("duck", true)));
         call.resolve();
+    }
+
+    /* does the phone have a voice for the app's language? (and which engine speaks) */
+    @PluginMethod
+    public void vozInfo(PluginCall call) {
+        try {
+            call.resolve(new JSObject(Speaker.get(getContext()).info(call.getString("lang", "")).toString()));
+        } catch (Exception e) {
+            call.resolve(new JSObject());
+        }
+    }
+
+    /* the engine's own screen to download a language's voice; the phone's voice settings otherwise */
+    @PluginMethod
+    public void vozInstalar(PluginCall call) {
+        Context ctx = getContext();
+        try {
+            Intent i = new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA);
+            String eng = Speaker.get(ctx).engineName();
+            if (eng != null && eng.length() > 0) i.setPackage(eng);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(i);
+            call.resolve();
+            return;
+        } catch (Exception ignored) { }
+        openTtsSettings(ctx);
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void vozConfig(PluginCall call) {
+        openTtsSettings(getContext());
+        call.resolve();
+    }
+
+    private static void openTtsSettings(Context ctx) {
+        try {
+            Intent s = new Intent("com.android.settings.TTS_SETTINGS");
+            s.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(s);
+        } catch (Exception e) {
+            try {
+                Intent s2 = new Intent(Settings.ACTION_SETTINGS);
+                s2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ctx.startActivity(s2);
+            } catch (Exception ignored) { }
+        }
     }
 
     @PluginMethod
@@ -357,7 +408,7 @@ public class IronTimerPlugin extends Plugin {
             else inst = pm.getInstallerPackageName(ctx.getPackageName());
         } catch (Exception ignored) { }
         r.put("installer", inst == null ? "" : inst);
-        r.put("shell", 4); /* 2: locked in portrait, 3: the Swordbell name and icon, 4: the shield logo */
+        r.put("shell", 5); /* 2: locked in portrait, 3: the Swordbell name and icon, 4: the shield logo, 5: the voice in the app's language, calmer, with pauses */
         r.put("sdk", Build.VERSION.SDK_INT);
         r.put("maker", Build.MANUFACTURER);
         r.put("model", Build.MODEL);

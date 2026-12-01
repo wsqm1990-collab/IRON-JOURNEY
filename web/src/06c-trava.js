@@ -34,7 +34,7 @@ Object.assign(STR, {
   sug_stall_swap: ['Stalled again: swap for a variation, or keep the weight and aim for 1 more rep.', 'Travou de novo: troque por uma variação, ou mantenha o peso e busque 1 repetição a mais.', 'Estancado otra vez: cámbialo por una variante, o mantén el peso y busca 1 repetición más.'],
   sug_stall_wait: ['Stalled: keep the weight, the light week next week usually unlocks it.', 'Travou: mantenha o peso, a semana leve da semana que vem costuma destravar.', 'Estancado: mantén el peso, la semana ligera de la próxima semana suele desatascarte.'],
   sug_stall_bw: ['Stalled: lower in 3 seconds, or swap for a harder variation.', 'Travou: desça em 3 segundos, ou troque por uma variação mais difícil.', 'Estancado: baja en 3 segundos, o cámbialo por una variante más difícil.'],
-  vs_reset: [', 10% lighter to break through', ', 10% a menos para destravar', ', 10% menos para desatascarte'],
+  vs_reset: ['10% lighter, to break through', '10% a menos, para destravar', '10% menos, para desatascarte'],
   tt_trava: ['This exercise stalled: it stayed at the same level in the last workouts. Like a personal trainer, the app changes the plan: first a lighter weight to climb back up; if it stalls again, a variation of the exercise.', 'Este exercício travou: ficou no mesmo nível nos últimos treinos. Como um personal, o app muda a estratégia: primeiro um peso mais leve para subir de novo; se travar outra vez, uma variação do exercício.', 'Este ejercicio se estancó: quedó en el mismo nivel en los últimos entrenos. Como un entrenador personal, la app cambia la estrategia: primero un peso más ligero para volver a subir; si se estanca otra vez, una variante del ejercicio.'],
 });
 /* the reason chip in the swap sheet (the coach's pick reads it too) */

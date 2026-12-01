@@ -45,6 +45,8 @@ final class IronClock {
         mode = jStr(o["mode"], "voz")
         lang = jStr(o["lang"], "en-US")
         duck = jBool(o["duck"], true)
+        let r = jNum(o["rate"], 0.85)
+        if r >= 0.5 && r <= 2 { IronAudio.shared.rateScale = Float(r) }
         fresh = jBool(o["fresh"], false)
         intro = jStr(o["intro"])
         half = jStr(o["half"])
@@ -83,6 +85,7 @@ final class IronClock {
         if o["pausadoEm"] != nil { pausadoEm = jNum(o["pausadoEm"], pausadoEm) }
         if o["mode"] != nil { mode = jStr(o["mode"], mode) }
         if o["duck"] != nil { duck = jBool(o["duck"], duck) }
+        if o["rate"] != nil { let r = jNum(o["rate"], 0.85); if r >= 0.5 && r <= 2 { IronAudio.shared.rateScale = Float(r) } }
         saveState(ended: false, complete: false, endedAt: 0)
         schedule()
         rescheduleBackup()

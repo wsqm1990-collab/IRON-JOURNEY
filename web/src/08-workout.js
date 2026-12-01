@@ -136,31 +136,48 @@ const Rest = { t: null, end: 0, go: false };
 let AC = null;
 function unlockAudio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch { AC = null; } }
 Object.assign(STR, {
-  vs_set: ['{x}, set {n} of {t}: {o}', '{x}, série {n} de {t}: {o}', '{x}, serie {n} de {t}: {o}'],
-  vs_reps: ['{r} reps', '{r} repetições', '{r} repeticiones'], vs_reps_range: ['{a} to {b} reps', 'de {a} a {b} repetições', 'de {a} a {b} repeticiones'],
+  /* spoken in this order, one short sentence each: exercise. set. weight. reps. */
+  vs_set: ['{x}. Set {n} of {t}. {o}', '{x}. Série {n} de {t}. {o}', '{x}. Serie {n} de {t}. {o}'],
+  vs_reps: ['{r} reps', '{r} repetições', '{r} repeticiones'], vs_rep1: ['1 rep', '1 repetição', '1 repetición'],
+  vs_reps_range: ['{a} to {b} reps', 'De {a} a {b} repetições', 'De {a} a {b} repeticiones'],
   vs_secs: ['{r} seconds', '{r} segundos', '{r} segundos'], vs_mins: ['{r} minutes', '{r} minutos', '{r} minutos'],
-  vs_test: ['as many reps as you can', 'o máximo de repetições que conseguir', 'el máximo de repeticiones que puedas'],
-  vs_test_s: ['as many seconds as you can', 'o máximo de segundos que conseguir', 'el máximo de segundos que puedas'],
+  vs_test: ['As many reps as you can', 'O máximo de repetições que conseguir', 'El máximo de repeticiones que puedas'],
+  vs_test_s: ['As many seconds as you can', 'O máximo de segundos que conseguir', 'El máximo de segundos que puedas'],
   vs_rir: ['leaving {rir} in the tank', 'deixando {rir} sobrando', 'dejando {rir} en reserva'],
-  vs_kg: ['with {k} kilos', 'com {k} quilos', 'con {k} kilos'], vs_db: ['with {k} kilo dumbbells', 'com halteres de {k} quilos', 'con mancuernas de {k} kilos'],
-  vs_db1: ['with one {k} kilo dumbbell', 'com um halter de {k} quilos', 'con una mancuerna de {k} kilos'], vs_extra: ['with {k} extra kilos', 'com {k} quilos extras', 'con {k} kilos extra'],
+  /* weights said the way people say them ("42 and a half"), never "42,5", which a voice can misread */
+  vf_kg: ['{n} kilos', '{n} quilos', '{n} kilos'], vf_kg1: ['1 kilo', '1 quilo', '1 kilo'],
+  vf_kg_half: ['{n} and a half kilos', '{n} quilos e meio', '{n} kilos y medio'], vf_half: ['Half a kilo', 'Meio quilo', 'Medio kilo'],
+  vf_kg_dec: ['{n} point {d} kilos', '{n} vírgula {d} quilos', '{n} coma {d} kilos'],
+  vs_db: ['Dumbbells, {k} each', 'Halteres de {k}', 'Mancuernas de {k}'],
+  vs_db1: ['One dumbbell, {k}', 'Um halter de {k}', 'Una mancuerna de {k}'], vs_extra: ['{k} extra', '{k} extras', '{k} extra'],
 });
-/* the next set to do on an exercise: short for the rest bar ("10 × 40 kg"), whole for the voice ("10 reps with 40 kilos") */
+/* "42 quilos e meio", "40 quilos", "43 vírgula 75 quilos" */
+function kgFala(kg) {
+  const i = Math.floor(kg + 1e-9), c = Math.round((kg - i) * 100);
+  if (!c) return i === 1 ? t('vf_kg1') : t('vf_kg', { n: i });
+  if (c === 50) return i ? t('vf_kg_half', { n: i }) : t('vf_half');
+  return t('vf_kg_dec', { n: i, d: c % 10 ? String(c).padStart(2, '0') : c / 10 });
+}
+/* the next set to do on an exercise: short for the rest bar ("10 × 40 kg"), whole for the voice, in the
+   order the person reads it: "Exercise. Set 2 of 4. 40 kilos. 10 reps." What was typed on the set wins */
 function serieInfo(x) {
   const ex = exInfo(x.id, x.nome), a = x.alvo || {};
   const j = Math.max(0, x.sets.findIndex(s => !s.ok)), z = x.sets[j] || {}, livre = testeLivre(x, j);
   const rir = x.carga && x.carga.rir != null ? x.carga.rir : a.rir;
-  const r = z.alvo != null ? z.alvo : null, kg = z.kg > 0 ? z.kg : null, tipo = tipoCarga(ex);
+  const r = z.reps > 0 ? z.reps : z.alvo != null ? z.alvo : null, kg = z.kg > 0 ? z.kg : null, tipo = tipoCarga(ex);
   const rTxt = livre ? t('test_day_ph') : r != null ? String(r) : faixa(a);
   const curto = kg != null && usaCarga(ex) ? `${rTxt} × ${fmtKg(kg)} kg` : kg != null && ex.carga === 'c' ? `${rTxt} × +${fmtKg(kg)} kg` : `${rTxt} ${unidade(ex)}`;
-  const quanto = livre ? t(ex.carga === 's' ? 'vs_test_s' : 'vs_test') : ex.carga === 's' ? t('vs_secs', { r: r != null ? r : a.rmax })
-    : ex.carga === 'n' ? t('vs_mins', { r: r != null ? r : a.rmax }) : r != null ? t('vs_reps', { r }) : t('vs_reps_range', { a: a.rmin, b: a.rmax });
-  const k = kg == null ? '' : ex.carga === 'c' ? t('vs_extra', { k: fmtKg(kg) }) : tipo === 'halter' ? t('vs_db', { k: fmtKg(kg) }) : tipo === 'halter1' ? t('vs_db1', { k: fmtKg(kg) }) : usaCarga(ex) ? t('vs_kg', { k: fmtKg(kg) }) : '';
-  return { nome: ex.nome, n: j + 1, tot: x.sets.length, curto, oque: quanto + (k ? ' ' + k : '') + (livre && rir != null ? ', ' + t('vs_rir', { rir }) : '') + (j === 0 && x.trava === 'reset' ? t('vs_reset') : '') };
+  const quanto = livre ? t(ex.carga === 's' ? 'vs_test_s' : 'vs_test') + (rir != null ? ', ' + t('vs_rir', { rir }) : '') : ex.carga === 's' ? t('vs_secs', { r: r != null ? r : a.rmax })
+    : ex.carga === 'n' ? t('vs_mins', { r: r != null ? r : a.rmax }) : r != null ? (r === 1 ? t('vs_rep1') : t('vs_reps', { r })) : t('vs_reps_range', { a: a.rmin, b: a.rmax });
+  const k = kg == null ? '' : ex.carga === 'c' ? t('vs_extra', { k: kgFala(kg) }) : tipo === 'halter' ? t('vs_db', { k: kgFala(kg) }) : tipo === 'halter1' ? t('vs_db1', { k: kgFala(kg) }) : usaCarga(ex) ? kgFala(kg) : '';
+  const partes = [k, quanto, j === 0 && x.trava === 'reset' ? t('vs_reset') : ''].filter(Boolean);
+  return { nome: ex.nome, n: j + 1, tot: x.sets.length, curto, oque: partes.join('. ') };
 }
 const falaSerie = (s, nome) => t('vs_set', { x: nome || s.nome, n: s.n, t: s.tot, o: s.oque });
-function startRest(sec, label, fala) {
-  Rest.end = Date.now() + sec * 1000; Rest.go = false; Rest.fala = fala || '';
+/* ref: which exercise's next set this rest leads to ({ i, k }: k is the header, like "Next: {x}"), so the
+   voice is worked out again if that set changes while resting (a new weight typed, a set added, a swap) */
+function startRest(sec, label, fala, ref) {
+  Rest.end = Date.now() + sec * 1000; Rest.go = false; Rest.fala = fala || ''; Rest.ref = ref || null;
   $('#restIn').className = 'rest-in';
   $('#restIn').innerHTML = `<span class="clock" id="restClock"></span><span class="lbl">${t('rest_label')}<br><span style="opacity:.75">${esc(label)}</span></span><button data-a="restMais" aria-label="${t('more15')}">+15</button><button data-a="restFechar">${t('skip')}</button>`;
   $('#rest').hidden = false;
@@ -184,13 +201,33 @@ function stopRest(daNotificacao) {
   if (Rest.nativo && !daNotificacao) Nat.safe('stop', { kind: 'rest' });
   Rest.nativo = false;
 }
+/* the rest bar text and the spoken next set, from the workout as it is now */
+function descansoDe(ref) {
+  const L = S.live, x = L && ref ? L.exs[ref.i] : null;
+  if (!x || x.pulado || !x.sets.some(z => !z.ok)) return null;
+  const ns = serieInfo(x), cab = ref.k ? t(ref.k, { x: ns.nome }) : t('set_n_of', { x: ns.nome, n: ns.n });
+  return { label: cab + ' · ' + ns.curto, fala: falaSerie(ns, ref.k ? cab : '') };
+}
+function descansar(sec, i, k) {
+  const ref = { i, k: k || null }, d = descansoDe(ref);
+  if (d) startRest(sec, d.label, d.fala, ref); else startRest(sec, t('almost'));
+}
+/* something changed on the set the rest leads to: the bar and the voice follow what is on screen */
+function atualizarDescanso() {
+  if (!Rest.end || Rest.go || !Rest.ref) return;
+  const d = descansoDe(Rest.ref);
+  if (!d || (d.fala === Rest.fala && d.label === Rest.label)) return;
+  Rest.fala = d.fala; Rest.label = d.label;
+  const lb = $('#restIn .lbl span'); if (lb) lb.textContent = d.label;
+  if (Rest.nativo) restNativo();
+}
 /* the rest countdown also runs on the phone, so the "next set" call comes even if you leave the app */
 function restNativo() {
   if (!Nat.on || (typeof P !== 'undefined' && P.on)) { Rest.nativo = false; return; }
   const sec = Math.max(1, Math.ceil((Rest.end - Date.now()) / 1000));
   Rest.nativo = true;
   Nat.call('start', {
-    kind: 'rest', id: 'r' + Date.now(), title: t('rest_label') + ' · ' + (Rest.label || ''), mode: alertaModo(), lang: LOC(), duck: duckOn(), fresh: false,
+    kind: 'rest', id: 'r' + Date.now(), title: t('rest_label') + ' · ' + (Rest.label || ''), mode: alertaModo(), lang: LOC(), rate: vozRate(), duck: duckOn(), fresh: false,
     ini: Date.now(), pausa: 0, pausadoEm: 0, done: t('v_rest_done', { x: Rest.fala || Rest.label || '' }),
     segs: [{ s: sec, label: t('rest_label'), say: '', strong: false }],
     labels: { next: t('next_x'), last: Rest.label || t('next_set'), paused: t('paused'), pause: t('pause'), resume: t('resume'), skip: t('skip'), stop: t('skip'), channel: t('notif_channel') },
@@ -266,7 +303,7 @@ async function aplicarTroca(novoId) {
       sets: pc.sets.map(z => ({ kg: z.kg, alvo: z.alvo, reps: null, ok: false })) };
     if (x.aquec && !casa && !x.sets.some(z => z.ok)) { const aq = aquecimento(exInfo(novoId), novoX.sets[0] && novoX.sets[0].kg); if (aq.length) novoX.aquec = aq; }
     if (x.sets.some(z => z.ok)) { x.sets = x.sets.filter(z => z.ok); L.exs.splice(i + 1, 0, novoX); } else L.exs[i] = novoX;
-    saveLiveNow();
+    saveLiveNow(); atualizarDescanso();
     if (w.escopo === 'plano' && !casa) await trocarNoPlano(L.dia, x.id);
     closeSheet(); render();
     toast(w.escopo === 'plano' ? t('swapped_both') : t('swapped_today'));

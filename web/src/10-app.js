@@ -1,17 +1,20 @@
 Object.assign(STR, {
   discard_q: ['Discard this workout?', 'Descartar este treino?', '¿Descartar este entrenamiento?'], discard_text: ['The sets you logged today will be deleted. The plan stays where it was.', 'As séries registradas hoje serão apagadas. O plano continua no mesmo ponto.', 'Las series registradas hoy se borrarán. El plan sigue en el mismo punto.'],
   keep_training: ['Keep training', 'Continuar treinando', 'Seguir entrenando'],
-  apk_nova: ['There\'s a new version of the app with the new Swordbell logo. Install it to see it (your data stays).', 'Tem uma versão nova do app com a logo nova do Swordbell. Instale para ver (seus dados continuam).', 'Hay una versión nueva de la app con el nuevo logo de Swordbell. Instálala para verlo (tus datos se quedan).'],
+  apk_nova: ['There\'s a new version of the app: the voice speaks your language, slower and with pauses. Install it to hear it (your data stays).', 'Tem uma versão nova do app: a voz fala no seu idioma, mais devagar e com pausas. Instale para ouvir (seus dados continuam).', 'Hay una versión nueva de la app: la voz habla tu idioma, más despacio y con pausas. Instálala para oírla (tus datos se quedan).'],
   install: ['Install', 'Instalar', 'Instalar'], not_now: ['Not now', 'Agora não', 'Ahora no'],
 });
-/* the native shell this web bundle hopes for (2: locked upright, 3: the Swordbell name and icon); older shells keep working, they just get a gentle nudge */
-const SHELL_IDEAL = 4;
+/* the native shell this web bundle hopes for (2: locked upright, 3: the Swordbell name and icon, 4: the shield logo,
+   5: the voice in the app's language, calmer, with pauses); older shells keep working, they just get a gentle nudge */
+const SHELL_IDEAL = 5;
 async function verShell() {
   try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => {}); } catch { /* not supported here */ }
   if (!Nat.on) return;
   const info = await Nat.safe('info');
   if (info && info.installer === 'com.android.vending') Nat.loja = 'play';
   if (info && !Nat.loja && (info.shell || 1) < SHELL_IDEAL && (LS.get('ij_apk_depois') || 0) < Date.now()) { S.apkSugerido = true; render(); }
+  /* the phone has no voice for the app's language: say so once a week until it is fixed */
+  if (vozLigada() && (LS.get('ij_voz_aviso') || 0) < Date.now()) { const v = await vozInfo(); if (vozFalta(v)) { S.vozFalta = true; render(); } }
 }
 /* ---------- rendering ---------- */
 function viewLoading() {
@@ -21,6 +24,7 @@ function viewLoading() {
 function banners() {
   if (!S.ready) return '';
   if (S.precisaApk) return `<div class="banner row between" style="gap:12px"><span>${t(Nat.ios ? 'need_tf' : Nat.loja === 'play' ? 'need_store' : 'need_apk')}</span><button class="btn small" data-a="apkNovo">${t(Nat.ios ? 'open_tf' : Nat.loja === 'play' ? 'open_store' : 'get_apk')}</button></div>`;
+  if (S.vozFalta && !S.live) return `<div class="banner stack" style="gap:8px"><span>${esc(t('vz_banner', { l: t('vz_lingua') }))}</span><div class="row" style="gap:8px"><button class="btn small" data-a="vozResolver">${t('vz_fix')}</button><button class="btn quiet small" data-a="vozDepois">${t('not_now')}</button></div></div>`;
   if (S.apkSugerido && !S.live) return `<div class="banner stack" style="gap:8px"><span>${t('apk_nova')}</span><div class="row" style="gap:8px"><button class="btn small" data-a="apkNovo">${t('install')}</button><button class="btn quiet small" data-a="apkDepois">${t('not_now')}</button></div></div>`;
   if (S.mode === 'local' && !Nat.on) return `<div class="banner">${t('local_mode')}</div>`;
   if (!S.canWrite) return `<div class="banner">${t('read_only')}</div>`;
@@ -95,9 +99,8 @@ function marcarSerie(i, j) {
   const prox = L.exs.slice(i + 1).find(e => !e.pulado && e.sets.some(s => !s.ok));
   const c = contagem(L);
   if (c.ok >= c.tot) { stopRest(); toast(t('all_sets_done')); return; }
-  const ns = exFeito ? (prox ? serieInfo(prox) : null) : serieInfo(x);
-  const cab = ns ? (exFeito ? t('next_x2', { x: ns.nome }) : t('set_n_of', { x: ns.nome, n: ns.n })) : '';
-  startRest(x.alvo.desc, ns ? cab + ' · ' + ns.curto : t('almost'), ns ? falaSerie(ns, exFeito ? cab : '') : '');
+  if (exFeito && !prox) startRest(x.alvo.desc, t('almost'));
+  else descansar(x.alvo.desc, exFeito ? L.exs.indexOf(prox) : i, exFeito ? 'next_x2' : null);
   if (exFeito && prox) {
     const k = L.exs.indexOf(prox);
     setTimeout(() => { const el = $('#ex-' + k); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 300);
@@ -250,10 +253,10 @@ const ACT = {
   casaVoltar: () => { limparCasa(S.me); render(); window.scrollTo(0, 0); toast(t('dif_back_done')); },
   iniciar: el => iniciarTreino(+el.dataset.dia),
   ok: el => marcarSerie(+el.dataset.i, +el.dataset.j),
-  maisSerie: el => { const x = live(el), u = x.sets[x.sets.length - 1]; x.sets.push({ kg: u ? u.kg : null, reps: null, ok: false }); saveLiveSoon(); refreshEx(+el.dataset.i); },
-  menosSerie: el => { const x = live(el); if (x.sets.length > 1) { x.sets.pop(); saveLiveSoon(); refreshEx(+el.dataset.i); } },
-  pular: el => { live(el).pulado = true; saveLiveSoon(); refreshEx(+el.dataset.i); },
-  despular: el => { live(el).pulado = false; saveLiveSoon(); refreshEx(+el.dataset.i); },
+  maisSerie: el => { const x = live(el), u = x.sets[x.sets.length - 1]; x.sets.push({ kg: u ? u.kg : null, reps: null, ok: false }); saveLiveSoon(); refreshEx(+el.dataset.i); atualizarDescanso(); },
+  menosSerie: el => { const x = live(el); if (x.sets.length > 1) { x.sets.pop(); saveLiveSoon(); refreshEx(+el.dataset.i); atualizarDescanso(); } },
+  pular: el => { live(el).pulado = true; saveLiveSoon(); refreshEx(+el.dataset.i); atualizarDescanso(); },
+  despular: el => { live(el).pulado = false; saveLiveSoon(); refreshEx(+el.dataset.i); atualizarDescanso(); },
   tecnica: el => abrirTecnica(+el.dataset.i),
   guia: el => abrirGuia(el.dataset.id, el.dataset.nome || ''),
   legal: el => abrirLegal(el.dataset.v),
@@ -331,6 +334,12 @@ const ACT = {
   suMaq: el => { S.setup.maq = el.dataset.v; sheetBody(setupHTML()); },
   somToggle: () => { proximoAlerta(); if (S.setup && !$('#sheet').hidden) sheetBody(setupHTML()); else render(); },
   testarSom: () => testarSom(),
+  vozVel: el => { LS.set('ij_voz_vel', el.dataset.v); if (S.ajustes) { sheetBody(ajustesHTML()); statusSegundoPlano(); } testarSom(); },
+  vozInstalar: () => { Nat.safe('vozInstalar', { lang: LOC() }); },
+  vozConfig: () => { Nat.safe('vozConfig'); },
+  vozGoogle: () => { Nat.safe('openApp', { url: 'https://play.google.com/store/apps/details?id=com.google.android.tts', pkg: 'com.android.vending', preferUrl: true }); },
+  vozResolver: () => { S.vozFalta = false; LS.set('ij_voz_aviso', Date.now() + 7 * 864e5); render(); abrirAjustes(); },
+  vozDepois: () => { S.vozFalta = false; LS.set('ij_voz_aviso', Date.now() + 7 * 864e5); render(); },
   suIniciar: () => { const s = S.setup; closeSheet(); iniciarDeConfig(s.id, s.param, s.maq, s.sessao, segsSetup()); },
   plPausa: () => pausarPlayer(),
   plPular: () => pularSeg(),
@@ -364,9 +373,9 @@ const INP = {
     const i = +el.dataset.i, j = +el.dataset.j, x = S.live.exs[i], v = parseNum(el.value);
     x.sets[j].kg = v; x.sets[j].manual = true;
     for (let k = j + 1; k < x.sets.length; k++) if (!x.sets[k].ok) { x.sets[k].kg = v; const o = $(`#kg-${i}-${k}`); if (o) o.value = el.value; }
-    saveLiveSoon();
+    saveLiveSoon(); atualizarDescanso();
   },
-  reps: el => { const v = parseNum(el.value); live(el).sets[+el.dataset.j].reps = v == null ? null : Math.round(v); saveLiveSoon(); },
+  reps: el => { const v = parseNum(el.value); live(el).sets[+el.dataset.j].reps = v == null ? null : Math.round(v); saveLiveSoon(); atualizarDescanso(); },
   chatTxt: el => { S.chatDraft = el.value; },
   exqTxt: el => { if (S.exq) S.exq.rascunho = el.value; },
   cf: el => { if (S.cform) S.cform[el.dataset.k] = el.value; },

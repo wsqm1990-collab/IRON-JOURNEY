@@ -95,7 +95,9 @@ public class IronTimerPlugin: CAPPlugin, CAPBridgedPlugin {
         let text = call.getString("text") ?? ""
         let lang = call.getString("lang") ?? "en-US"
         let duck = call.getBool("duck") ?? true
+        let rate = call.getDouble("rate")
         DispatchQueue.main.async {
+            if let r = rate, r >= 0.5, r <= 2 { IronAudio.shared.rateScale = Float(r) }
             IronAudio.shared.say(text, lang: lang, duck: duck)
             call.resolve()
         }
@@ -255,7 +257,7 @@ public class IronTimerPlugin: CAPPlugin, CAPBridgedPlugin {
         DispatchQueue.main.async {
             call.resolve([
                 "versionName": name, "versionCode": code, "build": build,
-                "shell": 4,  // 2: locked upright, like the Android app; 3: the Swordbell name and icon; 4: the shield logo
+                "shell": 5,  // 2: locked upright, like the Android app; 3: the Swordbell name and icon; 4: the shield logo; 5: calmer voice with pauses
                 "platform": "ios", "sdk": UIDevice.current.systemVersion,
                 "maker": "Apple", "model": ijModel(),
             ])

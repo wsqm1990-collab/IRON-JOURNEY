@@ -18,6 +18,8 @@ final class IronAudio: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDeleg
     private var toneData: [String: Data] = [:]
     private var voices: [String: AVSpeechSynthesisVoice] = [:]
     private var ducked = false
+    /// 1 = normal speed; the app sends 0.85 (calm) or 1
+    var rateScale: Float = 0.85
     private var talking = 0
     private var unduckTries = 0
 
@@ -131,14 +133,40 @@ final class IronAudio: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDeleg
             setCategory(duck: true)
         }
         activate()
-        let u = AVSpeechUtterance(string: t)
-        u.voice = voice(lang)
-        u.rate = 0.52
-        u.volume = 1
         if synth.isSpeaking { synth.stopSpeaking(at: .immediate) }
-        talking += 1
-        synth.speak(u)
+        /* one sentence at a time, with a short pause between them, at the speed chosen in the app */
+        let rate = min(AVSpeechUtteranceMaximumSpeechRate, max(AVSpeechUtteranceMinimumSpeechRate, 0.52 * rateScale))
+        let parts = IronAudio.sentences(t)
+        for (k, p) in parts.enumerated() {
+            let u = AVSpeechUtterance(string: p)
+            u.voice = voice(lang)
+            u.rate = rate
+            u.volume = 1
+            if k < parts.count - 1 { u.postUtteranceDelay = 0.3 }
+            talking += 1
+            synth.speak(u)
+        }
         ijLog("speak \(t)")
+    }
+
+    /// "One. Two three." -> ["One.", "Two three."]; a dot inside a number ("42.5") is not an end
+    static func sentences(_ text: String) -> [String] {
+        var out: [String] = []
+        var cur = ""
+        let chars = Array(text)
+        for (i, ch) in chars.enumerated() {
+            cur.append(ch)
+            let end = ch == "." || ch == "!" || ch == "?" || ch == "\u{2026}"
+            let next = i + 1 < chars.count ? chars[i + 1] : " "
+            if end && next.isWhitespace {
+                let s = cur.trimmingCharacters(in: .whitespaces)
+                if !s.isEmpty { out.append(s) }
+                cur = ""
+            }
+        }
+        let s = cur.trimmingCharacters(in: .whitespaces)
+        if !s.isEmpty { out.append(s) }
+        return out.isEmpty ? [text] : out
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) { spoke() }

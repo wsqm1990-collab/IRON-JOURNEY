@@ -16,6 +16,14 @@ Object.assign(STR, {
   key_on: ['AI coach on', 'Treinador com IA ligado', 'Entrenador con IA activo'], key_remove: ['Remove key', 'Remover chave', 'Quitar clave'], key_removed: ['Key removed from this phone.', 'Chave removida deste celular.', 'Clave eliminada de este móvil.'],
   key_empty: ['Paste the key first.', 'Cole a chave primeiro.', 'Pega la clave primero.'], key_stays: ['The key stays only on this phone.', 'A chave fica só neste celular.', 'La clave se queda solo en este móvil.'],
   alerts_mode: ['During cardio and rest', 'No cardio e no descanso', 'En el cardio y el descanso'],
+  vz_lingua: ['English', 'português', 'español'],
+  vz_speed: ['Voice speed', 'Velocidade da voz', 'Velocidad de la voz'], vz_devagar: ['Calm', 'Devagar', 'Despacio'], vz_normal: ['Normal', 'Normal', 'Normal'],
+  vz_ok: ['The voice speaks {l} on this phone.', 'A voz fala {l} neste celular.', 'La voz habla {l} en este móvil.'],
+  vz_missing: ['This phone has no {l} voice installed, so it reads with an English accent and can say numbers wrong.', 'Este celular não tem a voz em {l} instalada, por isso ela lê com sotaque de inglês e pode falar números errado.', 'Este móvil no tiene la voz en {l} instalada, por eso lee con acento inglés y puede decir mal los números.'],
+  vz_get: ['Download the {l} voice', 'Baixar a voz em {l}', 'Descargar la voz en {l}'], vz_google: ['Install Google\'s voice', 'Instalar a voz do Google', 'Instalar la voz de Google'],
+  vz_settings: ['Open the phone\'s voice settings', 'Abrir as configurações de voz do celular', 'Abrir los ajustes de voz del móvil'],
+  vz_banner: ['The app\'s voice has no {l} on this phone yet: it reads with an English accent.', 'A voz do app ainda não tem {l} neste celular: ela lê com sotaque de inglês.', 'La voz de la app aún no tiene {l} en este móvil: lee con acento inglés.'],
+  vz_fix: ['Fix it', 'Resolver', 'Resolver'],
   duck_label: ['Lower the show\'s volume while the voice talks', 'Baixar o som da série enquanto a voz fala', 'Bajar el volumen de la serie mientras habla la voz'],
   bg_title: ['So alerts keep coming while you watch something:', 'Para os avisos continuarem enquanto você assiste:', 'Para que los avisos sigan mientras ves algo:'],
   bg_notif: ['Notifications allowed', 'Notificações permitidas', 'Notificaciones permitidas'], bg_battery: ['Running in the background allowed', 'Funcionar em segundo plano permitido', 'Funcionar en segundo plano permitido'],
@@ -41,6 +49,28 @@ Object.assign(STR, {
 });
 
 function abrirAjustes() { S.ajustes = true; openSheet(t('settings'), ajustesHTML(), () => { S.ajustes = false; }); statusSegundoPlano(); }
+/* ---------- the phone's voice: does it speak the app's language? ----------
+   Android reads the text with the phone's text-to-speech engine. When that engine has no voice for the
+   app's language it reads Portuguese with an English voice: fast, hard to follow, numbers said wrong.
+   The app (from version 5 of the installed shell) switches to Google's engine when it can, and tells here. */
+async function vozInfo() {
+  if (!Nat.on || Nat.ios) return null;
+  let v = await Nat.safe('vozInfo', { lang: LOC() });
+  if (v && v.ready === false && !v.failed) { await new Promise(r => setTimeout(r, 1500)); v = await Nat.safe('vozInfo', { lang: LOC() }); }
+  return v && typeof v.avail === 'number' ? v : null;
+}
+const vozFalta = v => !!(v && v.avail < 0);
+async function statusVoz() {
+  const el0 = $('#vozStatus');
+  if (!el0) return;
+  const v = await vozInfo(), el = $('#vozStatus');
+  if (!el || !v) return;
+  const lingua = t('vz_lingua');
+  el.innerHTML = !vozFalta(v) ? `<p class="xs muted">✓ ${esc(t('vz_ok', { l: lingua }))}</p>`
+    : `<div class="note warn stack" style="gap:8px"><p class="small" style="margin:0">${esc(t('vz_missing', { l: lingua }))}</p>
+      ${v.google ? `<button class="btn small block" data-a="vozInstalar">${esc(t('vz_get', { l: lingua }))}</button>` : `<button class="btn small block" data-a="vozGoogle">${t('vz_google')}</button>`}
+      <button class="btn quiet small block" data-a="vozConfig">${t('vz_settings')}</button></div>`;
+}
 function ajustesHTML() {
   const k = CHAVE.get();
   const ia = k
@@ -56,7 +86,9 @@ function ajustesHTML() {
     <div class="card pad stack"><h3 class="h3">${t('alerts')}</h3>
       <div class="row between"><span class="small">${t('alerts_mode')}</span><button class="chip" data-a="somToggleAj" aria-pressed="true">${nomeAlerta()}</button></div>
       <div class="row between" style="gap:12px"><span class="small">${t('duck_label')}</span><button class="chip" data-a="duckToggle" aria-pressed="${duckOn()}">${duckOn() ? t('on') : t('off')}</button></div>
+      <div class="row between" style="gap:12px"><span class="small">${t('vz_speed')}</span><div class="seg" style="flex:none">${Object.keys(VOZ_VEL).map(v => `<button data-a="vozVel" data-v="${v}" aria-pressed="${vozVel() === v}">${t('vz_' + v)}</button>`).join('')}</div></div>
       <button class="btn ghost block" data-a="testarSom">${t('test_sound')}</button>
+      ${Nat.on && !Nat.ios ? '<div id="vozStatus" class="stack"></div>' : ''}
       ${Nat.on ? '<div id="bgStatus" class="stack"></div>' : ''}
     </div>
     <div class="card pad stack"><h3 class="h3">${t('backup')}</h3><p class="small muted">${t(Nat.ios ? 'backup_note_ios' : 'backup_note')}</p>
@@ -72,6 +104,7 @@ function ajustesHTML() {
   </div>`;
 }
 async function statusSegundoPlano() {
+  statusVoz();
   if (!Nat.on || !$('#bgStatus')) return;
   const [n, b] = await Promise.all([Nat.safe('notifStatus'), Nat.safe('batteryStatus')]);
   const el = $('#bgStatus');
@@ -91,7 +124,7 @@ async function salvarChave() {
 }
 
 /* ---------- backup: one JSON file the person keeps wherever they like ---------- */
-const PREFS_BACKUP = ['td_lang', 'td_alerta', 'td_me', 'ij_theme', 'ij_duck', 'ij_svc'];
+const PREFS_BACKUP = ['td_lang', 'td_alerta', 'td_me', 'ij_theme', 'ij_duck', 'ij_svc', 'ij_voz_vel'];
 function dadosBackup() {
   const dados = {};
   for (const k of LS.keys()) if (k.startsWith('td:') || PREFS_BACKUP.includes(k)) { try { dados[k] = localStorage.getItem(k); } catch { /* skip */ } }

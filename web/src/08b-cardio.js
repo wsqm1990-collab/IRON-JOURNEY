@@ -254,10 +254,10 @@ const VOZ = {
   falar(txt) { if (vozLigada()) VOZ.dizer(txt); },
   /* speaks even with voice alerts off: only when the person asked to hear something */
   dizer(txt) {
-    if (Nat.on) { Nat.safe('speak', { text: txt, lang: LOC(), duck: duckOn() }); return; }
+    if (Nat.on) { Nat.safe('speak', { text: txt, lang: LOC(), rate: vozRate(), duck: duckOn() }); return; }
     try {
       const u = new SpeechSynthesisUtterance(txt), lang = LOC().toLowerCase(), vs = speechSynthesis.getVoices() || [];
-      u.lang = LOC(); u.rate = 1.05;
+      u.lang = LOC(); u.rate = vozRate();
       const v = vs.find(x => (x.lang || '').toLowerCase() === lang) || vs.find(x => (x.lang || '').toLowerCase().startsWith(lang.slice(0, 2)));
       if (v) u.voice = v;
       speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -265,6 +265,10 @@ const VOZ = {
   },
 };
 const ALERTAS = ['voz', 'bipe', 'mudo'];
+/* how fast the voice talks: calm by default, every word clear over a show or music */
+const VOZ_VEL = { devagar: 0.85, normal: 1 };
+const vozVel = () => (VOZ_VEL[LS.get('ij_voz_vel')] ? LS.get('ij_voz_vel') : 'devagar');
+const vozRate = () => VOZ_VEL[vozVel()];
 const alertaModo = () => { const m = LS.get('td_alerta'); return ALERTAS.includes(m) ? m : VOZ.ok() ? 'voz' : 'bipe'; };
 const somLigado = () => alertaModo() !== 'mudo';
 const vozLigada = () => alertaModo() === 'voz' && VOZ.ok();
@@ -291,7 +295,7 @@ function testarSom() {
   if (Nat.on) { if (somLigado()) Nat.safe('tone', { kind: 'strong' }); } else { tom(1046, 0.18); tom(1318, 0.3, 0.2); }
   vibrar([150]);
   if (alertaModo() === 'voz' && !VOZ.ok()) toast(t('voice_unavail'));
-  else setTimeout(() => VOZ.falar(t('v_test')), 450);
+  else setTimeout(() => VOZ.falar(t('v_test') + ' ' + t('vs_set', { x: t('v_test_ex'), n: 2, t: 4, o: [kgFala(42.5), t('vs_reps', { r: 5 })].join('. ') }) + '.'), 450);
 }
 Object.assign(STR, {
   open_with: ['Open with', 'Abrir com', 'Abrir con'], none_svc: ['Nothing', 'Nenhum', 'Nada'], your_show: ['your show', 'sua série', 'tu serie'],
@@ -302,6 +306,7 @@ Object.assign(STR, {
   alerts: ['Alerts', 'Avisos', 'Avisos'], al_voice: ['Voice + beeps', 'Voz + bipes', 'Voz + pitidos'], al_beeps: ['Beeps only', 'Só bipes', 'Solo pitidos'], al_silent: ['Vibration only', 'Só vibração', 'Solo vibración'],
   test_sound: ['Test sound and voice', 'Testar som e voz', 'Probar sonido y voz'],
   v_test: ['Sound check. This is how you\'ll hear me during the workout.', 'Teste de som. É assim que você vai me ouvir durante o treino.', 'Prueba de sonido. Así me oirás durante el entrenamiento.'],
+  v_test_ex: ['Barbell row', 'Remada curvada com barra', 'Remo con barra'],
   voice_unavail: ['Voice alerts aren\'t available here, so you\'ll get beeps and vibration. They usually work when the app is opened in Chrome.', 'Os avisos por voz não estão disponíveis aqui, então você recebe bipes e vibração. Eles costumam funcionar com o app aberto no Chrome.', 'Los avisos por voz no están disponibles aquí, así que tendrás pitidos y vibración. Suelen funcionar con la app abierta en Chrome.'],
   v_seconds: ['{n} seconds', '{n} segundos', '{n} segundos'], v_minute: ['1 minute', '1 minuto', '1 minuto'], v_minutes: ['{n} minutes', '{n} minutos', '{n} minutos'], v_min_sec: ['{m} minutes {s} seconds', '{m} minutos e {s} segundos', '{m} minutos y {s} segundos'],
   v_round: ['Round {a} of {b}.', 'Rodada {a} de {b}.', 'Ronda {a} de {b}.'], v_last: ['Last round!', 'Última rodada!', '¡Última ronda!'], v_half: ['Halfway.', 'Metade.', 'Mitad.'],
@@ -350,7 +355,7 @@ function rodadaSeg(i) {
 }
 function planoNativo(fresh) {
   return {
-    kind: 'hiit', id: P.cfg.sid, title: P.cfg.titulo, mode: alertaModo(), lang: LOC(), duck: duckOn(), fresh,
+    kind: 'hiit', id: P.cfg.sid, title: P.cfg.titulo, mode: alertaModo(), lang: LOC(), rate: vozRate(), duck: duckOn(), fresh,
     ini: P.ini, pausa: P.pausa, pausadoEm: P.pausadoEm,
     intro: t('v_start', { x: falaSeg(0) }), half: t('v_half'), done: t('v_done'),
     segs: P.segs.map((sg, i) => ({ s: sg.s, label: rotuloSeg(sg) + (sg.a ? ' · ' + sg.a.curto : ''), say: i === 0 ? '' : falaSeg(i), strong: FORTES.includes(sg.k), round: rodadaSeg(i) })),

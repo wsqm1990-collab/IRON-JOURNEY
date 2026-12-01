@@ -47,6 +47,7 @@ public class IronTimerService extends Service {
     private PowerManager.WakeLock wakeLock;
 
     private String kind = "hiit", id = "", title = "", mode = "voz", lang = "en-US";
+    private float rate = 0.85f;
     private boolean duck = true, fresh = false, running = false;
     private long[] segMs = new long[0];
     private String[] labels = new String[0], says = new String[0], rounds = new String[0];
@@ -112,6 +113,7 @@ public class IronTimerService extends Service {
             title = o.optString("title", "");
             mode = o.optString("mode", "voz");
             lang = o.optString("lang", "en-US");
+            rate = (float) o.optDouble("rate", 0.85);
             duck = o.optBoolean("duck", true);
             fresh = o.optBoolean("fresh", false);
             intro = o.optString("intro", "");
@@ -154,6 +156,7 @@ public class IronTimerService extends Service {
             halfIdx = -1;
             lastBeep = "";
             running = true;
+            Speaker.get(this).setRate(rate);
             Speaker.get(this).prepare(lang);
             ensureChannel();
             startInForeground(buildNotification());
@@ -179,6 +182,7 @@ public class IronTimerService extends Service {
             if (o.has("pausadoEm")) pausadoEm = o.optLong("pausadoEm", pausadoEm);
             if (o.has("mode")) mode = o.optString("mode", mode);
             if (o.has("duck")) duck = o.optBoolean("duck", duck);
+            if (o.has("rate")) { rate = (float) o.optDouble("rate", rate); Speaker.get(this).setRate(rate); }
             saveState(false, false, 0);
             handler.removeCallbacks(tick);
             handler.post(tick);

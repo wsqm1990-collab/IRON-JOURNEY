@@ -511,7 +511,7 @@ function seguirGrupo(L, i) {
   if (c.ok >= c.tot) { stopRest(); toast(t('all_sets_done')); return true; }
   const prox = m.slice(pos + 1).find(pendente);
   /* the rest bar shows the next set and the voice says it whole: exercise, set, reps and load */
-  const descanso = (s, e, k) => { const ns = serieInfo(e), cab = t(k, { x: nome(e) }); startRest(s, cab + ' · ' + ns.curto, falaSerie(ns, cab)); };
+  const descanso = (s, e, k) => descansar(s, L.exs.indexOf(e), k);
   if (prox) { descanso(TROCA_S, prox, 'next_x2'); ir(prox); return true; }
   const volta = m.find(pendente);
   if (volta) { descanso(x.alvo.desc, volta, 'dif_round_next'); ir(volta); return true; }
