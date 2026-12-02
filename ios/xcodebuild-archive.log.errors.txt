@@ -1,0 +1,2 @@
+797:/Users/runner/work/IRON-JOURNEY/IRON-JOURNEY/native/ios/App/App/IronAudio.swift:14:17: warning: stored property 'synth' of 'Sendable'-conforming class 'IronAudio' has non-Sendable type 'AVSpeechSynthesizer'
+884:** ARCHIVE SUCCEEDED **

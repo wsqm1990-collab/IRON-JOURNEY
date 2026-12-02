@@ -1,0 +1,8 @@
+/Users/runner/work/IRON-JOURNEY/IRON-JOURNEY/native/ci/ios-signing.py:222: UserWarning: Attribute's length must be >= 1 and <= 64, but it was 66
+  ous = cert.subject.get_attributes_for_oid(NameOID.ORGANIZATIONAL_UNIT_NAME)
+Bundle ID: com.wsqm1990.ironjourney (already registered)
+Certificate: Apple Distribution, valid until 2027-11-15 (already made)
+Team: found
+Profile: "Iron Journey CI" (already made)
+App in App Store Connect: "Iron Journey"
+Signing files ready.

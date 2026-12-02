@@ -1,0 +1,14 @@
+✔ Adding native Xcode project in ios in 30.43ms
+✔ add in 30.95ms
+✔ Copying web assets from www to ios/App/App/public in 120.35ms
+✔ Creating capacitor.config.json in ios/App/App in 493.83μs
+✔ copy ios in 127.38ms
+✔ Updating iOS plugins in 1.19ms
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+[info] Found 1 Capacitor plugin for ios:
+       @capacitor/app@8.1.2
+✔ update ios in 18.26ms
+[success] ios platform added!
+Follow the Developer Workflow guide to get building:
+https://capacitorjs.com/docs/basics/workflow
