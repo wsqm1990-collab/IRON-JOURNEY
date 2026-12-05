@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.wsqm1990.ironjourney/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.wsqm1990.ironjourney/.MainActivity
+TotalTime: 3619
+WaitTime: 3681
+Complete
