@@ -1,0 +1,197 @@
+{
+  "checks" : [
+    {
+      "detail" : [
+        "audio"
+      ],
+      "name" : "allowed to play audio in the background",
+      "pass" : true
+    },
+    {
+      "detail" : [
+        "UIInterfaceOrientationPortrait"
+      ],
+      "name" : "upright only",
+      "pass" : true
+    },
+    {
+      "detail" : "ok",
+      "name" : "page starts",
+      "pass" : true
+    },
+    {
+      "detail" : [
+        "ios",
+        true,
+        true
+      ],
+      "name" : "native bridge on iPhone",
+      "pass" : true
+    },
+    {
+      "detail" : {
+        "build" : "45.31",
+        "maker" : "Apple",
+        "model" : "arm64",
+        "platform" : "ios",
+        "sdk" : "26.5",
+        "shell" : 5,
+        "versionCode" : 45,
+        "versionName" : "1.0.45"
+      },
+      "name" : "app info",
+      "pass" : true
+    },
+    {
+      "detail" : {
+        "granted" : false
+      },
+      "name" : "notification permission can be read",
+      "pass" : true
+    },
+    {
+      "detail" : "ok",
+      "name" : "beep, voice, vibration, screen kept on",
+      "pass" : true
+    },
+    {
+      "detail" : {
+        "end" : {
+          "complete" : true,
+          "ended" : true,
+          "endedAt" : 1796496120709.3921,
+          "id" : "selftest",
+          "ini" : 1796496117619,
+          "kind" : "hiit",
+          "pausa" : 0,
+          "pausadoEm" : 0,
+          "running" : false,
+          "type" : "state"
+        },
+        "ev" : {
+          "by" : "app",
+          "endedAt" : 1796496120709.3921,
+          "id" : "selftest",
+          "ini" : 1796496117619,
+          "kind" : "hiit",
+          "pausa" : 0,
+          "pausadoEm" : 0,
+          "running" : false,
+          "type" : "done"
+        },
+        "mid" : {
+          "ended" : false,
+          "id" : "selftest",
+          "ini" : 1796496117619,
+          "kind" : "hiit",
+          "pausa" : 0,
+          "pausadoEm" : 0,
+          "running" : true,
+          "type" : "state"
+        },
+        "ms" : 3411
+      },
+      "name" : "interval timer runs to the end",
+      "pass" : true
+    },
+    {
+      "detail" : {
+        "after" : {
+          "complete" : false,
+          "ended" : true,
+          "endedAt" : 1796496121748,
+          "id" : "selftest2",
+          "ini" : 1796496121038,
+          "kind" : "hiit",
+          "pausa" : 0,
+          "pausadoEm" : 1796496121748,
+          "running" : false,
+          "type" : "state"
+        },
+        "ev" : {
+          "by" : "app",
+          "endedAt" : 1796496121748,
+          "id" : "selftest2",
+          "ini" : 1796496121038,
+          "kind" : "hiit",
+          "pausa" : 0,
+          "pausadoEm" : 1796496121748,
+          "running" : false,
+          "type" : "stopped"
+        },
+        "paused" : {
+          "ended" : false,
+          "id" : "selftest2",
+          "ini" : 1796496121038,
+          "kind" : "hiit",
+          "pausa" : 0,
+          "pausadoEm" : 1796496121748,
+          "running" : true,
+          "type" : "state"
+        }
+      },
+      "name" : "timer pause and stop from the app",
+      "pass" : true
+    },
+    {
+      "detail" : {
+        "by" : "app",
+        "endedAt" : 1796496123333.251,
+        "id" : "r-selftest",
+        "ini" : 1796496122305,
+        "kind" : "rest",
+        "pausa" : 0,
+        "pausadoEm" : 0,
+        "running" : false,
+        "type" : "done"
+      },
+      "name" : "rest timer",
+      "pass" : true
+    },
+    {
+      "detail" : {
+        "length" : 104,
+        "saved" : true
+      },
+      "name" : "data copy outside the web view",
+      "pass" : true
+    },
+    {
+      "detail" : {
+        "apk" : "https:\/\/github.com\/wsqm1990-collab\/IRON-JOURNEY\/releases\/download\/v1.0.45\/Swordbell.apk",
+        "build" : 45,
+        "minShell" : 1,
+        "sha256" : "bdce88a4ad29dcc7db1e175b996d2440deab652983de7c99ee3bae257415645f",
+        "zip" : "https:\/\/github.com\/wsqm1990-collab\/IRON-JOURNEY\/releases\/download\/v1.0.45\/web.zip"
+      },
+      "name" : "update check",
+      "pass" : true
+    },
+    {
+      "detail" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/C231B9E7-0AAD-424B-AE62-E5FDB90E8C57\/data\/Containers\/Data\/Application\/99E2BB02-33F3-4557-A2AD-9160AF34AFAB\/Library\/NoCloud\/ionic_built_snapshots\/selftest45",
+      "name" : "download and unpack the update",
+      "pass" : true
+    },
+    {
+      "detail" : "ok",
+      "name" : "page restarts from the downloaded update",
+      "pass" : true
+    },
+    {
+      "detail" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/C231B9E7-0AAD-424B-AE62-E5FDB90E8C57\/data\/Containers\/Data\/Application\/99E2BB02-33F3-4557-A2AD-9160AF34AFAB\/Library\/NoCloud\/ionic_built_snapshots\/selftest45",
+      "name" : "the page now comes from the update",
+      "pass" : true
+    },
+    {
+      "detail" : "kept",
+      "name" : "keep the update for the next start",
+      "pass" : true
+    },
+    {
+      "detail" : "web storage emptied",
+      "name" : "ready for the restore test",
+      "pass" : true
+    }
+  ],
+  "phase" : "1"
+}

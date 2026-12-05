@@ -1,0 +1,60 @@
+⚡️  Loading app at capacitor://localhost...
+⚡️  To Native ->  IronTimer loadSnapshot 47649752
+⚡️  WebView loaded
+⚡️  TO JS {"text":null}
+⚡️  [warn] - Capacitor plugin "SystemBars" already registered. Cannot register plugins twice.
+⚡️  To Native ->  SystemBars setStyle 47649753
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer addListener 47649754
+⚡️  To Native ->  App addListener 47649755
+⚡️  To Native ->  App addListener 47649756
+⚡️  To Native ->  IronTimer info 47649757
+⚡️  TO JS {"model":"arm64","shell":5,"versionCode":45,"versionName":"1.0.45","sdk":"26.5","build":"45.31","maker":"Apple","platform":"ios"}
+⚡️  To Native ->  IronTimer info 47649758
+⚡️  TO JS {"model":"arm64","versionCode":45,"shell":5,"sdk":"26.5","versionName":"1.0.45","build":"45.31","maker":"Apple","platform":"ios"}
+⚡️  To Native ->  IronTimer notifStatus 47649759
+⚡️  TO JS {"granted":false}
+⚡️  To Native ->  IronTimer fetchText 47649760
+⚡️  To Native ->  IronTimer tone 47649761
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer speak 47649762
+⚡️  TO JS {"text":"{\"build\":45,\"zip\":\"https:\/\/github.com\/wsqm1990-collab\/IRON-JOURNEY\/releases\/download\/v1.0.45\/web.zip\",\"sha256\":\"bdce88a4ad29dcc7db1e175b996d2440deab652983de7c99ee3bae257415645f\",\"minShell\":1,\"apk\":\"https:\/\/github.com\/wsqm
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer vibrate 47649763
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer keepAwake 47649764
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer keepAwake 47649765
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer addListener 47649766
+⚡️  To Native ->  IronTimer start 47649767
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer getState 47649768
+⚡️  TO JS {"pausa":0,"type":"state","kind":"hiit","id":"selftest","ended":false,"ini":1796496117619,"running":true,"pausadoEm":0}
+⚡️  TO JS {"pausa":0,"id":"selftest","kind":"hiit","pausadoEm":0,"running":false,"type":"done","ini":1796496117619,"by":"app","endedAt":1796496120709.3921}
+⚡️  TO JS {"pausa":0,"id":"selftest","kind":"hiit","pausadoEm":0,"running":false,"type":"done","ini":1796496117619,"by":"app","endedAt":1796496120709.3921}
+⚡️  To Native ->  IronTimer getState 47649769
+⚡️  TO JS {"complete":true,"pausa":0,"id":"selftest","running":false,"kind":"hiit","pausadoEm":0,"type":"state","endedAt":1796496120709.3921,"ini":1796496117619,"ended":true}
+⚡️  To Native ->  IronTimer ack 47649770
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer start 47649771
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer update 47649772
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer getState 47649773
+⚡️  TO JS {"pausa":0,"id":"selftest2","kind":"hiit","pausadoEm":1796496121748,"running":true,"type":"state","ini":1796496121038,"ended":false}
+⚡️  To Native ->  IronTimer stop 47649774
+⚡️  TO JS {"pausa":0,"id":"selftest2","endedAt":1796496121748,"by":"app","kind":"hiit","ini":1796496121038,"pausadoEm":1796496121748,"running":false,"type":"stopped"}
+⚡️  TO JS {"pausa":0,"id":"selftest2","endedAt":1796496121748,"by":"app","kind":"hiit","ini":1796496121038,"pausadoEm":1796496121748,"running":false,"type":"stopped"}
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer getState 47649775
+⚡️  TO JS {"ended":true,"endedAt":1796496121748,"pausa":0,"id":"selftest2","kind":"hiit","ini":1796496121038,"pausadoEm":1796496121748,"running":false,"type":"state","complete":false}
+⚡️  To Native ->  IronTimer ack 47649776
+⚡️  TO JS undefined
+⚡️  To Native ->  IronTimer start 47649777
+⚡️  TO JS undefined
+⚡️  TO JS {"pausa":0,"id":"r-selftest","endedAt":1796496123333.251,"by":"app","kind":"rest","ini":1796496122305,"pausadoEm":0,"running":false,"type":"done"}
+⚡️  TO JS {"pausa":0,"id":"r-selftest","endedAt":1796496123333.251,"by":"app","kind":"rest","ini":1796496122305,"pausadoEm":0,"running":false,"type":"done"}
+⚡️  To Native ->  IronTimer ack 47649778
+⚡️  TO JS undefined
+⚡️  To Native ->  Iro

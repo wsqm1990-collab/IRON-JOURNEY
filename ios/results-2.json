@@ -1,0 +1,39 @@
+{
+  "checks" : [
+    {
+      "detail" : [
+        "audio"
+      ],
+      "name" : "allowed to play audio in the background",
+      "pass" : true
+    },
+    {
+      "detail" : [
+        "UIInterfaceOrientationPortrait"
+      ],
+      "name" : "upright only",
+      "pass" : true
+    },
+    {
+      "detail" : "ok",
+      "name" : "page starts",
+      "pass" : true
+    },
+    {
+      "detail" : "\/Users\/runner\/Library\/Developer\/CoreSimulator\/Devices\/C231B9E7-0AAD-424B-AE62-E5FDB90E8C57\/data\/Containers\/Data\/Application\/99E2BB02-33F3-4557-A2AD-9160AF34AFAB\/Library\/NoCloud\/ionic_built_snapshots\/selftest45",
+      "name" : "the kept update opens at start",
+      "pass" : true
+    },
+    {
+      "detail" : "{\"a\":1}",
+      "name" : "data comes back from the copy",
+      "pass" : true
+    },
+    {
+      "detail" : "clean",
+      "name" : "forget the update again",
+      "pass" : true
+    }
+  ],
+  "phase" : "2"
+}

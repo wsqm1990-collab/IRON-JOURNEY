@@ -1,0 +1,9 @@
+2026-12-05 18:43:24.469 App[19290:59074] IronTimer: using kept bundle selftest45
+2026-12-05 18:43:25.171 App[19290:59074] IronTimer: self test phase 2
+2026-12-05 18:43:25.172 App[19290:59074] IronTimer: selftest PASS allowed to play audio in the background
+2026-12-05 18:43:25.300 App[19290:59074] IronTimer: selftest PASS upright only
+2026-12-05 18:43:27.035 App[19290:59074] IronTimer: selftest PASS page starts
+2026-12-05 18:43:27.038 App[19290:59074] IronTimer: selftest PASS the kept update opens at start
+2026-12-05 18:43:27.040 App[19290:59074] IronTimer: selftest PASS data comes back from the copy
+2026-12-05 18:43:38.144 App[19290:59074] IronTimer: selftest PASS forget the update again
+2026-12-05 18:43:38.147 App[19290:59074] IronTimer: self test phase 2 done
