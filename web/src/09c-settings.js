@@ -99,7 +99,7 @@ function ajustesHTML() {
       <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost small" data-a="legal" data-v="privacidade">${t('privacy')}</button><button class="btn ghost small" data-a="legal" data-v="termos">${t('terms')}</button></div>
       <button class="btn danger block" data-a="apagarTudo">${t('delete_data')}</button>
     </div>
-    <details class="box"><summary>${t('art_credits')}</summary><div class="in stack"><p class="small">${esc(t('art_credits_text', { l: LPC_LICENCAS.join(', ') }))}</p><p class="xs muted">${esc(LPC_AUTORES.join(' · '))}</p><p class="xs muted">lpc.opengameart.org · github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator</p></div></details>
+    <details class="box"><summary>${t('art_credits')}</summary><div class="in stack"><p class="small">${esc(t('art_credits_text', { l: LPC_LICENCAS.join(', ') }))}</p><p class="xs muted">${esc(LPC_AUTORES.join(' · '))}</p><p class="xs muted">lpc.opengameart.org · github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator</p><p class="xs muted">3D · MakeHuman (CC0) · makehumancommunity.org</p></div></details>
     <div class="row between" style="gap:12px"><p class="xs muted num" style="margin:0">${t('version_x', { v: versaoTexto() })}</p>${Nat.on ? `<button class="btn quiet small" data-a="checarAgora">${t('check_updates')}</button>` : ''}</div>
   </div>`;
 }

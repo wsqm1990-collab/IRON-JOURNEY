@@ -29,12 +29,13 @@ function ik2(a, alvo, l1, l2, polo) {
   const x = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
   let p = vSub(polo, vMul(dir, vDot(polo, dir)));
   p = vLen(p) < 1e-6 ? [0, 1, 0] : vNorm(p);
-  return [vAdd(vAdd(a, vMul(dir, x)), vMul(p, h)), vAdd(a, vMul(dir, dist))];
+  return [vAdd(vAdd(a, vMul(dir, x)), vMul(p, h)), vAdd(a, vMul(dir, dist)), p];
 }
 const vCross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 /* where the chest faces, for a torso along T with the right side along lat */
 const peitoDe = (T, lat = [0, 0, 1]) => vNorm(vCross(vNorm(T), lat));
-const C = { T: 50, N: 17, OMB: 17, QUA: 9, UA: 29, FA: 26, MAO: 6, COXA: 43, PERNA: 42, PE: 14 };
+/* body proportions (cm); shoulders, hips and hands follow the 3D body's realistic proportions */
+const C = { T: 50, N: 17, OMB: 17.8, QUA: 10, UA: 29, FA: 26, MAO: 9, COXA: 43, PERNA: 42, PE: 14 };
 
 /* the whole body from the pelvis (or the neck), torso direction and a spec for each limb:
    arm {m: hand target, polo} or {ua, fa}; leg {a: ankle target, polo, pe} or {th, sh, pe}.
@@ -49,16 +50,17 @@ function corpo(o) {
     const br = o['b' + lado] || (lado === 'L' ? espelho(o.bR) : null) || { ua: D(0, -90), fa: D(0, -90) };
     const pr = o['p' + lado] || (lado === 'L' ? espelho(o.pR) : null) || { th: D(0, -90), sh: D(0, -90) };
     const s = vAdd(vSub(nk, vMul(T, 4)), vMul(lat, C.OMB * sgn));
-    let e, w;
-    if (br.m) [e, w] = ik2(s, br.m, C.UA, C.FA, br.polo || [0, -1, 0]);
+    let e, w, pb = null;
+    if (br.m) [e, w, pb] = ik2(s, br.m, C.UA, C.FA, br.polo || [0, -1, 0]);
     else { e = vAdd(s, vMul(vNorm(br.ua), C.UA)); w = vAdd(e, vMul(vNorm(br.fa), C.FA)); }
     const h = vAdd(w, vMul(vNorm(br.mao || vSub(w, e)), C.MAO));
     const q = vAdd(P, vMul(lat, C.QUA * sgn));
-    let k, a;
-    if (pr.a) [k, a] = ik2(q, pr.a, C.COXA, C.PERNA, pr.polo || [1, 0, 0]);
+    let k, a, pp = null;
+    if (pr.a) [k, a, pp] = ik2(q, pr.a, C.COXA, C.PERNA, pr.polo || [1, 0, 0]);
     else { k = vAdd(q, vMul(vNorm(pr.th), C.COXA)); a = vAdd(k, vMul(vNorm(pr.sh), C.PERNA)); }
     const pe = vNorm(pr.pe || D(sgn * 12, -8));
-    Object.assign(J, { ['s' + lado]: s, ['e' + lado]: e, ['w' + lado]: w, ['h' + lado]: h, ['q' + lado]: q, ['k' + lado]: k, ['a' + lado]: a, ['t' + lado]: vAdd(a, vMul(pe, C.PE)) });
+    /* pb/pp: the IK pole of the arm/leg, so the 3D body knows which way a straight elbow or knee faces */
+    Object.assign(J, { ['pb' + lado]: pb, ['pp' + lado]: pp, ['s' + lado]: s, ['e' + lado]: e, ['w' + lado]: w, ['h' + lado]: h, ['q' + lado]: q, ['k' + lado]: k, ['a' + lado]: a, ['t' + lado]: vAdd(a, vMul(pe, C.PE)) });
   }
   return J;
 }
@@ -141,15 +143,17 @@ function musculosVol(J, F, mus) {
 const Q = { l: (a, b, w, c) => ({ t: 'l', a, b, w, c }), disco: (p, n, r, c = 'pl') => ({ t: 'd', p, n: vNorm(n), r, c }), caixa: (min, max, c = 'pd') => ({ t: 'x', min, max, c }) };
 /* an oriented box: centre, three half-axis vectors */
 const caixaO = (c, u, v, w, cor = 'pd') => ({ t: 'o', c, u, v, w, c2: cor });
+/* k3: the 3D drawing replaces the flat parts of a barbell or dumbbell with the real thing */
+const parte = q => ({ ...q, k3: 'parte' });
 function barra(c, lat = [0, 0, 1], meia = 62, r = 21) {
   const L = vNorm(lat);
-  return [Q.l(vSub(c, vMul(L, meia)), vAdd(c, vMul(L, meia)), 3, 'eq'),
+  return [{ t: '3d', k3: 'barra', c, lat: L, meia, r }, ...[Q.l(vSub(c, vMul(L, meia)), vAdd(c, vMul(L, meia)), 3, 'eq'),
     Q.disco(vAdd(c, vMul(L, meia - 15)), L, r), Q.disco(vSub(c, vMul(L, meia - 15)), L, r),
-    Q.disco(vAdd(c, vMul(L, meia - 12)), L, r * 0.7), Q.disco(vSub(c, vMul(L, meia - 12)), L, r * 0.7)];
+    Q.disco(vAdd(c, vMul(L, meia - 12)), L, r * 0.7), Q.disco(vSub(c, vMul(L, meia - 12)), L, r * 0.7)].map(parte)];
 }
 function halter(p, eixo, r = 7.5) {
   const e = vNorm(eixo);
-  return [Q.l(vSub(p, vMul(e, 8)), vAdd(p, vMul(e, 8)), 3, 'eq'), Q.disco(vAdd(p, vMul(e, 8)), e, r), Q.disco(vSub(p, vMul(e, 8)), e, r)];
+  return [{ t: '3d', k3: 'halter', p, eixo: e, r }, ...[Q.l(vSub(p, vMul(e, 8)), vAdd(p, vMul(e, 8)), 3, 'eq'), Q.disco(vAdd(p, vMul(e, 8)), e, r), Q.disco(vSub(p, vMul(e, 8)), e, r)].map(parte)];
 }
 const cabo = (de, ate) => [Q.l(de, ate, 1.4, 'cb'), { t: 'c', p: de, r: 3.2, c: 'eqf' }];
 const banco = (x0, x1, topo, meia = 14) => [Q.caixa([x0, topo - 7, -meia], [x1, topo, meia]), Q.l([x0 + 7, 0, 0], [x0 + 7, topo - 7, 0], 4, 'eq'), Q.l([x1 - 7, 0, 0], [x1 - 7, topo - 7, 0], 4, 'eq')];
@@ -815,15 +819,19 @@ function figuraDe(id) {
   const m = FIG_EX[id];
   if (!m || !FIG[m[0]]) return null;
   const base = FIG[m[0]], o = m[1] || {}, cam = typeof base.cam === 'function' ? base.cam(o) : base.cam;
-  return { ...base, o, camA: cam, pose: k => base.pose(k, o), mus: typeof MUSC_EX !== 'undefined' ? MUSC_EX[id] : null };
+  return { ...base, o, idEx: id, camA: cam, pose: k => base.pose(k, o), mus: typeof MUSC_EX !== 'undefined' ? MUSC_EX[id] : null };
 }
 
-/* a still picture of the exercise for the workout card (cached: cards redraw often) */
+/* a still picture of the exercise for the workout card (cached: cards redraw often): the 3D body when it is
+   ready, the flat drawing until then (and on phones without WebGL) */
 const MINI = {};
 function miniFigura(id) {
   if (MINI[id] != null) return MINI[id];
   const f = figuraDe(id);
   if (!f) return (MINI[id] = '');
+  c3Iniciar();
+  const m3 = c3Mini(f, id);
+  if (m3) return (MINI[id] = m3);
   const cam = camera(f.camA[0], f.camA[1]), k = f.iso ? 0 : 0.7, { prims, J } = cena(f, k);
   return (MINI[id] = `<svg viewBox="${enquadrar(f, cam).join(' ')}" aria-hidden="true">${svgFormas(achatar(prims, cam, J))}</svg>`);
 }
@@ -850,7 +858,7 @@ function figuraHTML(id, nome) {
   const f = figuraDe(id);
   if (!f) return '';
   const vb = enquadrar(f, camera(f.camA[0], f.camA[1]), 16);
-  return `<div class="stack" style="gap:4px"><button class="fig" data-a="figPausa" aria-label="${esc(t('fig_label', { x: nome }))}"><svg id="figSvg" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><span class="fig-fase"><span id="figFase"></span><i><b id="figBarra"></b></i></span></button>
+  return `<div class="stack" style="gap:4px"><button class="fig" data-a="figPausa" aria-label="${esc(t('fig_label', { x: nome }))}"><span class="fig-palco"><svg id="figSvg" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></span><span class="fig-fase"><span id="figFase"></span><i><b id="figBarra"></b></i></span></button>
     <div class="fig-ctl"><p class="xs muted">${t('fig_drag')}</p><button class="btn quiet small" data-a="figGirar">${I.troca}${t('fig_spin')}</button></div></div>`;
 }
 /* the part of the body that travels the most (the near one of a pair), sampled along the rep */
@@ -870,10 +878,16 @@ function trilhaDe(fig, cam) {
 function desenharFigura(k) {
   const svg = $('#figSvg');
   if (!svg || !Fig.fig) return false;
-  const cam = Fig.cam, { prims, J } = cena(Fig.fig, k);
-  let formas = achatar(prims, cam, J);
-  const fs = Fig.fase;
-  if (Fig.fant && fs && Math.abs(k - fs.alvo) > 0.06) { const g = Fig.fant[fs.alvo]; formas = [...achatar(g.prims, cam, g.J, true), ...formas]; }
+  const cam = Fig.cam, fs = Fig.fase, fantK = Fig.fant && fs && Math.abs(k - fs.alvo) > 0.06 ? fs.alvo : null;
+  /* the 3D body on its canvas under the SVG, which then only carries the path and the arrow */
+  const em3d = c3Figura(k, cam, svg.getAttribute('viewBox').split(' ').map(Number), fantK);
+  let formas = [], J;
+  if (em3d) J = corpo(Fig.fig.pose(k).corpo);
+  else {
+    const c = cena(Fig.fig, k);
+    J = c.J; formas = achatar(c.prims, cam, J);
+    if (fantK != null) { const g = Fig.fant[fantK]; formas = [...achatar(g.prims, cam, g.J, true), ...formas]; }
+  }
   if (Fig.trilha) {
     const ps = Fig.trilha.pts.map(p => proj(cam, p)), fim = n => `<circle cx="${n1(ps[n][0])}" cy="${n1(ps[n][1])}" r="2.4" class="tre"/>`;
     let svgT = `<path d="M${ps.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L')}" class="tr"/>${fim(0)}${fim(ps.length - 1)}`;
@@ -921,6 +935,7 @@ function iniciarFigura(id) {
   const f = figuraDe(id);
   if (!f) return;
   if (Fig.id !== id) Object.assign(Fig, { id, yaw: f.camA[0], pitch: f.camA[1] });
+  c3Iniciar();
   Object.assign(Fig, { fig: f, cam: camera(Fig.yaw, Fig.pitch), t0: performance.now(), pausado: false, ultimo: 0, k: 0, fase: null, orbita: null, arrastou: false, estatico: matchMedia('(prefers-reduced-motion: reduce)').matches });
   Fig.trilha = f.iso ? null : trilhaDe(f, Fig.cam);
   Fig.fant = f.iso ? null : { 0: cena(f, 0, true), 1: cena(f, 1, true) };

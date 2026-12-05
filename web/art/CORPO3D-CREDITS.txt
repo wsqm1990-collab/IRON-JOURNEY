@@ -1,0 +1,9 @@
+corpo3d.bin: the 3D body used in the exercise animations.
+
+Base mesh, proportions and skin weights: MakeHuman / MPFB2 assets (base.obj, the young male
+macro targets, rig.default.json and weights.default.json), released by the MakeHuman community
+under CC0 1.0 (public domain dedication): https://github.com/makehumancommunity/mpfb2
+(see LICENSE.ASSETS.md there). No attribution is required; it is given here as a courtesy.
+
+The muscle definition, the muscle map, the line-art shading and the fitting to the app's
+skeleton were made for this app.
