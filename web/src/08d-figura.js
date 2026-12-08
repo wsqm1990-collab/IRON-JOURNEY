@@ -34,10 +34,12 @@ function ik2(a, alvo, l1, l2, polo) {
 const vCross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 /* where the chest faces, for a torso along T with the right side along lat */
 const peitoDe = (T, lat = [0, 0, 1]) => vNorm(vCross(vNorm(T), lat));
-const C = { T: 50, N: 17, OMB: 17, QUA: 9, UA: 29, FA: 26, MAO: 6, COXA: 43, PERNA: 42, PE: 14 };
+/* proportions of a ~1.70 m man: upper arm a little longer than the forearm, as in real anatomy */
+const C = { T: 50, N: 17, OMB: 17, QUA: 9, UA: 31, FA: 24, MAO: 6, COXA: 43, PERNA: 42, PE: 14 };
 
 /* the whole body from the pelvis (or the neck), torso direction and a spec for each limb:
-   arm {m: hand target, polo} or {ua, fa}; leg {a: ankle target, polo, pe} or {th, sh, pe}.
+   arm {m: wrist target, polo} or {ua, fa}, plus mao (hand direction) or mao2 (halfway between the forearm and it);
+   leg {a: ankle target, polo, pe} or {th, sh, pe}.
    The left side mirrors the right one unless given. */
 function corpo(o) {
   const lat = vNorm(o.lat || [0, 0, 1]), T = vNorm(o.tr || [0, 1, 0]);
@@ -52,7 +54,7 @@ function corpo(o) {
     let e, w;
     if (br.m) [e, w] = ik2(s, br.m, C.UA, C.FA, br.polo || [0, -1, 0]);
     else { e = vAdd(s, vMul(vNorm(br.ua), C.UA)); w = vAdd(e, vMul(vNorm(br.fa), C.FA)); }
-    const h = vAdd(w, vMul(vNorm(br.mao || vSub(w, e)), C.MAO));
+    const fdir = vNorm(vSub(w, e)), h = vAdd(w, vMul(br.mao ? vNorm(br.mao) : br.mao2 ? vNorm(vAdd(fdir, vNorm(br.mao2))) : fdir, C.MAO));
     const q = vAdd(P, vMul(lat, C.QUA * sgn));
     let k, a;
     if (pr.a) [k, a] = ik2(q, pr.a, C.COXA, C.PERNA, pr.polo || [1, 0, 0]);
@@ -299,27 +301,43 @@ function zero(f, a, b) {
   return (a + b) / 2;
 }
 /* a straight arm (elbow ~170°) reaches this far from the shoulder to the wrist */
-const ESTICA = 54.4;
+const ESTICA = Math.sqrt(C.UA ** 2 + C.FA ** 2 + 2 * C.UA * C.FA * Math.cos(10 * RAD));
 const FIG = {
   supino: { cam: [32, 18], exc: true, pose(k, o) {
     const inc = o.inc || 0, chao = !!o.chao, T = D(180, inc), P = chao ? [24, 10, 0] : inc ? [16, 57, 0] : [24, 53, 0], nk = nkDe(P, T), sh = ombroDe(P, T), N = peitoDe(T);
-    const hal = o.imp === 'halter', fech = !!o.fechada;
-    const z0 = chao || hal ? 15 : fech ? 14 : 30, z1 = chao ? 40 : hal ? 30 : fech ? 14 : 30, dx = inc ? 3 : 1;
-    const topo = [sh[0] + dx, sh[1] + Math.sqrt(ESTICA ** 2 - (z0 - C.OMB) ** 2 - dx * dx), 0], fundo = chao ? [sh[0] + 4, 31, 0] : vAdd(vSub(nk, vMul(T, fech ? 20 : 14)), vMul(N, hal ? 6 : 9));
-    const c = vLerp(topo, fundo, k), z = nLerp(z0, z1, k);
+    const hal = o.imp === 'halter', fech = !!o.fechada, smith = o.imp === 'smith', cima = [0, 1, 0], braco = C.FA + C.MAO;
+    /* forearms vertical, stacked under the load. At the bottom the bar touches the chest (dumbbells come down
+       beside it) where the elbow, straight under the hand, sits at upper-arm length from the shoulder, so the
+       elbows end up below the bench, about 50 degrees out from the trunk. At the top the arms are straight. */
+    const zB = chao ? 34 : fech ? 14 : 30, zT = hal ? 15 : zB;
+    const peito = a => 0.5 + 11.2 * Math.sqrt(Math.max(0, 1 - ((a - 15.5) / 14.6) ** 2));
+    /* a bar touches the chest; dumbbells stop beside it, a little above the chest line */
+    const pega = a => vAdd(vAdd(vSub(nk, vMul(T, a)), vMul(N, peito(a) + (hal ? 5 : 1.5))), [0, 0, zB]);
+    let B, E;
+    if (chao) {
+      /* on the floor the elbows stop on the floor */
+      const dy = 8 - sh[1], dz = zB - sh[2], dx = Math.sqrt(Math.max(C.UA ** 2 - dy * dy - dz * dz, 0));
+      E = [sh[0] + dx, 8, zB]; B = vAdd(E, [0, braco, 0]);
+    } else {
+      const f = a => vLen(vSub(vSub(pega(a), [0, braco, 0]), sh)) - C.UA, a = f(4) > 0 ? 4 : f(30) < 0 ? 30 : zero(f, 4, 30);
+      B = pega(a); E = vSub(B, [0, braco, 0]);
+    }
+    /* the top: straight arms, the load over the shoulders (a Smith bar goes straight up its rails) */
+    const xT = smith ? B[0] : sh[0] + (inc ? 3 : 1), dzT = zT - sh[2], topo = [xT, sh[1] + Math.sqrt(Math.max(ESTICA ** 2 - (xT - sh[0]) ** 2 - dzT * dzT, 0)) + C.MAO, zT];
+    const c = vLerp(topo, B, k), m = vSub(c, [0, C.MAO, 0]);
     return {
-      corpo: { P, tr: T, hd: D(180, inc + 6), bR: { m: [c[0], c[1], z], polo: chao ? [0.1, -0.35, 1] : fech ? [0.45, -0.8, 0.3] : [0.2, -0.55, 0.8], mao: [0, 1, 0] }, pR: chao ? { a: [P[0] + 40, 3, 16], polo: [0.3, 1, 0.2] } : { a: [P[0] + 36, 3, 24], polo: [0.4, 1, 0.3], pe: D(10, -10) } },
+      corpo: { P, tr: T, hd: D(180, inc + 6), bR: { m, polo: vNorm(vSub(E, sh)), mao: cima }, pR: chao ? { a: [P[0] + 40, 3, 16], polo: [0.3, 1, 0.2] } : { a: [P[0] + 36, 3, 24], polo: [0.4, 1, 0.3], pe: D(10, -10) } },
       eq: J => [
         ...(chao ? [] : inc ? [...banco(P[0] - 8, P[0] + 28, P[1] - 9), prancha3(vSub(vSub(P, vMul(N, 10)), vMul(T, 6)), T, 78, N)] : banco(-62, 58, 46)),
         ...(hal ? [...halter(J.hR, [0, 0, 1]), ...halter(J.hL, [0, 0, 1])] : barra(meio(J))),
-        ...(o.imp === 'smith' ? trilhos(c[0], 0, 172) : []),
+        ...(smith ? trilhos(c[0], 0, 172) : []),
       ],
     };
   } },
   supinoMaq: { cam: [42, 12], exc: false, pose(k) {
     const P = [0, 56, 0], T = D(180, 82), sh = ombroDe(P, T);
     return {
-      corpo: { P, tr: T, bR: { m: vLerp([sh[0] + 16, sh[1] - 5, 27], [sh[0] + 54, sh[1] - 3, 21], k), polo: [-0.2, -0.7, 0.6], mao: [0, 1, 0] }, pR: { a: [44, 3, 15], polo: [0.3, 1, 0.2] } },
+      corpo: { P, tr: T, bR: { m: vLerp([sh[0] + 16, sh[1] - 5, 27], [sh[0] + 51, sh[1] - 3, 21], k), polo: [-0.2, -0.7, 0.6] }, pR: { a: [44, 3, 15], polo: [0.3, 1, 0.2] } },
       eq: J => [...assento(-16, 26, 47, { a: [P[0] - 11, P[1] - 4, 0], d: T, n: [1, 0.1, 0] }), ...pegaZ(J).map(q => ({ ...q, a: vAdd(q.a, [0, -8, 0]), b: vAdd(q.b, [0, 8, 0]) })),
         Q.l(J.hR, [-6, sh[1] + 42, 34], 3, 'eqf'), Q.l(J.hL, [-6, sh[1] + 42, -34], 3, 'eqf')],
     };
@@ -362,13 +380,14 @@ const FIG = {
   mergulho: { cam: [28, 8], exc: true, pose(k) {
     const T = vSlerp(D(0, 86), D(0, 68), k), nk = vLerp([-3, 173, 0], [3, 153, 0], k);
     const barra2 = z => [Q.l([-34, 113, z], [34, 113, z], 4.5, 'eq'), Q.l([-28, 0, z], [-28, 113, z], 4, 'eqf'), Q.l([28, 0, z], [28, 113, z], 4, 'eqf')];
-    return { corpo: { nk, tr: T, bR: { m: [0, 114, 24], polo: [-1, 0.3, 0.1], mao: [1, 0, 0] }, pR: { th: D(6, -72), sh: D(180, -42), pe: D(180, -25) } }, eq: () => [...barra2(25), ...barra2(-25)] };
+    return { corpo: { nk, tr: T, bR: { m: [0, 114, 24], polo: [-1, 0.3, 0.1], mao2: [1, 0, 0] }, pR: { th: D(6, -72), sh: D(180, -42), pe: D(180, -25) } }, eq: () => [...barra2(25), ...barra2(-25)] };
   } },
   puxada: { cam: [-35, 8], exc: false, pose(k, o) {
     const P = [0, 54, 0], T = vSlerp(D(180, 84), D(180, 74), k), nk = nkDe(P, T), sh = ombroDe(P, T);
-    const z = o.neutra ? 7 : o.uni ? 22 : 40, m = vLerp([sh[0] + 4, 184, z], o.uni ? [sh[0] + 9, sh[1] - 15, 29] : [nk[0] + 11, nk[1] - 4, z], k);
+    const z = o.neutra ? 7 : o.uni ? 34 : 40, fr = o.neutra ? 14 : o.uni ? 9 : 4;
+    const m = vLerp([sh[0] + fr, 184, z], o.uni ? [sh[0] + 9, sh[1] - 13, z] : o.neutra ? [nk[0] + 21, nk[1] - 10, z] : [nk[0] + 11, nk[1] - 4, z], k);
     return {
-      corpo: { P, tr: T, bR: { m, polo: o.neutra ? [-0.5, -0.85, 0.15] : [-0.25, -0.7, 0.66], mao: [0, 1, 0] }, ...(o.uni ? { bL: { m: [P[0] + 26, 62, -12], polo: [0, -1, -0.2] } } : {}), pR: { a: [38, 3, 15], polo: [0.3, 1, 0.3] } },
+      corpo: { P, tr: T, bR: { m, polo: o.neutra ? [-0.3, -0.85, 0.45] : [-0.25, -0.7, 0.66], mao: [0, 1, 0] }, ...(o.uni ? { bL: { m: [P[0] + 26, 62, -12], polo: [0, -1, -0.2] } } : {}), pR: { a: [38, 3, 15], polo: [0.3, 1, 0.3] } },
       eq: J => {
         const c = o.uni ? J.hR : meio(J);
         const pega = o.uni ? pegaZ(J).slice(0, 1) : o.neutra ? [Q.l(J.hR, vAdd(c, [0, 10, 0]), 3, 'eq'), Q.l(J.hL, vAdd(c, [0, 10, 0]), 3, 'eq')] : [Q.l(vAdd(c, [0, 0, -58]), vAdd(c, [0, 0, 58]), 3.2, 'eq')];
@@ -418,12 +437,12 @@ const FIG = {
     const P = [0, 44, 0];
     if (o.maq) {
       const T = D(180, 88), sh = ombroDe(P, T);
-      return { corpo: { P, tr: T, bR: { m: vLerp([sh[0] + 47, sh[1] - 14, 18], [sh[0] + 6, sh[1] - 18, 21], k), polo: [-0.7, -0.6, 0.2], mao: [0, 1, 0] }, pR: { a: [40, 3, 15], polo: [0.3, 1, 0.2] } },
+      return { corpo: { P, tr: T, bR: { m: vLerp([sh[0] + 47, sh[1] - 14, 18], [sh[0] + 6, sh[1] - 18, 21], k), polo: [-0.7, -0.6, 0.2] }, pR: { a: [40, 3, 15], polo: [0.3, 1, 0.2] } },
         eq: J => [...banco(-18, 22, 36), prancha3([16, 70, 0], [0, 1, 0], 34, [-1, 0, 0], 13), ...pegaZ(J, 2).map(q => ({ ...q, a: vAdd(q.a, [0, -8, 0]), b: vAdd(q.b, [0, 8, 0]) })), Q.l(J.hR, [60, 120, 20], 3, 'eqf'), Q.l(J.hL, [60, 120, -20], 3, 'eqf')] };
     }
     const T = vSlerp(D(0, 72), D(180, 86), k), sh = ombroDe(P, T);
     return {
-      corpo: { P, tr: T, bR: { m: vLerp([sh[0] + 52, 64, 7], [P[0] + 15, 68, 7], k), polo: [-0.7, -0.6, 0.15], mao: [0, 1, 0] }, pR: { a: [70, 20, 13], polo: [0.3, 1, 0.1], pe: D(0, 60) } },
+      corpo: { P, tr: T, bR: { m: vLerp([sh[0] + 50, 64, 7], [P[0] + 15, 68, 7], k), polo: [-0.7, -0.6, 0.15] }, pR: { a: [70, 20, 13], polo: [0.3, 1, 0.1], pe: D(0, 60) } },
       eq: J => { const c = meio(J); return [...banco(-30, 30, 36), caixaO([80, 20, 0], [2, 0, 0], [0, 14, 0], [0, 0, 22], 'eqf'), Q.l(J.hR, vAdd(c, [8, 0, 0]), 3, 'eq'), Q.l(J.hL, vAdd(c, [8, 0, 0]), 3, 'eq'), ...cabo([118, 22, 0], vAdd(c, [8, 0, 0]))]; },
     };
   } },
@@ -436,13 +455,19 @@ const FIG = {
   } },
   desenv: { cam: [56, 8], exc: false, pose(k, o) {
     const sentado = o.imp !== 'barra', P = sentado ? [0, 56, 0] : [0, 87, 0], T = sentado ? D(180, 84) : D(0, 89), sh = ombroDe(P, T), hal = o.imp === 'halter';
-    const zc = hal ? 13 : 24, m = vLerp([sh[0] + (hal ? 2 : 9), sh[1] + (hal ? 7 : 2), hal ? 30 : 24], [sh[0] - 1, sh[1] + Math.sqrt(ESTICA ** 2 - (zc - C.OMB) ** 2 - 1), zc], k);
+    /* dumbbells and machine handles start beside the head: elbows a little below the shoulders, out to the side
+       and slightly forward, forearms vertical. A bar starts on the upper chest, elbows in front of it. */
+    const lado = hal || o.imp === 'maquina', zc = lado ? 13 : 24;
+    const E0 = vAdd(sh, [C.UA * Math.cos(25 * RAD) * Math.sin(30 * RAD), -C.UA * Math.sin(25 * RAD), C.UA * Math.cos(25 * RAD) * Math.cos(30 * RAD)]);
+    const smith = o.imp === 'smith', xA = smith ? 12.5 : -1;
+    const baixo = lado ? vAdd(E0, [0, C.FA, 0]) : vAdd(sh, [12.5, -11, 7]), alto = [sh[0] + xA, sh[1] + Math.sqrt(ESTICA ** 2 - (zc - C.OMB) ** 2 - xA * xA), zc];
+    const m = lado ? vLerp(baixo, alto, k) : [nLerp(baixo[0], alto[0], smith ? k : clamp((k - 0.3) / 0.6, 0, 1) ** 2 * (3 - 2 * clamp((k - 0.3) / 0.6, 0, 1))), nLerp(baixo[1], alto[1], k), zc];
     return {
-      corpo: { P, tr: T, bR: { m, polo: vSlerp(hal ? [0, -1, 0.6] : [0.8, -0.6, 0.2], [0, -0.3, 1], k), mao: [0, 1, 0] }, pR: sentado ? { a: [42, 3, 17], polo: [0.3, 1, 0.2] } : emPe(15) },
+      corpo: { P, tr: T, bR: { m, polo: vSlerp(lado ? vNorm(vSub(E0, sh)) : [0.35, -1, 0.3], [0, -0.3, 1], k), ...(lado ? { mao: [0, 1, 0] } : { mao2: [0, 1, 0] }) }, pR: sentado ? { a: [42, 3, 17], polo: [0.3, 1, 0.2] } : emPe(15) },
       eq: J => [
         ...(sentado ? assento(-16, 26, 47, { a: [P[0] - 11, P[1] - 4, 0], d: T, n: [1, 0.1, 0] }) : []),
         ...(hal ? [...halter(J.hR, [0, 0, 1]), ...halter(J.hL, [0, 0, 1])] : o.imp === 'maquina' ? pegaZ(J) : barra(meio(J))),
-        ...(o.imp === 'smith' ? trilhos(meio(J)[0], 0, 192) : []),
+        ...(smith ? trilhos(sh[0] + xA, 0, 192) : []),
       ],
     };
   } },
@@ -519,7 +544,7 @@ const FIG = {
   tricepsPolia: { cam: [-20, 6], exc: false, pose(k, o) {
     const P = [-4, 86, 0], T = D(0, 82);
     return {
-      corpo: { P, tr: T, bR: { ua: D(0, -82), fa: vSlerp(D(0, 32), D(0, -86), k) }, pR: emPe(14) },
+      corpo: { P, tr: T, bR: { ua: D(0, -82), fa: vSlerp(D(0, 32), D(0, -80), k) }, pR: emPe(14) },
       eq: J => {
         const c = meio(J), e = vAdd(c, [0, 12, 0]);
         return [...(o.corda ? [Q.l(e, J.hR, 2.6, 'eq'), Q.l(e, J.hL, 2.6, 'eq')] : [Q.l(vAdd(c, [0, 0, -16]), vAdd(c, [0, 0, 16]), 3.4, 'eq')]), ...cabo([30, 198, 0], o.corda ? e : c)];
@@ -529,7 +554,7 @@ const FIG = {
   tricepsOverhead: { cam: [16, 6], exc: false, pose(k) {
     const P = [-2, 85, 0], T = D(0, 68);
     return {
-      corpo: { P, tr: T, hd: D(0, 80), bR: { ua: D(0, 58), fa: vSlerp(D(180, 30), D(0, 56), k) }, pR: { a: [22, 3, 12], polo: [1, 0.1, 0.2] }, pL: { a: [-24, 3, -12], polo: [1, 0.1, -0.2], pe: D(-12, -6) } },
+      corpo: { P, tr: T, hd: D(0, 80), bR: { ua: D(0, 58), fa: vSlerp(D(180, 30), D(0, 60), k) }, pR: { a: [22, 3, 12], polo: [1, 0.1, 0.2] }, pL: { a: [-24, 3, -12], polo: [1, 0.1, -0.2], pe: D(-12, -6) } },
       eq: J => { const e = vSub(meio(J), [8, 0, 0]); return [Q.l(e, J.hR, 2.6, 'eq'), Q.l(e, J.hL, 2.6, 'eq'), ...cabo([-66, 112, 0], e)]; },
     };
   } },
@@ -543,7 +568,7 @@ const FIG = {
   tricepsTesta: { cam: [28, 16], exc: true, pose(k) {
     const P = [24, 53, 0], T = D(180, 0);
     return {
-      corpo: { P, tr: T, hd: D(180, 6), bR: { ua: D(180, 76), fa: vSlerp(D(180, 78), D(180, -22), k) }, pR: { a: [P[0] + 36, 3, 24], polo: [0.4, 1, 0.3], pe: D(10, -10) } },
+      corpo: { P, tr: T, hd: D(180, 6), bR: { ua: D(180, 76), fa: vSlerp(D(180, 74), D(180, -22), k) }, pR: { a: [P[0] + 36, 3, 24], polo: [0.4, 1, 0.3], pe: D(10, -10) } },
       eq: J => [...banco(-62, 58, 46), ...barra(meio(J), [0, 0, 1], 42, 14)],
     };
   } },
@@ -580,8 +605,9 @@ const FIG = {
     const base = vSub(P0, vMul(N, 17)), r0 = vSub(base, vMul(T, 62)), r1 = vAdd(base, vMul(T, 40));
     const trilho = z => [Q.l([r0[0], r0[1], z], [r1[0], r1[1], z], 3, 'eqf'), Q.l([r0[0], 0, z], [r0[0], r0[1], z], 4, 'eqf'), Q.l([r1[0], 0, z], [r1[0], r1[1], z], 4, 'eqf')];
     return {
-      corpo: { P, tr: T, bR: { m: vAdd(sh, [8, -2, 6]), polo: [0, -1, 0.3] }, pR: { a: [24, 9, 17], polo: D(20, 10), pe: D(18, 12) } },
-      eq: J => [...trilho(30), ...trilho(-30), prancha3(vSub(vSub(P, vMul(N, 11)), vMul(T, 10)), T, 76, N), rolo(vAdd(J.sR, [0, 7, 0]), 6), rolo(vAdd(J.sL, [0, 7, 0]), 6), caixaO([30, 6, 0], vMul(D(18, 12), 14), vMul(D(198, 102), 2), [0, 0, 28], 'eqf')],
+      corpo: { P, tr: T, bR: { m: vAdd(sh, [12, -14, 8]), polo: [0, -1, 0.3], mao: [0.3, 1, 0] }, pR: { a: [24, 9, 17], polo: D(20, 10), pe: D(18, 12) } },
+      eq: J => [...trilho(30), ...trilho(-30), prancha3(vSub(vSub(P, vMul(N, 11)), vMul(T, 10)), T, 76, N), rolo(vAdd(J.sR, [0, 7, 0]), 6), rolo(vAdd(J.sL, [0, 7, 0]), 6),
+        Q.l(vAdd(J.sR, [2, 5, 4]), J.hR, 2.6, 'eqf'), Q.l(vAdd(J.sL, [2, 5, -4]), J.hL, 2.6, 'eqf'), caixaO([30, 6, 0], vMul(D(18, 12), 14), vMul(D(198, 102), 2), [0, 0, 28], 'eqf')],
     };
   } },
   legPress: { cam: [16, 8], exc: true, pose(k, o) {
@@ -621,7 +647,7 @@ const FIG = {
     };
   } },
   extensora: { cam: [14, 4], exc: false, pose(k) {
-    const P = [0, 52, 0], T = D(180, 80), sh = vSlerp(D(180, -82), D(0, 6), k);
+    const P = [0, 52, 0], T = D(180, 80), sh = vSlerp(D(180, -82), D(0, 1), k);
     return {
       corpo: { P, tr: T, bR: { m: [P[0] + 4, P[1] - 4, 26], polo: [0, -1, 0.3] }, pR: { th: D(0, 3), sh, pe: giro90(sh) } },
       eq: J => [...assento(-20, 40, 46, { a: [P[0] - 11, P[1] - 4, 0], d: T, n: [1, 0.1, 0] }), rolo(vAdd(J.aR, vMul(giro90(sh), 5)), 18)],
@@ -664,9 +690,9 @@ const FIG = {
   } },
   hiper: { cam: [16, 5], exc: true, pose(k) {
     const perna = D(180, -42), A = [-62, 16, 9], q = vSub(A, vMul(perna, 85)), P = [q[0], q[1], 0], T = vSlerp(D(0, 42), D(0, -50), k), N = peitoDe(T), nk = nkDe(P, T);
-    const Nf = peitoDe(D(0, 42)), cruz = vAdd(vSub(nk, vMul(T, 14)), vMul(N, 9));
+    const Nf = peitoDe(D(0, 42)), cruz = vAdd(vSub(nk, vMul(T, 13)), vMul(N, 14));
     return {
-      corpo: { P, tr: T, hd: vSlerp(D(0, 42), D(0, -40), k), bR: { m: [cruz[0], cruz[1], 5], polo: [0, -1, 0.5] }, pR: { th: perna, sh: perna, pe: D(0, -48) } },
+      corpo: { P, tr: T, hd: vSlerp(D(0, 42), D(0, -40), k), bR: { m: [cruz[0], cruz[1], 6], polo: vAdd([0, 0, 1], vMul(T, -0.6)) }, pR: { th: perna, sh: perna, pe: D(0, -48) } },
       eq: () => [caixaO(vAdd(vAdd(P, vMul(perna, 12)), vMul(Nf, 13)), vMul(perna, 10), vMul(Nf, 3), [0, 0, 16]), rolo(vSub(A, vMul(Nf, 7)), 16), Q.l(vAdd(vAdd(P, vMul(perna, 12)), vMul(Nf, 16)), [-30, 0, 0], 4, 'eqf'), Q.l(vSub(A, vMul(Nf, 7)), [-62, 0, 0], 4, 'eqf')],
     };
   } },
@@ -675,7 +701,7 @@ const FIG = {
     const T = vSlerp(ponte ? D(180, 2) : D(180, 40), ponte ? D(180, -22) : D(180, -3), k), P = vSub(nk, vMul(T, C.T)), N = peitoDe(T);
     const barC = vSub(vAdd(P, vMul(N, 14)), vMul(T, 3));
     return {
-      corpo: { P, tr: T, hd: vSlerp(T, D(0, 60), 0.5), bR: ponte ? { m: [P[0] - 12, 2, 26], polo: [0, 1, 0.3], mao: [1, 0, 0] } : { m: [barC[0], barC[1], 30], polo: [0, -1, 0.4], mao: [0, 1, 0] }, pR: { a: [ponte ? 50 : 59, 3, 12], polo: [0, 1, 0.05] },
+      corpo: { P, tr: T, hd: ponte ? D(180, 4) : vSlerp(D(180, 60), D(180, 35), k), bR: ponte ? { m: [nk[0] + 53, 4, 24], polo: [0, 1, 0.3], mao: [1, -0.05, 0] } : { m: [barC[0], barC[1], 30], polo: [0, -1, 0.4], mao2: [0, 1, 0] }, pR: { a: [ponte ? 50 : 59, 3, 12], polo: [0, 1, 0.05] },
         ...(o.uni ? { pL: (d => ({ th: d, sh: d, pe: giro90(d) }))(vSlerp(D(0, 50), D(0, 24), k)) } : {}) },
       eq: () => (ponte ? [] : [...banco(-66, -26, 37), ...(o.maq ? [rolo(barC, 26)] : [...barra(barC, [0, 0, 1], 62, 22), rolo(barC, 12)]), ...(o.smith ? trilhos(barC[0], 0, 120) : [])]),
     };
@@ -690,7 +716,7 @@ const FIG = {
     }
     const P = [-4, 86, 0], T = D(0, 76);
     return {
-      corpo: { P, tr: T, bR: { m: [44, 118, 18], polo: [-0.3, -1, 0.3] }, pR: { th: vSlerp(D(10, -86), D(180, -38), k), sh: vSlerp(D(180, -70), D(180, -58), k), pe: D(0, -12) }, pL: { a: [2, 3, -10], polo: [1, 0.1, -0.1] } },
+      corpo: { P, tr: T, bR: { m: [44, 118, 18], polo: [-0.3, -1, 0.3] }, pR: { th: vSlerp(D(10, -86), D(180, -50), k), sh: vSlerp(D(180, -70), D(180, -40), k), pe: vSlerp(D(0, -12), D(0, -40), k) }, pL: { a: [2, 3, -10], polo: [1, 0.1, -0.1] } },
       eq: J => [Q.l([50, 0, 22], [50, 190, 22], 4, 'eqf'), Q.l([50, 0, -22], [50, 190, -22], 4, 'eqf'), Q.l([50, 118, -22], [50, 118, 22], 4, 'eq'), ...(o.maq ? [rolo(vAdd(J.aR, [-6, 6, 0]), 9)] : cabo([56, 8, 10], J.aR))],
     };
   } },
@@ -717,25 +743,26 @@ const FIG = {
     }
     const toe = [13, 19, 11], an = vSub(toe, vMul(pe, C.PE)), P = [an[0] - 1, an[1] + 84.5, 0], T = D(0, 89);
     return {
-      corpo: { P, tr: T, bR: o.uni ? { m: [34, 112, 22], polo: [0, -1, 0.3] } : { m: vAdd(ombroDe(P, T), [6, 2, 4]), polo: [0, -1, 0.3] },
+      corpo: { P, tr: T, bR: o.uni ? { m: [34, 112, 22], polo: [0, -1, 0.3] } : o.smith ? { m: vAdd(vSub(nkDe(P, T), vMul(T, 5)), [-8, -6, 36]), polo: [-0.3, -1, 0.4], mao: [0, 1, 0] } : { m: vAdd(ombroDe(P, T), [16, -14, 6]), polo: [0, -1, 0.3], mao: [0.4, 1, 0] },
         pR: { th: D(0, -90), sh: D(0, -90), pe }, ...(o.uni ? { pL: { th: D(0, -96), sh: D(180, -40), pe: D(180, -20) }, bL: { ua: D(0, -90), fa: D(0, -90) } } : {}) },
       eq: J => [Q.caixa([-12, 0, -26], [26, 17, 26], 'eqf'),
-        ...(o.uni ? [Q.l([34, 0, 22], [34, 120, 22], 4, 'eqf')] : o.smith ? [...barra(vAdd(vSub(J.nk, vMul(J.T, 5)), [-8, 0, 0])), ...trilhos(J.nk[0] - 13, 0, 200)] : [rolo(vAdd(J.sR, [0, 7, 0]), 6), rolo(vAdd(J.sL, [0, 7, 0]), 6), Q.l(vAdd(J.sR, [-4, 8, 8]), [-30, 200, 30], 3, 'eqf'), Q.l(vAdd(J.sL, [-4, 8, -8]), [-30, 200, -30], 3, 'eqf')])],
+        ...(o.uni ? [Q.l([34, 0, 22], [34, 120, 22], 4, 'eqf')] : o.smith ? [...barra(vAdd(vSub(J.nk, vMul(J.T, 5)), [-8, 0, 0])), ...trilhos(J.nk[0] - 13, 0, 200)] : [rolo(vAdd(J.sR, [0, 7, 0]), 6), rolo(vAdd(J.sL, [0, 7, 0]), 6), Q.l(vAdd(J.sR, [-4, 8, 8]), [-30, 200, 30], 3, 'eqf'), Q.l(vAdd(J.sL, [-4, 8, -8]), [-30, 200, -30], 3, 'eqf'),
+          Q.l(vAdd(J.sR, [2, 5, 6]), J.hR, 2.6, 'eqf'), Q.l(vAdd(J.sL, [2, 5, -6]), J.hL, 2.6, 'eqf')])],
     };
   } },
   prancha: { cam: o => (o.lat ? [8, 12] : [24, 10]), iso: true, pose(k, o) {
     const b = Math.sin(k * Math.PI) * 0.5;
     if (o.lat) {
-      const th = 15 + b, lat = [0, -1, 0], A = [62, 5, 0], T = D(180, th), q = vAdd(A, vMul(D(180, th), 85)), P = vSub(q, vMul(lat, C.QUA));
+      const th = 16 + b, lat = [0, -1, 0], A = [62, 5, 0], T = D(180, th), q = vAdd(A, vMul(D(180, th), 85)), P = vSub(q, vMul(lat, C.QUA));
       return { corpo: { P, tr: T, lat, hd: D(180, th), bR: { ua: D(0, -90), fa: D(90, -2), mao: D(90, 0) }, bL: { m: vAdd(P, [2, 13, 6]), polo: [0.3, 1, 0.5] }, pR: { th: D(0, -th), sh: D(0, -th), pe: D(90, 0) }, pL: { th: D(0, -th), sh: D(0, -th), pe: D(90, 0) } } };
     }
     const th = 9.8 + b, A = [-62, 12.7, 10], q = vAdd(A, vMul(D(0, th), 85)), P = [q[0], q[1], 0], T = D(0, th);
     return { corpo: { P, tr: T, hd: D(0, th + 4), bR: { ua: D(0, -88), fa: D(-8, -2), mao: D(-8, -2) }, pR: { th: D(180, -th), sh: D(180, -th), pe: D(0, -65) } } };
   } },
   abdPolia: { cam: [20, 6], exc: false, pose(k) {
-    const P = vLerp([-4, 47, 0], [-12, 44, 0], k), T = vSlerp(D(0, 80), D(0, 12), k), nk = nkDe(P, T), N = peitoDe(T), m = vAdd(vAdd(nk, vMul(T, 4)), vMul(N, 8));
+    const P = vLerp([-4, 47, 0], [-12, 44, 0], k), T = vSlerp(D(0, 80), D(0, 12), k), nk = nkDe(P, T), N = peitoDe(T), m = vAdd(vAdd(nk, vMul(T, 6)), vMul(N, 12));
     return {
-      corpo: { P, tr: T, hd: vSlerp(D(0, 70), D(0, -20), k), bR: { m: [m[0], m[1], 7], polo: [0.3, -1, 0.6] }, pR: { a: [-42, 6, 12], polo: [1, -0.6, 0.1], pe: D(180, -10) } },
+      corpo: { P, tr: T, hd: vSlerp(D(0, 70), D(0, -20), k), bR: { m: [m[0], m[1], 11], polo: [0.3, -1, 0.6] }, pR: { a: [-42, 6, 12], polo: [1, -0.6, 0.1], pe: D(180, -10) } },
       eq: J => { const e = vAdd(meio(J), vMul(T, 8)); return [Q.l(e, J.hR, 2.6, 'eq'), Q.l(e, J.hL, 2.6, 'eq'), ...cabo([40, 196, 0], e)]; },
     };
   } },
@@ -750,8 +777,8 @@ const FIG = {
     };
   } },
   crunch: { cam: [20, 14], exc: false, pose(k) {
-    const P = [12, 10, 0], T = vSlerp(D(180, 0), D(180, 32), k), nk = nkDe(P, T), N = peitoDe(T), m = vAdd(vSub(nk, vMul(T, 12)), vMul(N, 10));
-    return { corpo: { P, tr: T, hd: vSlerp(D(180, 4), D(180, 50), k), bR: { m: [m[0], m[1], 5], polo: [0, -1, 0.5] }, pR: { a: [52, 4, 13], polo: [0, 1, 0.2] } } };
+    const P = [12, 10, 0], T = vSlerp(D(180, 0), D(180, 32), k), nk = nkDe(P, T), N = peitoDe(T), m = vAdd(vSub(nk, vMul(T, 12)), vMul(N, 14));
+    return { corpo: { P, tr: T, hd: vSlerp(D(180, 4), D(180, 50), k), bR: { m: [m[0], m[1], 5], polo: [0.3, 0.2, 1] }, pR: { a: [52, 4, 13], polo: [0, 1, 0.2] } } };
   } },
   pallof: { cam: [64, 28], exc: false, pose(k) {
     const P = [0, 86, 0], T = D(0, 89), sh = ombroDe(P, T);
@@ -773,10 +800,10 @@ const FIG = {
     };
   } },
   remadaInvertida: { cam: [20, 6], exc: false, pose(k) {
-    const th = nLerp(6.2, 24, k), A = [110, 8, 10], T = D(180, th), P = vAdd(A, vMul(T, 85));
+    const th = nLerp(11.1, 30.4, k), A = [110, 8, 10], T = D(180, th), P = vAdd(A, vMul(T, 85));
     return {
-      corpo: { P: [P[0], P[1], 0], tr: T, bR: { m: [-6, 74, 24], polo: [0.5, -1, 0.5] }, pR: { th: D(0, -th), sh: D(0, -th), pe: D(0, 76) } },
-      eq: () => [Q.caixa([-112, 70, -42], [-2, 76, 42], 'pd'), ...[-8, -104].flatMap(x => [Q.l([x, 0, 36], [x, 70, 36], 4, 'eqf'), Q.l([x, 0, -36], [x, 70, -36], 4, 'eqf')])],
+      corpo: { P: [P[0], P[1], 0], tr: T, bR: { m: [20, 70, 24], polo: [0.6, -1, 0.4], mao2: [0, 1, 0] }, pR: { th: D(0, -th), sh: D(0, -th), pe: D(0, 76) } },
+      eq: () => [Q.caixa([18, 70, -42], [130, 76, 42], 'pd'), ...[24, 124].flatMap(x => [Q.l([x, 0, 36], [x, 70, 36], 4, 'eqf'), Q.l([x, 0, -36], [x, 70, -36], 4, 'eqf')])],
     };
   } },
   superman: { cam: [24, 12], exc: false, pose(k) {
@@ -812,7 +839,7 @@ const FIG = {
   flexoraToalha: { cam: [26, 14], exc: false, pose(k) {
     const nk = [-36, 10, 0], T = vSlerp(D(180, -12), D(180, -28), k), P = vSub(nk, vMul(T, C.T)), a = vLerp([95, 4, 12], [42, 4, 12], k);
     return {
-      corpo: { P, tr: T, hd: vSlerp(T, D(0, 60), 0.5), bR: { m: [P[0] - 12, 2, 26], polo: [0, 1, 0.3], mao: [1, 0, 0] }, pR: { a, polo: [0, 1, 0.2], pe: D(0, 70) } },
+      corpo: { P, tr: T, hd: D(180, 4), bR: { m: [nk[0] + 53, 4, 24], polo: [0, 1, 0.3], mao: [1, -0.05, 0] }, pR: { a, polo: [0, 1, 0.2], pe: D(0, 70) } },
       eq: () => [Q.caixa([a[0] - 12, 0, -24], [a[0] + 8, 1.6, 24], 'pd')],
     };
   } },
