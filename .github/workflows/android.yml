@@ -4,10 +4,10 @@ name: Android app
 # publishes a release: Swordbell.apk (install once; also as IronJourney.apk for older versions) and web.zip (the automatic update).
 # Each new build first reaches only the owner's phone (the "beta" release, read by phones with "Get new versions
 # first" on). Everyone else gets it when it is released with the "Release to everyone" workflow (liberar.yml).
-# Branches named teste/... are built and tested the same way, but never released.
+# Branches named claude/... are built and tested the same way, but never released.
 on:
   push:
-    branches: [main, 'teste/**']
+    branches: [main, 'claude/**']
     paths-ignore: ['README.md', 'store/**', 'native/ios-src/**', 'native/configure-ios.mjs', 'native/ci/ios-*', '.github/workflows/ios.yml', 'tools/ios-assets.py']
   workflow_dispatch:
 

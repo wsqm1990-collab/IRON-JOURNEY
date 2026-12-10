@@ -7,8 +7,8 @@ name: iPhone app
 # itself updates on the phone by itself, like on Android, so ordinary releases need no new build.
 on:
   push:
-    # teste/... branches are built and tested on the simulator, never sent to TestFlight
-    branches: [main, 'teste/**']
+    # claude/... branches are built and tested on the simulator, never sent to TestFlight
+    branches: [main, 'claude/**']
     paths:
       - 'native/ios-src/**'
       - 'native/configure-ios.mjs'

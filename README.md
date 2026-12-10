@@ -56,7 +56,7 @@ added, also stays on the phone.
 Every build on `main` becomes a pre-release and goes only to phones with **Settings → Owner options → Get new
 versions first** on (the owner options appear for the owner, or after tapping the version line seven times).
 Everyone else gets a build when it is released with **Actions → Release to everyone** (`liberar.yml`).
-Branches named `teste/...` are built and tested on the emulators but never released.
+Branches named `claude/...` are built and tested on the emulators but never released.
 
 The name, icon and brand pictures (Gmail photo, mark, wordmark) are in `store/brand/`; the Google Play
 page texts and images are in `store/google-play/`.
