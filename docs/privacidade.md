@@ -2,7 +2,7 @@
 
 # Política de Privacidade do Swordbell
 
-Última atualização: 23 de novembro de 2026
+Última atualização: 10 de dezembro de 2026
 
 O Swordbell é um app de treino de musculação e cardio, com um treinador de inteligência artificial (IA) e uma jornada de RPG. Esta política explica, em palavras simples, quais dados o app usa, para quê, onde eles ficam e como você controla tudo.
 
@@ -18,6 +18,7 @@ O responsável pelos dados (o "controlador", como diz a Lei Geral de Proteção 
 - **Conversas com o treinador:** as perguntas que você faz e as respostas.
 - **Vídeos e fotos de execução:** só se você usar a análise de execução. O próprio celular tira alguns quadros do vídeo, e o app não guarda o vídeo.
 - **Personagem da jornada:** aparência, nome e o prêmio que você escolher.
+- **Código do aparelho:** um código aleatório que o app cria na primeira vez que abre. Ele não diz quem você é: serve para saber se o aparelho tem o Swordbell Pro e para contar quanto da IA do mês já foi usado.
 
 Peso, medidas, dores, lesões e frequência cardíaca são **dados de saúde**, que a LGPD chama de dados sensíveis. O app só usa esses dados com o seu consentimento e só para montar, ajustar e acompanhar o seu treino.
 
@@ -29,14 +30,14 @@ Os dados ficam **no seu celular**. O app não tem cadastro, conta nem nuvem pró
 
 Quando você usa uma função de IA (montar ou ajustar o plano, conversar com o treinador, perguntar sobre um exercício, ver a aula de execução, analisar um vídeo ou a avaliação física), o app envia à **Anthropic**, a empresa que faz a IA Claude, só o que é preciso para aquela resposta. Por exemplo: seu perfil, seu plano, seus últimos treinos e a sua pergunta. Na análise de vídeo vão alguns quadros do vídeo.
 
-O envio é criptografado e sai do app diretamente para a Anthropic ou passa pelo nosso servidor, que não guarda o conteúdo das perguntas nem das respostas. Pelos termos comerciais da Anthropic, ela não pode usar esses dados para treinar modelos de IA.
+O envio é criptografado. Se você usa a sua própria chave da Anthropic, ele vai direto do app para a Anthropic. No Swordbell Pro, ele passa pelo servidor do Swordbell, que fica na Cloudflare: o servidor confere o código do aparelho, repassa a pergunta e devolve a resposta, sem guardar o conteúdo das perguntas nem das respostas. Ele guarda só, por código do aparelho (de forma embaralhada, que não dá para reverter), quanto da IA foi usado no mês, para aplicar o limite mensal. Pelos termos comerciais da Anthropic, ela não pode usar esses dados para treinar modelos de IA.
 
 ## 5. O que o app não faz
 
 - Não vende seus dados.
 - Não mostra anúncios.
 - Não usa rastreamento para publicidade.
-- Não compartilha seus dados com ninguém além da Anthropic (para a IA). Quando houver assinatura, a Google Play ou a App Store fazem a cobrança, e um serviço de confirmação de assinaturas (RevenueCat) recebe só os dados da compra. O app nunca vê os dados do seu cartão.
+- Não compartilha seus dados com ninguém além destes prestadores de serviço, só para o app funcionar: a Anthropic (a IA), a Cloudflare (onde fica o servidor do Swordbell) e, na assinatura do Swordbell Pro, a RevenueCat (que confirma a assinatura e recebe os dados da compra e o código do aparelho). A cobrança é feita pela Google Play ou pela App Store; o app nunca vê os dados do seu cartão.
 
 O app também procura atualizações no GitHub, onde elas são publicadas. Nessa consulta o GitHub recebe dados técnicos, como o endereço IP do celular.
 
@@ -63,7 +64,7 @@ O Swordbell é para pessoas com 18 anos ou mais.
 
 ## 9. Segurança
 
-Os dados no celular ficam protegidos pelo próprio sistema do aparelho, e tudo o que sai do app vai criptografado. Se você usar a sua própria chave de IA, ela fica só no seu celular e não entra nos backups.
+Os dados no celular ficam protegidos pelo próprio sistema do aparelho, e tudo o que sai do app vai criptografado. Se você usar a sua própria chave de IA, ela fica só no seu celular e não entra nos backups. O código do aparelho entra na cópia em arquivo, para o Pro voltar junto quando você restaurar a cópia: não compartilhe esse arquivo.
 
 ## 10. Mudanças nesta política
 

@@ -355,7 +355,7 @@ function semPlanoCard() {
   return `<div class="hero"><p class="eyebrow">${t('chapter_n', { n: 1 })}</p><h1 class="h-display h1">${t('noplan_title')}</h1><p class="muted">${t('noplan_text')}</p>
     ${semAval ? `<button class="btn big block" data-a="avAbrir">${I.crono}${t('av_btn_first')}</button><p class="small muted">${t('av_first_note')}</p>` : ''}
     <button class="btn ${semAval ? 'ghost' : 'big'} block" data-a="${temGym ? 'gerar' : 'editarGym'}" data-modo="novo">${temGym ? t('build_plan') : t('gym_first')}</button>
-    ${AI.on ? '' : `<p class="small muted">${t('plan_local_note')}</p><button class="btn quiet small" data-a="ajustes">${t('open_settings')}</button>`}</div>`;
+    ${AI.on ? '' : `<p class="small muted">${t('plan_local_note')}</p><button class="btn quiet small" data-a="proAbrir">${t('pro_see')}</button>`}</div>`;
 }
 function linhaCardioPlano(c, sem, z) {
   const a = cardioAlvo(c, sem), p = PROTO[c.protocolo] || PROTO.z2;

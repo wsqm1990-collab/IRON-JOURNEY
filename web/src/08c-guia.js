@@ -7,7 +7,7 @@ Object.assign(STR, {
   yt_q: ['{x} proper form tutorial', '{x} execução correta', '{x} técnica correcta'],
   main_muscle: ['Main muscle: {x}', 'Músculo principal: {x}', 'Músculo principal: {x}'],
   guide_ai_title: ['Your personal trainer explains', 'Seu personal explica', 'Tu entrenador explica'],
-  guide_need_key: ['Add your AI key in Settings to get the full step-by-step lesson: grip and hand position, stance, range of motion, tempo, breathing and common mistakes.', 'Coloque sua chave de IA nas Configurações para ver a aula completa passo a passo: pegada e posição das mãos, posição do corpo, amplitude, ritmo, respiração e erros comuns.', 'Añade tu clave de IA en Ajustes para ver la lección completa paso a paso: agarre y posición de las manos, postura, recorrido, ritmo, respiración y errores comunes.'],
+  guide_need_key: ['With Swordbell Pro, your personal trainer writes the full step-by-step lesson: grip and hand position, stance, range of motion, tempo, breathing and common mistakes.', 'Com o Swordbell Pro, o seu personal escreve a aula completa passo a passo: pegada e posição das mãos, posição do corpo, amplitude, ritmo, respiração e erros comuns.', 'Con Swordbell Pro, tu entrenador escribe la lección completa paso a paso: agarre y posición de las manos, postura, recorrido, ritmo, respiración y errores comunes.'],
   guide_writing: ['Your personal trainer is writing the lesson…', 'Seu personal está escrevendo a aula…', 'Tu entrenador está escribiendo la lección…'],
   try_again: ['Try again', 'Tentar de novo', 'Reintentar'],
 });
@@ -26,7 +26,7 @@ function abrirGuia(id, nomeFallback) {
     <button class="btn ghost block" data-a="exPerguntar" data-id="${esc(id)}" data-nome="${esc(nomeFallback || '')}">${I.coach}${esc(t('exq_guide_btn'))}</button>
     ${formaHTML()}
     <h3 class="h3">${t('guide_ai_title')}</h3>
-    <div id="guiaIA">${AI.on ? `<p class="msg think">${t('guide_writing')}</p>` : `<p class="note">${esc(t('guide_need_key'))}</p>`}</div>
+    <div id="guiaIA">${AI.on ? `<p class="msg think">${t('guide_writing')}</p>` : `<div class="note stack"><span>${esc(t('guide_need_key'))}</span><button class="btn small" data-a="proAbrir" style="justify-self:start">${t('pro_see')}</button></div>`}</div>
   </div>`;
   const ctl = Guia.ctl;
   openSheet(t('guide_title', { x: ex.nome }), corpo, () => { ctl.abort(); cancelAnimationFrame(Fig.raf); pararRitmo(); });
@@ -115,13 +115,13 @@ Object.assign(STR, {
   form_title: ['Check my form with AI', 'Analisar minha execução com IA', 'Analizar mi técnica con IA'],
   form_how: ['Film one set from the side, phone propped at hip height, whole body and the equipment in the picture, 5 to 30 seconds. The app takes frames from the video and your personal trainer says what to fix.', 'Filme uma série de lado, com o celular apoiado na altura do quadril, corpo inteiro e o aparelho aparecendo, de 5 a 30 segundos. O app tira quadros do vídeo e seu personal diz o que corrigir.', 'Graba una serie de lado, con el móvil apoyado a la altura de la cadera, cuerpo entero y el aparato en la imagen, de 5 a 30 segundos. La app saca fotogramas del vídeo y tu entrenador te dice qué corregir.'],
   form_film: ['Film now', 'Filmar agora', 'Grabar ahora'], form_pick: ['Choose a video', 'Escolher vídeo', 'Elegir vídeo'],
-  form_privacy: ['Only still frames go to the AI with your key; the video isn\'t saved by the app.', 'Só alguns quadros vão para a IA com a sua chave; o vídeo não fica salvo no app.', 'Solo algunos fotogramas van a la IA con tu clave; la app no guarda el vídeo.'],
+  form_privacy: ['Only a few still frames go to the AI coach; the video isn\'t saved by the app.', 'Só alguns quadros vão para o treinador de IA; o vídeo não fica salvo no app.', 'Solo algunos fotogramas van al entrenador de IA; la app no guarda el vídeo.'],
   form_reading: ['Reading the video…', 'Lendo o vídeo…', 'Leyendo el vídeo…'], form_thinking: ['Your personal trainer is watching your set…', 'Seu personal está analisando a sua série…', 'Tu entrenador está analizando tu serie…'],
   form_bad_video: ['Couldn\'t read this video. Try "Film now", or a shorter video.', 'Não consegui ler esse vídeo. Tente "Filmar agora" ou um vídeo mais curto.', 'No pude leer este vídeo. Prueba "Grabar ahora" o un vídeo más corto.'],
-  form_need_key: ['Add your AI key in Settings to have your form checked.', 'Coloque sua chave de IA nas Configurações para analisar sua execução.', 'Añade tu clave de IA en Ajustes para analizar tu técnica.'],
+  form_need_key: ['With Swordbell Pro, your personal trainer checks your form from a video of your set.', 'Com o Swordbell Pro, o seu personal analisa a sua execução por vídeo.', 'Con Swordbell Pro, tu entrenador analiza tu técnica con un vídeo de tu serie.'],
 });
 function formaHTML() {
-  if (!AI.on) return `<div class="card pad stack"><h3 class="h3">${t('form_title')}</h3><p class="small muted">${t('form_need_key')}</p></div>`;
+  if (!AI.on) return `<div class="card pad stack"><h3 class="h3">${t('form_title')}</h3><p class="small muted">${t('form_need_key')}</p><button class="btn ghost small" data-a="proAbrir" style="justify-self:start">${t('pro_see')}</button></div>`;
   return `<div class="card pad stack"><h3 class="h3">${t('form_title')}</h3><p class="small">${t('form_how')}</p>
     <div class="row" style="gap:8px;flex-wrap:wrap"><label class="btn small">${t('form_film')}<input type="file" accept="video/*" capture="environment" data-in="formaVideo" hidden></label>
     <label class="btn ghost small">${t('form_pick')}<input type="file" accept="video/*,image/*" multiple data-in="formaVideo" hidden></label></div>

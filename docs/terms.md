@@ -2,7 +2,7 @@
 
 # Swordbell Terms of Use
 
-Last updated: November 23, 2026
+Last updated: December 10, 2026
 
 By using Swordbell you agree to these terms. They are short; please read them.
 
@@ -21,14 +21,16 @@ Swordbell builds and follows strength and cardio workouts, works out your loads,
 
 The coach uses AI. Its answers are generated automatically and may contain mistakes or not fit your situation. Use common sense: if something looks wrong, unsafe or causes pain, don't do it and ask a professional.
 
-## 4. Subscription
+## 4. Swordbell Pro (subscription)
 
-Some features may be part of a paid subscription (Pro). When it is available:
+The AI coach is part of **Swordbell Pro**, a paid subscription. Your plan, workouts, cardio, voice and the journey stay free.
 
-- The price and the period are shown before you buy.
+- The price, the period and any free trial are shown before you buy.
 - You are charged by Google Play or the App Store, through your store account.
-- The subscription **renews automatically** until you cancel. You can cancel at any time in your store account's subscriptions, and you keep Pro until the end of the period already paid.
+- The subscription **renews automatically** until you cancel. You can cancel at any time in your store account's subscriptions, at least 24 hours before the period ends, and you keep Pro until the end of the period already paid.
 - If there is a free trial, charging only starts when it ends, unless you cancel before.
+- Pro has a **monthly AI usage limit**, meant for normal training use. If it runs out, the AI coach comes back the next month; the rest of the app keeps working.
+- Instead of Pro, you can use your own Anthropic key (Settings › Advanced). Anthropic then charges the AI usage directly to your account.
 - Refunds follow the rules of the store where you bought, without affecting your consumer rights.
 
 ## 5. Fair use

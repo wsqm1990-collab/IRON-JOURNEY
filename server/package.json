@@ -1,0 +1,9 @@
+{
+  "name": "swordbell-api",
+  "private": true,
+  "type": "module",
+  "description": "The Swordbell server on Cloudflare Workers: the AI coach for Swordbell Pro and the family.",
+  "scripts": {
+    "test": "node test.mjs"
+  }
+}

@@ -14,13 +14,26 @@ window.__calls = [];
       if (m === 'notifStatus') return Promise.resolve({ granted: false });
       if (m === 'askNotif') return Promise.resolve({ granted: true });
       if (m === 'batteryStatus') return Promise.resolve({ ignoring: false, maker: 'Mock' });
-      if (m === 'info') return Promise.resolve({ shell: 1, versionCode: 7, installer: window.__mockInstaller || '' });
+      if (m === 'info') return Promise.resolve({ shell: window.__mockShell || 1, versionCode: 7, installer: window.__mockInstaller || '' });
       if (m === 'vozInfo') return Promise.resolve(window.__mockVoz || {});
       if (m === 'fetchText') return Promise.resolve({ text: JSON.stringify({ build: 8, zip: 'https://example.invalid/web.zip', sha256: '', minShell: 1 }) });
       if (m === 'fetchBundle') return Promise.resolve({ path: '/data/bundles/8' });
       return Promise.resolve({});
     }
     if (name === 'WebView' && m === 'setServerBasePath') { window.__switched = o.path; return Promise.resolve({}); }
+    if (name === 'Purchases') {
+      const rc = window.__rc || {};
+      if (m === 'configure') { rc.configured = o; return Promise.resolve({}); }
+      if (m === 'getOfferings') return Promise.resolve({ current: { identifier: 'default', availablePackages: rc.packages || [] }, all: {} });
+      const info = () => ({ entitlements: { active: rc.bought ? { pro: { identifier: 'pro', isActive: true } } : {}, all: {} }, managementURL: null });
+      if (m === 'purchasePackage') {
+        if (rc.cancel) return Promise.reject({ code: '1', message: 'Purchase was cancelled.', userCancelled: true });
+        rc.bought = o.aPackage && o.aPackage.identifier; return Promise.resolve({ productIdentifier: o.aPackage.product.identifier, customerInfo: info() });
+      }
+      if (m === 'restorePurchases') return Promise.resolve({ customerInfo: info() });
+      if (m === 'getCustomerInfo') return Promise.resolve({ customerInfo: info() });
+      return Promise.resolve({});
+    }
     return Promise.resolve({});
   }
   function plugin(name) {
@@ -34,5 +47,7 @@ window.__calls = [];
   }
   window.__emit = (name, evt, data) => (listeners[name + ':' + evt] || []).forEach(f => f(data));
   window.__native = () => state;
-  window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'android', registerPlugin: plugin, Plugins: {} };
+  window.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'android', registerPlugin: plugin, Plugins: {},
+    /* RevenueCat's plugin exists only in the store builds: tests that want it set window.__rc */
+    isPluginAvailable: n => n !== 'Purchases' || !!window.__rc };
 })();

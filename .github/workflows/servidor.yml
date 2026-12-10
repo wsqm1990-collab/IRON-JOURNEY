@@ -1,0 +1,125 @@
+name: Server
+
+# Puts the Swordbell server (server/) on Cloudflare Workers: the AI coach for Swordbell Pro and the family.
+# Repository secrets it uses:
+#   CLOUDFLARE_API_TOKEN     a Cloudflare token made from the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID    the Cloudflare account id
+#   SWORDBELL_ANTHROPIC_KEY  the Anthropic key the server uses (best in its own workspace, with a monthly spend limit)
+#   REVENUECAT_SECRET_KEY    optional until subscriptions exist: RevenueCat's secret key (v1), to check who is Pro
+#   FAMILIA                  optional: phone codes with Pro for free, separated by commas ("dono:CODE" for the owner)
+# The first time it also writes the server's address to config/app.json and starts a new app build with it.
+on:
+  push:
+    branches: [main]
+    paths: ['server/**', '.github/workflows/servidor.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: servidor
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test the server
+        run: node server/test.mjs
+
+      - name: Cloudflare keys
+        id: keys
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SWORDBELL_ANTHROPIC_KEY: ${{ secrets.SWORDBELL_ANTHROPIC_KEY }}
+        run: |
+          faltam=""
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || faltam="$faltam CLOUDFLARE_API_TOKEN"
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || faltam="$faltam CLOUDFLARE_ACCOUNT_ID"
+          [ -n "$SWORDBELL_ANTHROPIC_KEY" ] || faltam="$faltam SWORDBELL_ANTHROPIC_KEY"
+          if [ -n "$faltam" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::The server was tested but not put online: these repository secrets are missing:$faltam"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare the Cloudflare account
+        id: cf
+        if: steps.keys.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 server/cloudflare.py
+
+      - name: Put the server online
+        if: steps.keys.outputs.ready == 'true'
+        working-directory: server
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SWORDBELL_ANTHROPIC_KEY: ${{ secrets.SWORDBELL_ANTHROPIC_KEY }}
+          REVENUECAT_SECRET_KEY: ${{ secrets.REVENUECAT_SECRET_KEY }}
+          FAMILIA: ${{ secrets.FAMILIA }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          npx --yes wrangler@4 deploy --config wrangler.deploy.toml 2>&1 | tee ../deploy.log
+          # the secrets, all at once (only the ones that exist)
+          umask 077
+          python3 - > "$RUNNER_TEMP/secrets.json" <<'PY'
+          import json, os
+          s = {'ANTHROPIC_API_KEY': os.environ.get('SWORDBELL_ANTHROPIC_KEY', '').strip()}
+          for k in ('REVENUECAT_SECRET_KEY', 'FAMILIA'):
+              v = os.environ.get(k, '').strip()
+              if v:
+                  s[k] = v
+          print(json.dumps(s))
+          PY
+          npx --yes wrangler@4 secret bulk "$RUNNER_TEMP/secrets.json" --config wrangler.deploy.toml 2>&1 | tail -n 5
+          rm -f "$RUNNER_TEMP/secrets.json"
+
+      - name: Check that it answers
+        if: steps.keys.outputs.ready == 'true'
+        run: |
+          U="${{ steps.cf.outputs.url }}"
+          for i in 1 2 3 4 5 6; do
+            if R=$(curl -fsS --max-time 20 "$U/v1"); then echo "$U/v1 -> $R"; exit 0; fi
+            echo "not answering yet (a new workers.dev address can take a minute)"; sleep 20
+          done
+          echo "::warning::$U did not answer yet. It usually does after a few minutes; the app keeps trying."
+
+      - name: Give the app the server's address
+        if: steps.keys.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.cf.outputs.url }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          p = 'config/app.json'
+          c = json.load(open(p, encoding='utf-8'))
+          if c.get('api') != os.environ['URL']:
+              c['api'] = os.environ['URL']
+              open(p, 'w', encoding='utf-8').write(json.dumps(c, indent=2) + '\n')
+          PY
+          if git diff --quiet -- config/app.json; then
+            echo "The app already uses $URL"
+          else
+            git -c user.name="Swordbell server" -c user.email="build@users.noreply.github.com" commit -qm "The app talks to the Swordbell server at $URL" -- config/app.json
+            git push -q origin HEAD:main
+            # a push made here doesn't start other workflows by itself, so start the app build
+            gh workflow run android.yml --ref main
+            echo "Saved the address in config/app.json and started a new app build."
+          fi

@@ -14,3 +14,5 @@ test/contact.png
 native/ios/
 ios-out/
 ios-dd/
+server/wrangler.deploy.toml
+server/.wrangler/

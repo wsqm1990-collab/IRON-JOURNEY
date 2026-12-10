@@ -124,7 +124,7 @@ function viewCoach() {
   const msgs = S.chat[pid] || [];
   return `<section class="screen">
     <div class="row between"><div><p class="eyebrow">${t('coach_eyebrow')}</p><h1 class="h-display h2">${t('coach_h')}</h1></div>${msgs.length && !S.chatBusy ? `<button class="btn quiet small" data-a="limparChat">${t('clear_chat')}</button>` : ''}</div>
-    ${AI.on ? '' : `<div class="note warn stack"><span>${t('coach_need_key')}</span><button class="btn small" data-a="ajustes" style="justify-self:start">${t('open_settings')}</button></div>`}
+    ${AI.on ? '' : `<div class="note warn stack"><span>${t('coach_need_key')}</span><button class="btn small" data-a="proAbrir" style="justify-self:start">${t('pro_see')}</button></div>`}
     <div class="chat" id="chat">
       <div class="msg a"><p>${esc(t('coach_hi', { n: p.nome }))}</p></div>
       ${msgs.map(m => `<div class="msg ${m.r === 'u' ? 'u' : 'a'}">${m.r === 'u' ? esc(m.t) : md(m.t)}</div>`).join('')}

@@ -7,7 +7,7 @@ const versaoTexto = () => (Number(window.IJ_BUILD) ? '1.0.' + window.IJ_BUILD : 
 Object.assign(STR, {
   settings: ['Settings', 'Configurações', 'Ajustes'], appearance: ['Appearance', 'Aparência', 'Apariencia'], open_settings: ['Open Settings', 'Abrir Configurações', 'Abrir Ajustes'],
   ai_coach: ['AI coach', 'Treinador com IA', 'Entrenador con IA'],
-  key_why: ['The app works without it, with a built-in plan. With your own Anthropic key, the coach builds a fully personalized plan, adjusts it when you ask, explains technique and answers anything. You pay Anthropic only for what you use, usually a few cents per question.', 'O app funciona sem ela, com um plano embutido. Com a sua própria chave da Anthropic, o treinador monta um plano totalmente personalizado, ajusta quando você pede, explica a execução e responde qualquer dúvida. Você paga à Anthropic só pelo que usar, normalmente alguns centavos por pergunta.', 'La app funciona sin ella, con un plan integrado. Con tu propia clave de Anthropic, el entrenador crea un plan totalmente personalizado, lo ajusta cuando lo pides, explica la técnica y responde cualquier duda. Pagas a Anthropic solo por lo que uses, normalmente unos céntimos por pregunta.'],
+  key_why: ['Instead of Pro, the coach can use your own Anthropic account: it builds a fully personalized plan, adjusts it when you ask, explains technique and answers anything. You pay Anthropic only for what you use, usually a few cents per question.', 'Em vez do Pro, o treinador pode usar a sua própria conta da Anthropic: ele monta um plano totalmente personalizado, ajusta quando você pede, explica a execução e responde qualquer dúvida. Você paga à Anthropic só pelo que usar, normalmente alguns centavos por pergunta.', 'En lugar de Pro, el entrenador puede usar tu propia cuenta de Anthropic: crea un plan totalmente personalizado, lo ajusta cuando lo pides, explica la técnica y responde cualquier duda. Pagas a Anthropic solo por lo que uses, normalmente unos céntimos por pregunta.'],
   key_s1: ['Open platform.claude.com and sign in (or create an account).', 'Abra platform.claude.com e entre (ou crie uma conta).', 'Abre platform.claude.com e inicia sesión (o crea una cuenta).'],
   key_s2: ['In platform.claude.com/settings/billing, tap Buy credits and add a little credit.', 'Em platform.claude.com/settings/billing, toque em Buy credits e coloque um pouco de crédito.', 'En platform.claude.com/settings/billing, toca Buy credits y añade un poco de crédito.'],
   key_s3: ['In platform.claude.com/settings/keys, tap Create key, choose the Default workspace, copy the key and paste it below.', 'Em platform.claude.com/settings/keys, toque em Create key, escolha o workspace Default, copie a chave e cole aqui embaixo.', 'En platform.claude.com/settings/keys, toca Create key, elige el workspace Default, copia la clave y pégala abajo.'],
@@ -44,8 +44,8 @@ Object.assign(STR, {
   up_to_date: ['You have the latest version ({v}).', 'Você já está na versão mais nova ({v}).', 'Ya tienes la versión más reciente ({v}).'], update_failed: ['Couldn\'t check for updates. Check your internet.', 'Não deu para procurar atualização. Confira a internet.', 'No se pudo buscar actualizaciones. Revisa tu internet.'], updated_to: ['Updated to version {v}.', 'Atualizado para a versão {v}.', 'Actualizado a la versión {v}.'],
   need_apk: ['A new version needs a quick reinstall.', 'Uma versão nova precisa de uma reinstalação rápida.', 'Una versión nueva necesita una reinstalación rápida.'], get_apk: ['Download', 'Baixar', 'Descargar'],
   need_store: ['A new version of the app is waiting on Google Play.', 'Uma versão nova do app está esperando na Play Store.', 'Una versión nueva de la app te espera en Google Play.'], open_store: ['Open Play Store', 'Abrir Play Store', 'Abrir Play Store'],
-  coach_need_key: ['The chat coach uses AI. Add your Anthropic key in Settings to talk to it. Your plan, workouts and journey work without it.', 'O treinador do chat usa IA. Coloque sua chave da Anthropic nas Configurações para conversar com ele. O plano, os treinos e a jornada funcionam sem ela.', 'El entrenador del chat usa IA. Añade tu clave de Anthropic en Ajustes para hablar con él. Tu plan, tus entrenamientos y la jornada funcionan sin ella.'],
-  plan_local_note: ['Built-in coach: a solid evidence-based plan right away. Add your AI key in Settings for a plan tailored by AI.', 'Treinador embutido: um plano sólido, baseado em evidências, na hora. Coloque sua chave de IA nas Configurações para um plano feito sob medida pela IA.', 'Entrenador integrado: un plan sólido y basado en evidencia al instante. Añade tu clave de IA en Ajustes para un plan a medida hecho por IA.'],
+  coach_need_key: ['The chat coach is part of Swordbell Pro. Your plan, workouts and journey work without it.', 'O treinador do chat faz parte do Swordbell Pro. O plano, os treinos e a jornada funcionam sem ele.', 'El entrenador del chat es parte de Swordbell Pro. Tu plan, tus entrenamientos y la jornada funcionan sin él.'],
+  plan_local_note: ['Built-in coach: a solid evidence-based plan right away. With Swordbell Pro, the AI coach tailors it to you.', 'Treinador embutido: um plano sólido, baseado em evidências, na hora. Com o Swordbell Pro, o treinador de IA faz o plano sob medida para você.', 'Entrenador integrado: un plan sólido y basado en evidencia al instante. Con Swordbell Pro, el entrenador de IA lo hace a tu medida.'],
 });
 
 function abrirAjustes() { S.ajustes = true; openSheet(t('settings'), ajustesHTML(), () => { S.ajustes = false; }); statusSegundoPlano(); }
@@ -72,16 +72,10 @@ async function statusVoz() {
       <button class="btn quiet small block" data-a="vozConfig">${t('vz_settings')}</button></div>`;
 }
 function ajustesHTML() {
-  const k = CHAVE.get();
-  const ia = k
-    ? `<p class="small"><b style="color:var(--ok)">✓ ${t('key_on')}</b> · <span class="muted num">${esc(k.slice(0, 10))}…${esc(k.slice(-4))}</span></p><button class="btn ghost block" data-a="chaveRemover">${t('key_remove')}</button>`
-    : `<p class="small muted">${t('key_why')}</p><ol class="small stack" style="margin:0;padding-left:20px"><li>${t('key_s1')}</li><li>${t('key_s2')}</li><li>${t('key_s3')}</li></ol>
-       <label class="f" for="key-in">${t('key_label')}<input class="inp" id="key-in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-..."></label>
-       <button class="btn block" data-a="chaveSalvar">${t('key_save')}</button><p class="xs muted">${t('key_stays')}</p><div id="keyMsg"></div>`;
   return `<div class="stack">
     <div class="stack"><p class="eyebrow">${t('language')}</p><div class="seg">${LANGS.map(([c, n]) => `<button data-a="setIdioma" data-v="${c}" aria-pressed="${LANG() === c}">${n}</button>`).join('')}</div></div>
     <div class="stack"><p class="eyebrow">${t('appearance')}</p><div class="seg">${TEMAS.map(([v, n]) => `<button data-a="setTema" data-v="${v}" aria-pressed="${temaAtual() === v}">${esc(L3(n))}</button>`).join('')}</div></div>
-    <div class="card pad stack"><h3 class="h3">${t('ai_coach')}</h3>${ia}</div>
+    ${proCardHTML()}
     <div class="card pad stack"><h3 class="h3">${t('tour_title')}</h3><p class="small muted">${t('tour_set_text')}</p><button class="btn ghost block" data-a="tourRever">${t('tour_replay')}</button></div>
     <div class="card pad stack"><h3 class="h3">${t('alerts')}</h3>
       <div class="row between"><span class="small">${t('alerts_mode')}</span><button class="chip" data-a="somToggleAj" aria-pressed="true">${nomeAlerta()}</button></div>
@@ -100,7 +94,8 @@ function ajustesHTML() {
       <button class="btn danger block" data-a="apagarTudo">${t('delete_data')}</button>
     </div>
     <details class="box"><summary>${t('art_credits')}</summary><div class="in stack"><p class="small">${esc(t('art_credits_text', { l: LPC_LICENCAS.join(', ') }))}</p><p class="xs muted">${esc(LPC_AUTORES.join(' · '))}</p><p class="xs muted">lpc.opengameart.org · github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator</p></div></details>
-    <div class="row between" style="gap:12px"><p class="xs muted num" style="margin:0">${t('version_x', { v: versaoTexto() })}</p>${Nat.on ? `<button class="btn quiet small" data-a="checarAgora">${t('check_updates')}</button>` : ''}</div>
+    ${donoHTML()}
+    <div class="row between" style="gap:12px"><p class="xs muted num" style="margin:0" data-a="versaoToque">${t('version_x', { v: versaoTexto() })}${canalBeta() ? ' · beta' : ''}</p>${Nat.on ? `<button class="btn quiet small" data-a="checarAgora">${t('check_updates')}</button>` : ''}</div>
   </div>`;
 }
 async function statusSegundoPlano() {
@@ -124,7 +119,7 @@ async function salvarChave() {
 }
 
 /* ---------- backup: one JSON file the person keeps wherever they like ---------- */
-const PREFS_BACKUP = ['td_lang', 'td_alerta', 'td_me', 'ij_theme', 'ij_duck', 'ij_svc', 'ij_voz_vel'];
+const PREFS_BACKUP = ['td_lang', 'td_alerta', 'td_me', 'ij_theme', 'ij_duck', 'ij_svc', 'ij_voz_vel', 'ij_device', 'ij_beta', 'ij_dono_local'];
 function dadosBackup() {
   const dados = {};
   for (const k of LS.keys()) if (k.startsWith('td:') || PREFS_BACKUP.includes(k)) { try { dados[k] = localStorage.getItem(k); } catch { /* skip */ } }
@@ -182,7 +177,8 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
    Every build publishes the app's page as a small zip with the release. The installed app checks
    for a newer one, downloads it in the background and switches to it the next time it's idle.
    A new version only stays if it starts fine; otherwise the app goes back to the previous one. */
-const UPD = { busy: false, url: `https://github.com/${REPO}/releases/latest/download/version.json` };
+/* everyone reads the released version; the owner's phone, with "Get new versions first" on, reads every new build */
+const UPD = { busy: false, get url() { return `https://github.com/${REPO}/releases/${canalBeta() ? 'download/beta' : 'latest/download'}/version.json`; } };
 const buildAtual = () => Number(window.IJ_BUILD) || 0;
 function ocioso() {
   return !S.live && !(typeof P !== 'undefined' && P.on) && $('#sheet').hidden && !S.wizard && !S.chatBusy && !S.gen && document.visibilityState === 'visible';

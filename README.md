@@ -7,9 +7,9 @@ guided intervals that tell you what to set on the machine in every part (speed a
 cadence, rower pace) and adapt to you, plus the coach's three cardio picks for the day (from what you
 trained today and your cardio week), which you can do while watching a series (voice, beeps and
 vibration keep coming with Netflix or YouTube in full screen), a physical assessment with periodic
-re-tests timed for your level and goal (before × now against what was expected), an optional AI
-coach with your own Anthropic key, and a hero's-journey layer with XP, levels, relics, bosses and an
-Arsenal of weapons, shields, armour and powers that only training earns.
+re-tests timed for your level and goal (before × now against what was expected), an AI coach in
+**Swordbell Pro** (a subscription; or with your own Anthropic key), and a hero's-journey layer with XP,
+levels, relics, bosses and an Arsenal of weapons, shields, armour and powers that only training earns.
 
 ## Install on the phone (once)
 
@@ -36,6 +36,27 @@ new versions arrive when you open it.
 
 Workouts are stored only on the phone (Settings → Backup saves a copy). The AI key, if one is
 added, also stays on the phone.
+
+## Swordbell Pro
+
+- `server/` — the Swordbell server on Cloudflare Workers. Pro subscribers (checked with RevenueCat) and the
+  family use the AI coach through it with the owner's Anthropic key, metered per phone with a monthly limit
+  in dollars (`server/wrangler.toml`). It keeps no questions or answers. Tests: `node server/test.mjs`.
+- `.github/workflows/servidor.yml` — deploys the server from the repository secrets `CLOUDFLARE_API_TOKEN`,
+  `CLOUDFLARE_ACCOUNT_ID`, `SWORDBELL_ANTHROPIC_KEY` (and later `REVENUECAT_SECRET_KEY`), then writes its
+  address to `config/app.json` and starts an app build.
+- `config/app.json` — public settings built into the app: the server's address and RevenueCat's public SDK keys.
+- The family's phones get Pro for free: their codes (Settings → Swordbell Pro → This phone's code) go hashed in
+  `server/familia.js`, or as they are in the `FAMILIA` secret (`dono:CODE` marks the owner).
+- Purchases use RevenueCat (`@revenuecat/purchases-capacitor`), only in the Play Store and App Store builds.
+- Tests in Chrome: `node tools/build.mjs && python3 test/run-pro.py . out` (and `test/run-local.py`).
+
+## Updates: the owner's phone first
+
+Every build on `main` becomes a pre-release and goes only to phones with **Settings → Owner options → Get new
+versions first** on (the owner options appear for the owner, or after tapping the version line seven times).
+Everyone else gets a build when it is released with **Actions → Release to everyone** (`liberar.yml`).
+Branches named `teste/...` are built and tested on the emulators but never released.
 
 The name, icon and brand pictures (Gmail photo, mark, wordmark) are in `store/brand/`; the Google Play
 page texts and images are in `store/google-play/`.

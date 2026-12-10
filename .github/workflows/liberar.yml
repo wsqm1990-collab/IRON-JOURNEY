@@ -1,0 +1,41 @@
+name: Release to everyone
+
+# New builds reach only the owner's phone first (phones with "Get new versions first" on).
+# Run this when the owner has tried a build and it's good: every phone then updates to it by itself.
+# From the phone: GitHub app or github.com > this repository > Actions > Release to everyone > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build number to release (leave empty for the newest)
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: liberar
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Release the build to everyone
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+          B: ${{ inputs.build }}
+        run: |
+          set -euo pipefail
+          if [ -n "$B" ]; then
+            TAG="v1.0.$B"
+          else
+            TAG=$(gh release list --repo "$R" --limit 50 --json tagName,createdAt \
+              --jq '[.[] | select(.tagName | startswith("v1.0."))] | sort_by(.createdAt) | last | .tagName')
+          fi
+          [ -n "$TAG" ] && [ "$TAG" != "null" ] || { echo "::error::No build found to release."; exit 1; }
+          gh release view "$TAG" --repo "$R" > /dev/null
+          gh release edit "$TAG" --repo "$R" --prerelease=false --latest --title "Swordbell ${TAG#v}"
+          echo "::notice::$TAG is now everyone's version. Phones update to it by themselves."

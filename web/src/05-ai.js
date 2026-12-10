@@ -11,6 +11,11 @@ function aiErrorText(e) {
     case 'prompt_too_large': return t('ai_big');
     case 'empty_completion': return t('ai_empty');
     case 'no_key': return t('ai_need_key');
+    case 'not_pro': return t('ai_not_pro');
+    case 'pro_limit': return t('ai_pro_limit', { d: dataRenova(e.renova || (PRO.st && PRO.st.renova)) });
+    case 'srv_no_credit': return t('ai_srv_credit');
+    case 'srv_server_limit': return t('ai_srv_limit');
+    case 'srv_server_key': return t('ai_srv_key');
     case 'no_workspace': return t('ai_workspace');
     case 'bad_key': return t('ai_bad_key');
     case 'no_credit': return t('ai_credit');

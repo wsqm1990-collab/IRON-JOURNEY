@@ -58,6 +58,10 @@ m = m.replace('<application', `${perms}\n${queries}\n\n    <application`);
 must(m.includes('</application>'), 'find </application>');
 m = m.replace('</application>', `    <service\n            android:name=".IronTimerService"\n            android:exported="false"\n            android:foregroundServiceType="mediaPlayback" />\n    </application>`);
 if (!m.includes('windowSoftInputMode')) m = m.replace(/(<activity\b[^>]*android:name="\.?MainActivity")/, '$1\n            android:windowSoftInputMode="adjustResize"');
+/* RevenueCat (Swordbell Pro): with "singleTask", leaving the app mid-purchase (to approve a payment in the bank's
+   app, for example) and coming back from the launcher cancels the purchase. "singleTop" keeps it. */
+m = m.replace(/(<activity\b[^>]*android:name="\.?MainActivity"[^>]*?)android:launchMode="singleTask"/, '$1android:launchMode="singleTop"');
+must(!/android:launchMode="singleTask"/.test(m), 'set MainActivity to singleTop for purchases');
 /* the app is made for the phone held upright: keep it in portrait */
 if (!m.includes('screenOrientation')) m = m.replace(/(<activity\b[^>]*android:name="\.?MainActivity")/, '$1\n            android:screenOrientation="portrait"');
 must(m.includes('android:screenOrientation="portrait"'), 'lock MainActivity in portrait');

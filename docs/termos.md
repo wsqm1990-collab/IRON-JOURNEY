@@ -2,7 +2,7 @@
 
 # Termos de Uso do Swordbell
 
-Última atualização: 23 de novembro de 2026
+Última atualização: 10 de dezembro de 2026
 
 Ao usar o Swordbell você concorda com estes termos. Leia com calma; eles são curtos.
 
@@ -21,14 +21,16 @@ O Swordbell monta e acompanha treinos de musculação e cardio, calcula cargas, 
 
 O treinador usa IA. As respostas são geradas automaticamente e podem ter erros ou não servir para o seu caso. Use o bom senso: se algo parecer errado, inseguro ou causar dor, não faça e procure um profissional.
 
-## 4. Assinatura
+## 4. Swordbell Pro (assinatura)
 
-Algumas funções podem fazer parte de uma assinatura paga (o Pro). Quando houver:
+O treinador de IA faz parte do **Swordbell Pro**, uma assinatura paga. Plano, treinos, cardio, voz e a jornada continuam grátis.
 
-- O preço e o período aparecem antes da compra.
+- O preço, o período e o período grátis (se houver) aparecem antes da compra.
 - A cobrança é feita pela Google Play ou pela App Store, na sua conta da loja.
-- A assinatura **renova sozinha** até você cancelar. Você cancela quando quiser, nas assinaturas da sua conta da loja, e continua com o Pro até o fim do período já pago.
+- A assinatura **renova sozinha** até você cancelar. Você cancela quando quiser, nas assinaturas da sua conta da loja, até 24 horas antes do fim do período, e continua com o Pro até o fim do período já pago.
 - Se houver período grátis, a cobrança só começa quando ele termina, a não ser que você cancele antes.
+- O Pro tem um **limite mensal de uso da IA**, pensado para um uso normal de treino. Se ele acabar, o treinador de IA volta no mês seguinte; o resto do app continua funcionando.
+- Em vez do Pro, você pode usar a sua própria chave da Anthropic (em Configurações › Avançado). Nesse caso, quem cobra o uso da IA é a Anthropic, direto na sua conta.
 - Reembolsos seguem as regras da loja onde você comprou, sem prejuízo dos seus direitos como consumidor.
 
 ## 5. Uso correto
