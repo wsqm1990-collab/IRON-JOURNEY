@@ -1,0 +1,5 @@
+5972:/Users/runner/work/IRON-JOURNEY/IRON-JOURNEY/native/ios/App/App/IronAudio.swift:14:17: warning: stored property 'synth' of 'Sendable'-conforming class 'IronAudio' has non-Sendable type 'AVSpeechSynthesizer'
+5983:/Users/runner/work/IRON-JOURNEY/IRON-JOURNEY/native/ios/App/App/IronAudio.swift:14:17: warning: stored property 'synth' of 'Sendable'-conforming class 'IronAudio' has non-Sendable type 'AVSpeechSynthesizer'
+6023:/Users/runner/work/IRON-JOURNEY/IRON-JOURNEY/native/ios/App/App/IronAudio.swift:14:17: warning: stored property 'synth' of 'Sendable'-conforming class 'IronAudio' has non-Sendable type 'AVSpeechSynthesizer'
+6089:/Users/runner/work/IRON-JOURNEY/IRON-JOURNEY/native/ios/App/App/IronAudio.swift:14:17: warning: stored property 'synth' of 'Sendable'-conforming class 'IronAudio' has non-Sendable type 'AVSpeechSynthesizer'
+6235:** BUILD SUCCEEDED **
