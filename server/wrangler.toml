@@ -1,0 +1,17 @@
+# The Swordbell server on Cloudflare Workers (see worker.js).
+# .github/workflows/servidor.yml deploys it: it adds the KV namespace (USO) below and sets the secrets
+# ANTHROPIC_API_KEY, REVENUECAT_SECRET_KEY and FAMILIA from the repository's secrets.
+name = "swordbell-api"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+
+[vars]
+# Monthly AI limit per phone, in US dollars of Claude usage.
+LIMITE_ASSINANTE_USD = "1.50"
+LIMITE_FAMILIA_USD = "20"
+LIMITE_DONO_USD = "50"
+# Questions per minute per phone.
+POR_MINUTO = "15"
+# The RevenueCat entitlement that means Swordbell Pro.
+ENTITLEMENT = "pro"

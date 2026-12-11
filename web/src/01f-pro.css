@@ -1,0 +1,17 @@
+<style>
+/* Swordbell Pro: the page with the plans, the month's use and this phone's code */
+.note.ok{background:var(--ok-soft);border-color:transparent;color:var(--ink)}
+.pro-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pro-lista li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:var(--t-sm)}
+.pro-lista li i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.pro-lista li i svg{width:14px;height:14px}
+.pro-plano{display:grid;gap:2px;text-align:left;width:100%;min-height:64px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.pro-plano.destaque{border-color:var(--accent);background:var(--accent-soft)}
+.pro-plano:disabled{opacity:.6}
+.pro-plano-nome{font-weight:700;font-size:var(--t-md)}
+.pro-plano-gratis{font-weight:800;color:var(--accent);font-size:var(--t-md)}
+.pro-plano-preco{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.pro-uso{height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.pro-uso i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.pro-codigo{flex:1;min-width:0;font-size:var(--t-xs);word-break:break-all;font-variant-numeric:tabular-nums;color:var(--muted);user-select:all;-webkit-user-select:all}
+</style>

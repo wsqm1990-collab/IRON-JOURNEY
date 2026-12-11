@@ -18,18 +18,19 @@ Tudo o que o Google Play pede para a página do app, pronto para copiar e colar.
 - **Política de privacidade:** https://github.com/wsqm1990-collab/IRON-JOURNEY/blob/main/docs/privacidade.md
 - **Público-alvo:** 18 anos ou mais
 - **Anúncios:** não tem
+- **Preço:** grátis, com compras no app (Swordbell Pro)
 
 ## Português (pt-BR)
 
 **Nome do app (até 30):** Swordbell: Treino RPG
 
-**Descrição curta (até 80):** Treino de academia com personal de IA. Cada treino vira uma fase de RPG.
+**Descrição curta (até 80):** Treino de academia que vira RPG, com personal de IA no Swordbell Pro.
 
 **Descrição completa:**
 
 Transforme a academia numa aventura. O Swordbell monta o seu treino de musculação e cardio com um personal de inteligência artificial e transforma cada treino numa fase de RPG em pixel art.
 
-PERSONAL DE IA QUE CONHECE VOCÊ
+PERSONAL DE IA QUE CONHECE VOCÊ (SWORDBELL PRO)
 • Plano feito para o seu objetivo, o seu nível, os seus dias e os aparelhos da sua academia
 • Dúvida no meio da série? Pergunte: como fazer, como ajustar o aparelho, dor, peso pesado ou leve
 • Análise da sua execução por vídeo
@@ -66,6 +67,11 @@ SUA SEMANA, DIA A DIA
 FÁCIL DESDE O PRIMEIRO DIA
 • O Mestre Atlas, o seu guia, mostra cada tela na primeira vez que você usa
 
+SWORDBELL PRO
+• O personal de IA faz parte do Swordbell Pro, uma assinatura mensal ou anual, com teste grátis
+• Todo o resto é grátis para sempre: plano, treinos, cardio com voz, avaliação física e a jornada de RPG
+• Cancele quando quiser, direto na Play Store
+
 PRIVACIDADE
 • Seus dados ficam no seu celular. Sem anúncios.
 
@@ -75,13 +81,13 @@ O Swordbell não substitui um médico. Se você tem algum problema de saúde, co
 
 **App name (up to 30):** Swordbell: RPG Workout
 
-**Short description (up to 80):** Gym workouts with an AI coach. Every workout becomes a level in your RPG.
+**Short description (up to 80):** Gym workouts that become an RPG, with an AI coach in Swordbell Pro.
 
 **Full description:**
 
 Turn the gym into an adventure. Swordbell builds your strength and cardio training with an artificial intelligence coach and turns every workout into a level of a pixel-art RPG.
 
-AN AI COACH THAT KNOWS YOU
+AN AI COACH THAT KNOWS YOU (SWORDBELL PRO)
 • A plan built for your goal, your level, your days and the equipment at your gym
 • Stuck mid-set? Ask: how to do it, how to set up the machine, pain, weight too heavy or too light
 • Form check from a video of your set
@@ -118,6 +124,11 @@ YOUR WEEK, DAY BY DAY
 EASY FROM DAY ONE
 • Master Atlas, your guide, shows you each screen the first time you use it
 
+SWORDBELL PRO
+• The AI coach is part of Swordbell Pro, a monthly or yearly subscription with a free trial
+• Everything else is free forever: plan, workouts, voice-guided cardio, physical assessment and the RPG journey
+• Cancel any time, right in the Play Store
+
 PRIVACY
 • Your data stays on your phone. No ads.
 
@@ -127,13 +138,13 @@ Swordbell does not replace a doctor. If you have a health condition, talk to a d
 
 **Nombre de la app (hasta 30):** Swordbell: Rutina RPG
 
-**Descripción breve (hasta 80):** Gimnasio con entrenador de IA. Cada entreno es un nivel de tu RPG.
+**Descripción breve (hasta 80):** Gimnasio que se vuelve RPG, con entrenador de IA en Swordbell Pro.
 
 **Descripción completa:**
 
 Convierte el gimnasio en una aventura. Swordbell crea tu entrenamiento de fuerza y cardio con un entrenador de inteligencia artificial y convierte cada entreno en un nivel de un RPG en pixel art.
 
-UN ENTRENADOR DE IA QUE TE CONOCE
+UN ENTRENADOR DE IA QUE TE CONOCE (SWORDBELL PRO)
 • Un plan hecho para tu objetivo, tu nivel, tus días y los aparatos de tu gimnasio
 • ¿Dudas en plena serie? Pregunta: cómo hacerlo, cómo ajustar el aparato, dolor, peso muy pesado o muy ligero
 • Análisis de tu técnica con un video de tu serie
@@ -170,6 +181,11 @@ TU SEMANA, DÍA A DÍA
 FÁCIL DESDE EL PRIMER DÍA
 • El Maestro Atlas, tu guía, te muestra cada pantalla la primera vez que la usas
 
+SWORDBELL PRO
+• El entrenador de IA es parte de Swordbell Pro, una suscripción mensual o anual con prueba gratis
+• Todo lo demás es gratis para siempre: plan, entrenamientos, cardio guiado por voz, evaluación física y la jornada RPG
+• Cancela cuando quieras, directamente en Play Store
+
 PRIVACIDAD
 • Tus datos quedan en tu móvil. Sin anuncios.
 
@@ -178,9 +194,9 @@ Swordbell no reemplaza a un médico. Si tienes algún problema de salud, habla c
 ## Formulários do Play Console (respostas sugeridas)
 
 **Segurança dos dados**
-- O app coleta dados? Sim, só quando a pessoa usa a IA: nome ou apelido, informações de saúde e de condicionamento físico, fotos e vídeos (análise de execução) e mensagens com o treinador.
-- Para quê? Funcionalidade do app e personalização.
-- Compartilha com terceiros? Não. A Anthropic processa a IA como prestadora de serviço do app.
+- O app coleta dados? Sim: quando a pessoa usa a IA, nome ou apelido, informações de saúde e de condicionamento físico, fotos e vídeos (análise de execução) e mensagens com o treinador; e sempre o código aleatório do aparelho ("Identificadores do dispositivo ou outros") e, para quem assina, o histórico de compras ("Compras").
+- Para quê? Funcionalidade do app e personalização (o código do aparelho e as compras: confirmar o Swordbell Pro e o limite mensal da IA).
+- Compartilha com terceiros? Não. A Anthropic (IA), a Cloudflare (servidor) e a RevenueCat (assinaturas) são prestadoras de serviço do app.
 - Criptografado no envio? Sim.
 - A pessoa pode pedir para apagar? Sim, pelo botão "Apagar meus dados" em Configurações.
 - A coleta é opcional? Sim: as funções de IA são opcionais.
@@ -188,7 +204,7 @@ Swordbell no reemplaza a un médico. Si tienes algún problema de salud, habla c
 **Classificação de conteúdo**
 - Tipo: outro (saúde e fitness).
 - Violência: violência de fantasia leve, em desenho (o herói em pixel art luta com monstros).
-- Interação entre usuários: não. Localização: não. Compras digitais: sim, quando a assinatura existir.
+- Interação entre usuários: não. Localização: não. Compras digitais: sim (Swordbell Pro).
 
 **Apps de saúde:** o app acompanha treino e condicionamento físico. Não é aparelho médico e não faz diagnóstico.
 

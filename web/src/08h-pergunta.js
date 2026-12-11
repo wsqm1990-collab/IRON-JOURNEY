@@ -15,7 +15,7 @@ Object.assign(STR, {
   exq_swap_to: ['Swap for {x}', 'Trocar por {x}', 'Cambiar por {x}'],
   exq_listen: ['Listen', 'Ouvir resposta', 'Escuchar'],
   exq_kg_done: ['Next sets: {kg} kg', 'Próximas séries: {kg} kg', 'Próximas series: {kg} kg'],
-  exq_need_key: ['Add your AI key in Settings to ask the coach.', 'Coloque sua chave de IA nas Configurações para perguntar ao treinador.', 'Añade tu clave de IA en Ajustes para preguntar al entrenador.'],
+  exq_need_key: ['With Swordbell Pro, you can ask the coach in the middle of your set.', 'Com o Swordbell Pro, você pergunta ao treinador no meio da série.', 'Con Swordbell Pro, preguntas al entrenador en plena serie.'],
 });
 const CHIPS_EXQ = [
   ['How do I do it right?', 'Como faço certo?', '¿Cómo lo hago bien?'],
@@ -86,7 +86,7 @@ function exqHTML() {
   return `<div class="stack exq">
     ${q.msgs.length ? '' : `<p class="small muted">${t(x ? 'exq_intro_live' : 'exq_intro')}</p>`}
     ${x ? `<p class="xs muted num exq-agora">${esc(agoraExq(x, ex))}<b id="exqDesc"></b></p>` : ''}
-    ${AI.on ? '' : `<div class="note warn stack"><span>${t('exq_need_key')}</span><button class="btn small" data-a="ajustes" style="justify-self:start">${t('open_settings')}</button></div>`}
+    ${AI.on ? '' : `<div class="note warn stack"><span>${t('exq_need_key')}</span><button class="btn small" data-a="proAbrir" style="justify-self:start">${t('pro_see')}</button></div>`}
     ${fio || q.busy ? `<div class="chat" id="exqChat">${fio}${q.busy ? `<div class="msg a${q.parcial ? '' : ' think'}" id="exqLive">${q.parcial ? md(semTagsExq(q.parcial)) : t('thinking')}</div>` : ''}</div>` : ''}
     ${q.erro ? `<div class="note err">${esc(q.erro)}</div>` : ''}
     ${!q.busy && ult && ult.r === 'a' ? acoesExq(ult.t, x, ex) : ''}

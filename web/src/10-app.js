@@ -117,7 +117,7 @@ const ACT = {
   setIdioma: el => { const aj = S.ajustes; trocarIdioma(el.dataset.v); if (aj) abrirAjustes(); },
   setTema: el => { LS.set('ij_theme', el.dataset.v); aplicarTema(); if (S.ajustes) sheetBody(ajustesHTML()); statusSegundoPlano(); },
   chaveSalvar: () => salvarChave(),
-  chaveRemover: () => { CHAVE.del(); AI.fn = null; toast(t('key_removed')); sheetBody(ajustesHTML()); statusSegundoPlano(); render(); },
+  chaveRemover: () => { CHAVE.del(); AI.fn = PRO.ativo ? iaComChave : null; toast(t('key_removed')); sheetBody(ajustesHTML()); statusSegundoPlano(); render(); },
   somToggleAj: () => { proximoAlerta(); syncNativo(); sheetBody(ajustesHTML()); statusSegundoPlano(); },
   duckToggle: () => { LS.set('ij_duck', !duckOn()); syncNativo(); sheetBody(ajustesHTML()); statusSegundoPlano(); },
   pedirNotif: async () => { const r = await Nat.safe('askNotif'); if (!r || !r.granted) Nat.safe('openNotifSettings'); setTimeout(statusSegundoPlano, 600); },
@@ -382,6 +382,7 @@ const INP = {
   heroiNome: el => { if (S.heroiDraft) S.heroiDraft.nome = el.value; },
   heroiPremio: el => { if (S.heroiDraft) S.heroiDraft.premio = el.value; },
 };
+Object.assign(ACT, ACT_PRO);
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
   if (el && ACT[el.dataset.a] && !el.disabled) { e.preventDefault(); ACT[el.dataset.a](el, e); return; }
@@ -408,9 +409,10 @@ async function boot() {
   if (!TABS_OK.includes(S.tab)) S.tab = S.tab === 'evolucao' ? 'jornada' : 'hoje';
   render();
   const [db, sample, user] = await Promise.all([use('db'), use('sample'), use('user')]);
-  Store.init(db); S.mode = Store.mode; AI.fn = sample || (CHAVE.get() ? iaComChave : null);
+  Store.init(db); S.mode = Store.mode; AI.fn = sample || (CHAVE.get() || PRO.ativo ? iaComChave : null);
   if (db && user) { try { S.canWrite = (await user.can('data.write')) !== false; } catch { S.canWrite = true; } }
   startSync();
   iniciarNativo();
+  iniciarPro();
 }
 boot();

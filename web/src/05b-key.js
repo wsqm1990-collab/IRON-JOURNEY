@@ -21,7 +21,14 @@ const MODELOS = { quick: 'claude-haiku-5-5', default: 'claude-sonnet-5-5', compl
 const MAX_TOKENS = { quick: 2000, default: 4000, complex: 16000 };
 const erroIA = (code, extra) => Object.assign({ code }, extra || {});
 
-async function claudeStream({ system, messages, tier = 'default', signal, onText, maxTokens }) {
+/* The coach's streamed answer: with the person's own key straight from Claude; without one, Swordbell Pro
+   and the family get it through the Swordbell server (05d-pro.js). */
+async function claudeStream(o) {
+  if (CHAVE.get()) return claudeDireto(o);
+  if (PRO.ativo) return servidorStream(o);
+  throw erroIA(API() ? 'not_pro' : 'no_key');
+}
+async function claudeDireto({ system, messages, tier = 'default', signal, onText, maxTokens }) {
   const key = CHAVE.get();
   if (!key) throw erroIA('no_key');
   let model = MODELOS[tier] || MODELOS.default, buscouWs = false;
@@ -53,34 +60,38 @@ async function claudeStream({ system, messages, tier = 'default', signal, onText
               : resp.status >= 500 ? 'busy' : 'refused';
       throw erroIA(code, { message: msg });
     }
-    const reader = resp.body.getReader(), dec = new TextDecoder();
-    let buf = '', text = '', stop = null;
-    try {
-      for (;;) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buf += dec.decode(value, { stream: true }).replace(/\r\n/g, '\n');
-        let cut;
-        while ((cut = buf.indexOf('\n\n')) >= 0) {
-          const chunk = buf.slice(0, cut); buf = buf.slice(cut + 2);
-          const data = chunk.split('\n').filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('');
-          if (!data) continue;
-          let ev; try { ev = JSON.parse(data); } catch { continue; }
-          if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') { text += ev.delta.text; if (onText) onText({ text, delta: ev.delta.text }); }
-          else if (ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason;
-          else if (ev.type === 'error') throw erroIA(ev.error && ev.error.type === 'overloaded_error' ? 'busy' : 'net', { text });
-        }
-      }
-    } catch (e) {
-      if (e && e.code) throw e;
-      if (e && e.name === 'AbortError') throw erroIA('cancelled', { text });
-      throw erroIA('net', { text });
-    }
-    if (stop === 'refusal') throw erroIA('refused', { text });
-    if (!text.trim()) throw erroIA('empty_completion');
-    return { text, truncated: stop === 'max_tokens' };
+    return lerStream(resp, onText);
   }
   throw erroIA('net');
+}
+/* Reads a streamed answer: the same events come from Claude and from the Swordbell server. */
+async function lerStream(resp, onText) {
+  const reader = resp.body.getReader(), dec = new TextDecoder();
+  let buf = '', text = '', stop = null;
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true }).replace(/\r\n/g, '\n');
+      let cut;
+      while ((cut = buf.indexOf('\n\n')) >= 0) {
+        const chunk = buf.slice(0, cut); buf = buf.slice(cut + 2);
+        const data = chunk.split('\n').filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('');
+        if (!data) continue;
+        let ev; try { ev = JSON.parse(data); } catch { continue; }
+        if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') { text += ev.delta.text; if (onText) onText({ text, delta: ev.delta.text }); }
+        else if (ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason;
+        else if (ev.type === 'error') throw erroIA(ev.error && ev.error.type === 'overloaded_error' ? 'busy' : 'net', { text });
+      }
+    }
+  } catch (e) {
+    if (e && e.code) throw e;
+    if (e && e.name === 'AbortError') throw erroIA('cancelled', { text });
+    throw erroIA('net', { text });
+  }
+  if (stop === 'refusal') throw erroIA('refused', { text });
+  if (!text.trim()) throw erroIA('empty_completion');
+  return { text, truncated: stop === 'max_tokens' };
 }
 
 /* the same shape the app used with Claude's `sample`: a function plus .json */

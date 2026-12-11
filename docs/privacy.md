@@ -2,7 +2,7 @@
 
 # Swordbell Privacy Policy
 
-Last updated: November 23, 2026
+Last updated: December 10, 2026
 
 Swordbell is a strength and cardio training app with an artificial intelligence (AI) coach and an RPG journey. This policy explains, in plain words, what data the app uses, why, where it stays and how you control it.
 
@@ -18,6 +18,7 @@ The person responsible for your data (the "controller", in the words of Brazil's
 - **Conversations with the coach:** the questions you ask and the answers.
 - **Form videos and photos:** only if you use the form check. Your phone takes a few still frames from the video, and the app does not keep the video.
 - **Journey character:** look, name and the reward you choose.
+- **Phone code:** a random code the app makes the first time it opens. It doesn't say who you are: it tells whether the phone has Swordbell Pro and counts how much of the month's AI has been used.
 
 Weight, body measurements, pain, injuries and heart rate are **health data**, which the LGPD treats as sensitive. The app only uses them with your consent and only to build, adjust and follow your training.
 
@@ -29,14 +30,14 @@ Your data stays **on your phone**. The app has no sign-up, no account and no clo
 
 When you use an AI feature (building or adjusting your plan, talking to the coach, asking about an exercise, the technique lesson, a form check or the body assessment), the app sends **Anthropic**, the company behind the Claude AI, only what that answer needs. For example: your profile, your plan, your latest workouts and your question. A form check sends a few frames from the video.
 
-The data travels encrypted, either straight from the app to Anthropic or through our server, which does not keep the content of questions or answers. Under Anthropic's commercial terms, Anthropic may not use this data to train AI models.
+The data travels encrypted. If you use your own Anthropic key, it goes straight from the app to Anthropic. With Swordbell Pro, it goes through the Swordbell server, which runs on Cloudflare: the server checks the phone code, passes the question on and returns the answer, without keeping the content of questions or answers. All it keeps, per phone code (scrambled in a way that can't be reversed), is how much of the AI was used this month, to apply the monthly limit. Under Anthropic's commercial terms, Anthropic may not use this data to train AI models.
 
 ## 5. What the app does not do
 
 - It does not sell your data.
 - It does not show ads.
 - It does not use advertising tracking.
-- It does not share your data with anyone besides Anthropic (for the AI). Once subscriptions exist, Google Play or the App Store handles the payment, and a subscription service (RevenueCat) receives only the purchase details. The app never sees your card details.
+- It does not share your data with anyone besides these service providers, only so the app works: Anthropic (the AI), Cloudflare (where the Swordbell server runs) and, for a Swordbell Pro subscription, RevenueCat (which confirms the subscription and receives the purchase details and the phone code). Google Play or the App Store handles the payment; the app never sees your card details.
 
 The app also checks GitHub for updates, because that is where they are published. GitHub receives technical data with that check, such as the phone's IP address.
 
@@ -63,7 +64,7 @@ Swordbell is for people aged 18 or over.
 
 ## 9. Security
 
-The data on your phone is protected by the phone's own system, and everything that leaves the app is encrypted. If you use your own AI key, it stays only on your phone and is left out of backups.
+The data on your phone is protected by the phone's own system, and everything that leaves the app is encrypted. If you use your own AI key, it stays only on your phone and is left out of backups. The phone code is included in the backup file, so Pro comes back when you restore it: don't share that file.
 
 ## 10. Changes to this policy
 

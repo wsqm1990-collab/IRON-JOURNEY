@@ -95,6 +95,8 @@ async def main():
         await tap('.tab[data-tab="coach"]'); await page.screenshot(path=OUT + '/08-coach-nokey.png')
         await tap('#langBtn'); await page.wait_for_timeout(300); await page.screenshot(path=OUT + '/09-settings.png', full_page=True)
         print('background status:', await page.locator('#bgStatus').inner_text())
+        # the own-key option sits under "Advanced" in the Swordbell Pro card
+        await tap('details:has(#key-in) > summary')
         await page.fill('#key-in', 'test-key-rejected'); await tap(A('chaveSalvar')); await page.wait_for_timeout(500)
         print('bad key message:', await page.locator('#keyMsg').inner_text())
         api['mode'] = 'ok'; await page.fill('#key-in', 'test-key-accepted'); await tap(A('chaveSalvar')); await page.wait_for_timeout(600)

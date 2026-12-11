@@ -2,9 +2,12 @@ name: Android app
 
 # Every push to main builds the app, tests it on an Android emulator and, if it works,
 # publishes a release: Swordbell.apk (install once; also as IronJourney.apk for older versions) and web.zip (the automatic update).
+# Each new build first reaches only the owner's phone (the "beta" release, read by phones with "Get new versions
+# first" on). Everyone else gets it when it is released with the "Release to everyone" workflow (liberar.yml).
+# Branches named claude/... are built and tested the same way, but never released.
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
     paths-ignore: ['README.md', 'store/**', 'native/ios-src/**', 'native/configure-ios.mjs', 'native/ci/ios-*', '.github/workflows/ios.yml', 'tools/ios-assets.py']
   workflow_dispatch:
 
@@ -175,7 +178,7 @@ jobs:
 
   release:
     needs: [build, test]
-    if: needs.build.outputs.signed == 'true'
+    if: needs.build.outputs.signed == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -186,11 +189,25 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
         run: |
+          set -euo pipefail
           N=${{ github.run_number }}
-          gh release create "v1.0.$N" rel/Swordbell.apk rel/IronJourney.apk rel/web.zip rel/version.json $(ls rel/Swordbell-play.aab 2>/dev/null) \
-            --repo "${{ github.repository }}" --title "Swordbell 1.0.$N" --latest \
-            --notes "To install: open this page on your Android phone, tap Swordbell.apk and open the download. Installed apps update by themselves. (IronJourney.apk is the same app, kept for phones with an older version.)"
+          NOTES="To install: open this page on your Android phone, tap Swordbell.apk and open the download. Installed apps update by themselves. (IronJourney.apk is the same app, kept for phones with an older version.)"
+          if gh release view beta --repo "$R" > /dev/null 2>&1; then
+            # a new build reaches the owner's phone first; "Release to everyone" (liberar.yml) makes it everyone's
+            gh release create "v1.0.$N" rel/Swordbell.apk rel/IronJourney.apk rel/web.zip rel/version.json $(ls rel/Swordbell-play.aab 2>/dev/null) \
+              --repo "$R" --title "Swordbell 1.0.$N (owner's phone first)" --prerelease --latest=false --notes "$NOTES"
+          else
+            # the first build that knows about the owner's channel goes to everyone, so every phone learns about it
+            gh release create "v1.0.$N" rel/Swordbell.apk rel/IronJourney.apk rel/web.zip rel/version.json $(ls rel/Swordbell-play.aab 2>/dev/null) \
+              --repo "$R" --title "Swordbell 1.0.$N" --latest --notes "$NOTES"
+            gh release create beta --repo "$R" --target "${{ github.sha }}" --prerelease --latest=false --title "Owner's channel" \
+              --notes "Not an app version: this release only holds version.json, which points the owner's phone (Settings > Owner options > Get new versions first) to the newest build."
+          fi
+          # the owner's channel always points to the newest build
+          gh release upload beta rel/version.json --repo "$R" --clobber
+          echo "Build 1.0.$N published."
 
   report:
     needs: [build, test, release]

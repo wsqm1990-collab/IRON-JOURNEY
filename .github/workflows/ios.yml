@@ -7,10 +7,12 @@ name: iPhone app
 # itself updates on the phone by itself, like on Android, so ordinary releases need no new build.
 on:
   push:
-    branches: [main]
+    # claude/... branches are built and tested on the simulator, never sent to TestFlight
+    branches: [main, 'claude/**']
     paths:
       - 'native/ios-src/**'
       - 'native/configure-ios.mjs'
+      - 'native/package.json'
       - 'native/ci/ios-*'
       - '.github/workflows/ios.yml'
   workflow_run:
@@ -112,7 +114,7 @@ jobs:
             echo "::notice::No Apple keys yet (secrets ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8), so nothing goes to TestFlight."
           fi
           case "${{ github.event_name }}" in
-            push|schedule) U=true ;;
+            push|schedule) if [ "${{ github.ref }}" = "refs/heads/main" ]; then U=true; else U=false; fi ;;
             workflow_dispatch) U="${{ inputs.upload }}" ;;
             *) U=false ;;
           esac

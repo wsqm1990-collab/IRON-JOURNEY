@@ -191,7 +191,8 @@ async function main() {
   // keyboard: a focused input must stay visible above the keyboard
   await click('.tab[data-tab="coach"]');
   await click('#langBtn', 600);
-  await ev(`(() => { const i = document.querySelector('#key-in'); i.scrollIntoView({ block: 'center' }); return true; })()`);
+  /* the own-key field sits under "Advanced" in the Swordbell Pro card */
+  await ev(`(() => { const i = document.querySelector('#key-in'); const d = i.closest('details'); if (d) d.open = true; i.scrollIntoView({ block: 'center' }); return true; })()`);
   await sleep(600);
   // tap the field like a finger would (its position on screen comes from the accessibility tree)
   adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml');

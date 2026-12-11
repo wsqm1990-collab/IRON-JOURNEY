@@ -2,7 +2,7 @@
 
 # Términos de Uso de Swordbell
 
-Última actualización: 23 de noviembre de 2026
+Última actualización: 10 de diciembre de 2026
 
 Al usar Swordbell aceptas estos términos. Son cortos; léelos con calma.
 
@@ -21,14 +21,16 @@ Swordbell crea y sigue entrenamientos de fuerza y cardio, calcula las cargas, gu
 
 El entrenador usa IA. Sus respuestas se generan automáticamente y pueden tener errores o no servir para tu caso. Usa el sentido común: si algo parece incorrecto, inseguro o te causa dolor, no lo hagas y consulta a un profesional.
 
-## 4. Suscripción
+## 4. Swordbell Pro (suscripción)
 
-Algunas funciones pueden formar parte de una suscripción de pago (Pro). Cuando esté disponible:
+El entrenador de IA es parte de **Swordbell Pro**, una suscripción de pago. Tu plan, tus entrenamientos, el cardio, la voz y la jornada siguen gratis.
 
-- El precio y el período se muestran antes de comprar.
+- El precio, el período y el período gratis (si lo hay) aparecen antes de la compra.
 - El cobro lo hace Google Play o la App Store, en tu cuenta de la tienda.
-- La suscripción **se renueva sola** hasta que la canceles. Puedes cancelarla cuando quieras en las suscripciones de tu cuenta de la tienda, y mantienes el Pro hasta el final del período ya pagado.
-- Si hay un período gratis, el cobro empieza cuando termina, salvo que canceles antes.
+- La suscripción **se renueva sola** hasta que la canceles. Puedes cancelarla cuando quieras en las suscripciones de tu cuenta de la tienda, al menos 24 horas antes de que termine el período, y sigues con el Pro hasta el final del período ya pagado.
+- Si hay un período gratis, el cobro solo empieza cuando termina, salvo que canceles antes.
+- El Pro tiene un **límite mensual de uso de la IA**, pensado para un uso normal de entrenamiento. Si se acaba, el entrenador de IA vuelve el mes siguiente; el resto de la app sigue funcionando.
+- En lugar del Pro, puedes usar tu propia clave de Anthropic (Ajustes › Avanzado). En ese caso, Anthropic cobra el uso de la IA directamente en tu cuenta.
 - Los reembolsos siguen las reglas de la tienda donde compraste, sin perjuicio de tus derechos como consumidor.
 
 ## 5. Uso correcto
