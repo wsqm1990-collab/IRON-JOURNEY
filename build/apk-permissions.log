@@ -1,0 +1,16 @@
+package: com.wsqm1990.ironjourney
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.VIBRATE'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.health.READ_STEPS'
+uses-permission: name='android.permission.health.READ_DISTANCE'
+uses-permission: name='android.permission.health.READ_ACTIVE_CALORIES_BURNED'
+uses-permission: name='android.permission.health.READ_HEART_RATE'
+uses-permission: name='android.permission.health.READ_SLEEP'
+uses-permission: name='android.permission.health.READ_RESTING_HEART_RATE'
+uses-permission: name='android.permission.health.READ_TOTAL_CALORIES_BURNED'
+permission: com.wsqm1990.ironjourney.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.wsqm1990.ironjourney.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'

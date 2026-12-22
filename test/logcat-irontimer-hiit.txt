@@ -1,0 +1,22 @@
+--------- beginning of main
+12-22 13:41:59.602  3206  3206 I IronTimer: tts init status=0 engine=com.google.android.tts
+12-22 13:42:00.493  3206  3206 I IronTimer: tts language en-US result=1 engine=com.google.android.tts
+12-22 13:42:16.478  3206  3206 I IronTimer: start kind=rest id=r1797946936431 segs=1 fresh=false mode=voz
+12-22 13:42:20.435  3206  3206 I IronTimer: finish complete=false kind=rest by=app
+12-22 13:42:23.535  3206  3206 I IronTimer: start kind=hiit id=c1797946943346 segs=5 fresh=true mode=voz
+12-22 13:42:23.927  3206  3206 I IronTimer: speak result=0 rate=0.85 text=Let's go. Warm-up, 8 seconds. Level 4, cadence 70 to 80.
+12-22 13:42:31.579  3206  4966 I IronTimer: tone notes=2
+12-22 13:42:31.600  3206  3206 I IronTimer: cue seg=1 strong=true mode=voz say=Round 1 of 2. Hard, 8 seconds. Level 12, cadence 95 to 105.
+12-22 13:42:32.053  3206  3206 I IronTimer: speak result=0 rate=0.85 text=Round 1 of 2. Hard, 8 seconds. Level 12, cadence 95 to 105.
+12-22 13:42:39.506  3206  3206 I IronTimer: cue seg=2 strong=false mode=voz say=Recover, 8 seconds. Level 3, cadence 60 to 70.
+12-22 13:42:39.569  3206  5200 I IronTimer: tone notes=1
+12-22 13:42:40.040  3206  3206 I IronTimer: speak result=0 rate=0.85 text=Recover, 8 seconds. Level 3, cadence 60 to 70.
+12-22 13:42:47.350  3206  3206 I IronTimer: cue seg=3 strong=true mode=voz say=Last round! Hard, 8 seconds. Level 12, cadence 95 to 105.
+12-22 13:42:47.372  3206  5326 I IronTimer: tone notes=2
+12-22 13:42:47.811  3206  3206 I IronTimer: speak result=0 rate=0.85 text=Last round! Hard, 8 seconds. Level 12, cadence 95 to 105.
+12-22 13:42:55.460  3206  3206 I IronTimer: cue seg=4 strong=false mode=voz say=Cool-down, 8 seconds. Level 3, cadence 60 to 70.
+12-22 13:42:55.491  3206  5676 I IronTimer: tone notes=1
+12-22 13:42:55.915  3206  3206 I IronTimer: speak result=0 rate=0.85 text=Cool-down, 8 seconds. Level 3, cadence 60 to 70.
+12-22 13:43:03.538  3206  3206 I IronTimer: finish complete=true kind=hiit by=app
+12-22 13:43:03.729  3206  5754 I IronTimer: tone notes=3
+12-22 13:43:04.236  3206  3206 I IronTimer: speak result=0 rate=0.85 text=Workout complete. Great job!
