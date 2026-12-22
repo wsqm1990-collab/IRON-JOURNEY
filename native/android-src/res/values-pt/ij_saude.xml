@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Health Connect opens this when someone asks why Swordbell reads their watch data. -->
+<resources>
+    <string name="health_connect_privacy_policy_url">https://github.com/wsqm1990-collab/IRON-JOURNEY/blob/main/docs/privacidade.md</string>
+</resources>

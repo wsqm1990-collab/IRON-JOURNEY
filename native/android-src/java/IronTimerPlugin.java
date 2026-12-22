@@ -389,6 +389,17 @@ public class IronTimerPlugin extends Plugin {
 
     // ------------------------------------------------------------ app info and automatic updates
 
+    /* this build reads the watch through Health Connect: the APK asks Android for it; the Google Play
+       bundle doesn't yet (Play's health apps form comes first), so the page hides the watch there */
+    @SuppressWarnings("deprecation")
+    private static boolean pedeSaude(Context ctx) {
+        try {
+            PackageInfo pi = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), PackageManager.GET_PERMISSIONS);
+            if (pi.requestedPermissions != null) for (String p : pi.requestedPermissions) if ("android.permission.health.READ_STEPS".equals(p)) return true;
+        } catch (Exception ignored) { }
+        return false;
+    }
+
     @SuppressWarnings("deprecation")
     @PluginMethod
     public void info(PluginCall call) {
@@ -408,7 +419,8 @@ public class IronTimerPlugin extends Plugin {
             else inst = pm.getInstallerPackageName(ctx.getPackageName());
         } catch (Exception ignored) { }
         r.put("installer", inst == null ? "" : inst);
-        r.put("shell", 5); /* 2: locked in portrait, 3: the Swordbell name and icon, 4: the shield logo, 5: the voice in the app's language, calmer, with pauses */
+        r.put("shell", 6); /* 2: locked in portrait, 3: the Swordbell name and icon, 4: the shield logo, 5: the voice in the app's language, calmer, with pauses, 6: reads the watch (Health Connect) */
+        r.put("saude", pedeSaude(getContext()));
         r.put("sdk", Build.VERSION.SDK_INT);
         r.put("maker", Build.MANUFACTURER);
         r.put("model", Build.MODEL);

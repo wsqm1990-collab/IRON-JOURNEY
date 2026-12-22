@@ -91,6 +91,7 @@ function ajustesHTML() {
       ${Nat.on && !Nat.ios ? '<div id="vozStatus" class="stack"></div>' : ''}
       ${Nat.on ? '<div id="bgStatus" class="stack"></div>' : ''}
     </div>
+    ${relCardHTML()}
     <div class="card pad stack"><h3 class="h3">${t('backup')}</h3><p class="small muted">${t(Nat.ios ? 'backup_note_ios' : 'backup_note')}</p>
       <button class="btn ghost block" data-a="backupSalvar">${t('backup_save')}</button>
       <label class="btn ghost block" for="backupIn">${t('backup_restore')}</label><input type="file" id="backupIn" accept="application/json,.json" hidden>
@@ -269,6 +270,7 @@ function iniciarNativo() {
   Nat.listen('resume', () => {
     if (typeof P !== 'undefined' && P.on) sincronizarDoNativo();
     if (S.ajustes) statusSegundoPlano();
+    relAtualizar();
     if (LS.get('ij_staged') && ocioso()) aplicarAtualizacao(); else checarAtualizacao();
   }, 'App');
 }

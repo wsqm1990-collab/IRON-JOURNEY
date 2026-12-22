@@ -20,6 +20,8 @@ const Nat = (() => {
     get ios() { return this.plat === 'ios'; },
     /* 'play' when Google Play installed the app: new versions then come from the store, never from an APK */
     loja: '',
+    /* true when this build reads the watch (Health Connect): the APK does, the Google Play bundle doesn't yet; null until known */
+    saude: null,
     async call(m, o, name = 'IronTimer') {
       const p = plugin(name);
       if (!p || typeof p[m] !== 'function') throw { code: 'unavailable' };

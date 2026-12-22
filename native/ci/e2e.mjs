@@ -167,6 +167,24 @@ async function main() {
   await click('#langBtn', 800);
   check('settings show the background permissions', await waitFor(`(document.querySelector('#bgStatus') || {}).textContent.length > 20`, 5000));
   screen('10-settings');
+  // the watch (Health Connect): this APK asks for it, the plugin answers, and Settings offers it
+  const info = await ev(`Nat.call('info')`);
+  check('this build reads the watch (Health Connect)', info && info.saude === true && info.shell >= 6, info);
+  const hc = await ev(`Nat.call('isAvailable', {}, 'Health').catch(e => ({ erro: String((e && (e.message || e.code)) || e) }))`);
+  check('Health Connect plugin answers', hc && typeof hc.available === 'boolean', hc);
+  check('settings show the watch card', await waitFor(`!!document.querySelector('#relCard [data-a="relConectar"]')`, 5000), await ev(`((document.querySelector('#relCard') || {}).textContent || '').slice(0, 120)`), false);
+  if (hc && hc.available) {
+    // read permissions granted from here, so connecting reads Health Connect for real without its screen (no data on the emulator)
+    for (const p of ['READ_STEPS', 'READ_DISTANCE', 'READ_ACTIVE_CALORIES_BURNED', 'READ_TOTAL_CALORIES_BURNED', 'READ_HEART_RATE', 'READ_RESTING_HEART_RATE', 'READ_SLEEP']) adb('shell', 'pm', 'grant', PKG, 'android.permission.health.' + p);
+    const au = await ev(`Nat.call('checkAuthorization', { read: REL_LER, write: [] }, 'Health').catch(e => ({ erro: String((e && (e.message || e.code)) || e) }))`);
+    if (au && Array.isArray(au.readDenied) && au.readDenied.length === 0) {
+      const con = await ev(`relConectar().then(() => ({ on: relLigado(), estado: LS.get('ij_rel_estado'), ok: LS.get('ij_rel_ok'), dia: LS.get('ij_rel_dia') }))`);
+      check('watch connects and reads Health Connect', con && con.on && con.estado === 'ok' && con.dia && con.dia.em > 0, con, false);
+      await ev(`(() => { const c = document.querySelector('#relCard'); if (c) c.scrollIntoView(); return true; })()`); await sleep(400);
+      screen('10b-settings-watch');
+      await ev('(relDesligar(), true)');
+    } else check('watch read permissions granted on the emulator', false, au, false);
+  }
   await click(A('setTema', '[data-v="dark"]'), 500); screen('11-settings-dark');
   await click(A('setTema', '[data-v="system"]'), 300);
   await click('#sheet ' + A('fecharSheet'));

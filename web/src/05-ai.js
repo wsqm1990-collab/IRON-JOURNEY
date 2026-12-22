@@ -99,10 +99,10 @@ function linhaSessao(s) {
     const ex = exInfo(x.id, x.nome);
     return ex.nomeEn + ' ' + x.sets.filter(z => z.ok).map(z => (usaCarga(ex) && z.kg ? z.kg + 'kg×' : '') + z.reps).join(', ');
   }).join('; ');
-  return `${dayKey(s.inicio)} ${fmtHoraEn(s.inicio)}${s.fim ? '-' + fmtHoraEn(s.fim) : ''} ${s.diaNome}${ajusteEn(s)}${s.sensacao ? ' (felt: ' + en3((SENSACOES.find(x => x[0] === s.sensacao) || [0, s.sensacao]).slice(1)) + ')' : ''}${s.nota ? ' - note: ' + s.nota : ''}: ${exs}`;
+  return `${dayKey(s.inicio)} ${fmtHoraEn(s.inicio)}${s.fim ? '-' + fmtHoraEn(s.fim) : ''} ${s.diaNome}${ajusteEn(s)}${s.sensacao ? ' (felt: ' + en3((SENSACOES.find(x => x[0] === s.sensacao) || [0, s.sensacao]).slice(1)) + ')' : ''}${s.nota ? ' - note: ' + s.nota : ''}: ${exs}${s.rel && s.rel.fc ? ` (watch: avg HR ${s.rel.fc}, max ${s.rel.fcMax}${s.rel.kcal ? ', ' + s.rel.kcal + ' kcal' : ''})` : ''}`;
 }
 const fmtHoraEn = ts => { const d = new Date(ts); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
-const linhaCardio = c => `${dayKey(c.inicio)} ${fmtHoraEn(c.inicio)} ${exInfo(c.modo, c.nome).nomeEn}${c.protocolo ? ' (' + c.protocolo + ')' : ''} ${c.minutos} min${c.km ? ', ' + c.km + ' km' : ''}${c.esforco ? ', effort ' + c.esforco + '/10' : ''}${c.fc ? ', avg HR ' + c.fc : ''}${c.nota ? ' - note: ' + c.nota : ''}`;
+const linhaCardio = c => `${dayKey(c.inicio)} ${fmtHoraEn(c.inicio)} ${exInfo(c.modo, c.nome).nomeEn}${c.protocolo ? ' (' + c.protocolo + ')' : ''} ${c.minutos} min${c.km ? ', ' + c.km + ' km' : ''}${c.esforco ? ', effort ' + c.esforco + '/10' : ''}${c.fc ? ', avg HR ' + c.fc : ''}${c.rel && c.rel.fc ? `, watch: avg HR ${c.rel.fc}, max ${c.rel.fcMax}${c.rel.kcal ? ', ' + c.rel.kcal + ' kcal' : ''}` : ''}${c.nota ? ' - note: ' + c.nota : ''}`;
 function ctxHistorico(pid, n = 8) {
   const ss = sessoesDe(pid).slice(0, n), cs = cardioDe(pid).slice(0, 8);
   if (!ss.length && !cs.length) return 'History: nothing logged yet.';
@@ -326,7 +326,7 @@ Use exactly these bold headings, translated to that language, each followed by s
 ${lim ? `The person reported: ${lim}. If any of it matters for this exercise, add a bold **Caution** heading with what to change.\n` : ''}Between 300 and 450 words. Never invent study names or numbers.`;
 }
 function regrasCoach(pid) {
-  const p = perfil(pid);
+  const p = perfil(pid), rel = ctxRelogio(pid);
   return `You are ${p.nome}'s personal trainer inside "Swordbell", a strength and cardio app. Talk like an experienced, caring personal trainer who explains everything: direct, warm, motivating without exaggeration, grounded in the best current evidence on strength training, hypertrophy, conditioning, fat loss and periodization, and in what works in practice in the gym.
 Rules:
 - ${idioma()} Assume the person is a layperson: define technical words the first time in plain terms, give the reason behind every recommendation, and be concrete (numbers, positions, what to feel, examples from their own data).
@@ -340,6 +340,7 @@ Rules:
 - Strong or worsening pain, chest pain, dizziness, shortness of breath or a suspected injury: tell them to stop and see a doctor or physical therapist. Never diagnose.
 - Food and supplements: general, safe guidance; for an individual diet, refer to a dietitian.
 - Never invent numbers that aren't in the data.
+- Watch numbers (steps, heart rate, calories, sleep), when the data has them, come from the person's own watch: use them for intensity, recovery and daily activity, in plain words. They are estimates, never a diagnosis.
 - The app has a hero's journey with XP, levels and relics. If they bring it up, play along lightly, but health comes before points.
 
 DATA
@@ -349,7 +350,7 @@ ${ctxAcademia()}
 
 ${ctxPlano(pid)}
 
-${ctxHistorico(pid)}`;
+${ctxHistorico(pid)}${rel ? '\n\n' + rel : ''}`;
 }
 function md(s) {
   const inline = x => x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');

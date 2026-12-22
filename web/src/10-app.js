@@ -5,13 +5,18 @@ Object.assign(STR, {
   install: ['Install', 'Instalar', 'Instalar'], not_now: ['Not now', 'Agora não', 'Ahora no'],
 });
 /* the native shell this web bundle hopes for (2: locked upright, 3: the Swordbell name and icon, 4: the shield logo,
-   5: the voice in the app's language, calmer, with pauses); older shells keep working, they just get a gentle nudge */
+   5: the voice in the app's language, calmer, with pauses); older shells keep working, they just get a gentle nudge.
+   (6 reads the watch, but only the watch card in Settings asks for it: no nudge for everyone) */
 const SHELL_IDEAL = 5;
 async function verShell() {
   try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => {}); } catch { /* not supported here */ }
   if (!Nat.on) return;
   const info = await Nat.safe('info');
   if (info && info.installer === 'com.android.vending') Nat.loja = 'play';
+  Nat.saude = !!(info && info.saude);
+  /* now the watch card can show: Today's card when connected, Settings when open */
+  if (relLigado()) softRender();
+  relAtualizar(); if (S.ajustes) relPintar();
   if (info && !Nat.loja && (info.shell || 1) < SHELL_IDEAL && (LS.get('ij_apk_depois') || 0) < Date.now()) { S.apkSugerido = true; render(); }
   /* the phone has no voice for the app's language: say so once a week until it is fixed */
   if (vozLigada() && (LS.get('ij_voz_aviso') || 0) < Date.now()) { const v = await vozInfo(); if (vozFalta(v)) { S.vozFalta = true; render(); } }
@@ -123,6 +128,11 @@ const ACT = {
   pedirNotif: async () => { const r = await Nat.safe('askNotif'); if (!r || !r.granted) Nat.safe('openNotifSettings'); setTimeout(statusSegundoPlano, 600); },
   abrirBateria: () => Nat.safe('openBattery'),
   backupSalvar: () => salvarBackup(),
+  relConectar: () => relConectar(),
+  relAtualizar: () => relAtualizarAgora(),
+  relPerms: () => Nat.safe('openHealthConnectSettings', {}, 'Health'),
+  relDesligar: () => relDesligar(),
+  relHc: () => Nat.safe('openApp', { url: HC_URL, pkg: 'com.android.vending', preferUrl: true }),
   checarAgora: () => checarAgora(),
   backupAplicar: () => aplicarBackup(),
   svcSel: el => { LS.set('ij_svc', el.dataset.v || null); render(); },

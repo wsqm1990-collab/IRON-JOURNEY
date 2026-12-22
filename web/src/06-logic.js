@@ -185,7 +185,7 @@ function nivelDe(xp) {
   while (xpPara(n + 1) <= xp) n++;
   return { n, titulo: L3(TITULOS.filter(x => n >= x[0]).pop()[1]), base: xpPara(n), prox: xpPara(n + 1) };
 }
-const XP = { treino: 100, serie: 5, recorde: 50, semana: 150, deload: 150, ciclo: 500, juntos: 50, cardio: 50, cardioMin: 1, cardioSemana: 100 };
+const XP = { treino: 100, serie: 5, recorde: 50, semana: 150, deload: 150, ciclo: 500, juntos: 50, cardio: 50, cardioMin: 1, cardioSemana: 100, passos: 2, passosDia: 30 };
 function jornadaDados(pid, extra, extraCardio) {
   const ss = sessoesDe(pid).slice().reverse();
   if (extra) ss.push({ ...extra, _id: 'novo' });
@@ -240,6 +240,10 @@ function jornadaDados(pid, extra, extraCardio) {
   }
   for (const w of Object.values(cardioPorSemana)) if (w.meta && w.n >= w.meta) cardioSemanas++;
   xp += cardioSemanas * XP.cardioSemana;
+  // steps from the watch (Health Connect): a little XP for every 1,000 steps in a day, up to a daily cap
+  let passosXp = 0;
+  for (const v of Object.values(((S.passos[pid] || {}).dias) || {})) passosXp += Math.min(Math.floor((Number(v) || 0) / 1000) * XP.passos, XP.passosDia);
+  xp += passosXp;
   let seq = 0, melhorSeq = 0;
   const wks = Object.keys(porSemana).sort();
   if (wks.length) {
@@ -252,7 +256,7 @@ function jornadaDados(pid, extra, extraCardio) {
       d.setDate(d.getDate() + 7);
     }
   }
-  return { xp, nivel: nivelDe(xp), treinos: ss.length, series, prs: prs.length, juntos: diasJuntos.size, semanas, deloads, ciclos, seq, melhorSeq, temPlano: !!plano(pid), cardioN: cs.length, cardioMin, cardioKm, cardioSemanas };
+  return { xp, nivel: nivelDe(xp), treinos: ss.length, series, prs: prs.length, juntos: diasJuntos.size, semanas, deloads, ciclos, seq, melhorSeq, temPlano: !!plano(pid), cardioN: cs.length, cardioMin, cardioKm, cardioSemanas, passosXp };
 }
 const RELIQUIAS = [
   { id: 'chamado', nome: ['Map of the Call', 'Mapa do Chamado', 'Mapa de la Llamada'], desc: ['Accepted the journey', 'Aceitou a jornada', 'Aceptaste la jornada'], cor: 'var(--plate-green)', ok: () => true },

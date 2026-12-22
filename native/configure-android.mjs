@@ -57,6 +57,18 @@ must(m.includes('<application'), 'find <application> in the manifest');
 m = m.replace('<application', `${perms}\n${queries}\n\n    <application`);
 must(m.includes('</application>'), 'find </application>');
 m = m.replace('</application>', `    <service\n            android:name=".IronTimerService"\n            android:exported="false"\n            android:foregroundServiceType="mediaPlayback" />\n    </application>`);
+/* the watch (Health Connect): the plugin declares reading and writing of every health type, but the app
+   only reads these, so the rest go away (Health Connect then lists only these when the person allows the app).
+   The Google Play bundle drops them all for now: see play-manifest.mjs. */
+const SAUDE = ['READ_STEPS', 'READ_DISTANCE', 'READ_ACTIVE_CALORIES_BURNED', 'READ_TOTAL_CALORIES_BURNED', 'READ_HEART_RATE', 'READ_RESTING_HEART_RATE', 'READ_SLEEP'];
+const libMf = path.join(here, 'node_modules', '@capgo', 'capacitor-health', 'android', 'src', 'main', 'AndroidManifest.xml');
+must(fs.existsSync(libMf), 'find the Health Connect plugin (npm install)');
+const daLib = [...new Set([...read(libMf).matchAll(/android:name="android\.permission\.health\.([A-Z0-9_]+)"/g)].map(x => x[1]))];
+must(SAUDE.every(p => daLib.includes(p)), 'find every permission the watch reads in the plugin');
+if (!/xmlns:tools=/.test(m)) m = m.replace('<manifest', '<manifest xmlns:tools="http://schemas.android.com/tools"');
+must(/xmlns:tools=/.test(m), 'add the tools namespace to the manifest');
+const fora = daLib.filter(p => !SAUDE.includes(p)).map(p => `    <uses-permission android:name="android.permission.health.${p}" tools:node="remove" />`).join('\n');
+m = m.replace('<application', `${fora}\n\n    <application`);
 if (!m.includes('windowSoftInputMode')) m = m.replace(/(<activity\b[^>]*android:name="\.?MainActivity")/, '$1\n            android:windowSoftInputMode="adjustResize"');
 /* the app is made for the phone held upright: keep it in portrait */
 if (!m.includes('screenOrientation')) m = m.replace(/(<activity\b[^>]*android:name="\.?MainActivity")/, '$1\n            android:screenOrientation="portrait"');
@@ -93,6 +105,13 @@ if (fs.existsSync(sf)) {
   console.log('styles.xml after:\n' + s);
 }
 
-// 6. Show what Capacitor generated, to compare with expectations in the logs.
+// 6. Android 8 or newer (minSdk 26): the watch plugin (Health Connect) needs it.
+const vg = path.join(here, 'android', 'variables.gradle');
+must(fs.existsSync(vg), 'find variables.gradle');
+const vgTxt = read(vg).replace(/minSdkVersion\s*=\s*\d+/, 'minSdkVersion = 26');
+must(/minSdkVersion = 26\b/.test(vgTxt), 'set minSdkVersion 26');
+write(vg, vgTxt);
+
+// 7. Show what Capacitor generated, to compare with expectations in the logs.
 for (const f of ['variables.gradle', 'build.gradle'].map(x => path.join(here, 'android', x))) if (fs.existsSync(f)) console.log(path.basename(f) + ':\n' + read(f));
 console.log('configure-android: done for build', build);

@@ -197,7 +197,7 @@ function viewJornadaAntiga(sub) {
     <details class="box"><summary>${t('how_xp')}</summary><div class="in stack">
       <ul class="small stack" style="margin:0;padding-left:18px">
         <li>${t('xp_i1', { n: XP.treino })}</li><li>${t('xp_i2', { n: XP.serie })}</li><li>${t('xp_i3', { n: XP.recorde })}</li><li>${t('xp_i4', { n: XP.semana })}</li>
-        <li>${t('xp_i5', { n: XP.deload })}</li><li>${t('xp_i6', { n: XP.ciclo })}</li><li>${t('xp_i7', { n: XP.cardio, m: XP.cardioMin })}</li><li>${t('xp_i8', { n: XP.cardioSemana })}</li></ul>
+        <li>${t('xp_i5', { n: XP.deload })}</li><li>${t('xp_i6', { n: XP.ciclo })}</li><li>${t('xp_i7', { n: XP.cardio, m: XP.cardioMin })}</li><li>${t('xp_i8', { n: XP.cardioSemana })}</li>${relXpLinha(pid)}</ul>
       <p class="small muted">${t('xp_note')}</p></div></details>
   </section>`;
 }

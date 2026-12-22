@@ -30,6 +30,12 @@ new versions arrive when you open it.
   (also as `IronJourney.apk`, the name older versions download), `Swordbell-play.aab` for Google Play,
   `web.zip` (the automatic update) and `version.json`. Logs and screenshots go to the
   `ci-results` branch.
+- The watch: the APK reads steps, heart rate, calories and sleep from Health Connect through
+  `@capgo/capacitor-health` (`web/src/09g-relogio.js`; only the 7 read permissions in
+  `configure-android.mjs` stay). The Google Play bundle is built after `native/play-manifest.mjs`
+  removes them all, until Play Console's health apps form is filled in. The iPhone build leaves the
+  plugin out (`ios.includePlugins` in `native/capacitor.config.json`): any new plugin the iPhone
+  needs must be added to that list.
 - Signing: every build derives the app's signing key from the `IJ_KEY_PASS` repository secret
   (`native/ci/signing-key.py`), so no key is stored anywhere. Keep that secret as it is: it is what
   lets a new APK install over the old one.

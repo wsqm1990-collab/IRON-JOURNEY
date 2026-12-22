@@ -93,7 +93,7 @@ async function remove(path) {
 /* ---------- app state ---------- */
 const S = {
   ready: false, slow: false, mode: 'local', canWrite: true, ai: null,
-  perfis: {}, ordem: [], gym: null, planos: {}, sessoes: [], cardio: [],
+  perfis: {}, ordem: [], gym: null, planos: {}, sessoes: [], cardio: [], passos: {},
   me: LS.get('td_me'), tab: LS.get('td_tab') || 'hoje', sub: null,
   wizard: null, live: null, liveFor: null, chat: {}, chatLoaded: {},
   rest: null, gen: null, lastReward: null,
@@ -160,4 +160,9 @@ function startSync() {
     S.cardio = list.map(r => ({ ...r.data, _id: r.id }));
     arrived('cardio', meta, list.length > 0); softRender();
   }, onErr);
+  /* steps of each day from the watch (journey XP); never holds up the start */
+  Store.watchColl('passos', {}, list => {
+    S.passos = {}; for (const r of list) S.passos[r.id] = r.data;
+    softRender();
+  }, () => {});
 }

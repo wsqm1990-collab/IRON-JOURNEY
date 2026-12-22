@@ -11,5 +11,10 @@
       "insetsHandling": "native",
       "style": "DEFAULT"
     }
+  },
+  "ios": {
+    "includePlugins": [
+      "@capacitor/app"
+    ]
   }
 }
